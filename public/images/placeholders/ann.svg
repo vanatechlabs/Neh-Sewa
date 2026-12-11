@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="bg" cx="68%" cy="38%" r="95%">
+      <stop offset="0" stop-color="#F6A955"/>
+      <stop offset="0.42" stop-color="#E8761E"/>
+      <stop offset="1" stop-color="#7A2716"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#FFE7C4" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#FFE7C4" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="20" cy="20" r="2" fill="#FBF6EE" fill-opacity="0.16"/>
+    </pattern>
+  </defs>
+  <rect width="1500" height="1000" fill="url(#bg)"/>
+  <rect width="1500" height="1000" fill="url(#dots)"/>
+  <circle cx="1010" cy="470" r="460" fill="url(#glow)" opacity="0.45"/>
+  <g fill="none" stroke="#FBF6EE" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="1010" cy="540" r="345" stroke-width="7" stroke-dasharray="0 26" stroke-opacity="0.55"/>
+    <circle cx="1010" cy="540" r="395" stroke-width="5" stroke-dasharray="0 34" stroke-opacity="0.3"/>
+    <circle cx="1010" cy="540" r="255" stroke-width="3.5" stroke-opacity="0.7"/>
+    <circle cx="1010" cy="540" r="232" stroke-width="2" stroke-opacity="0.35"/>
+    <circle cx="920" cy="460" r="62" stroke-width="3" stroke-opacity="0.75"/>
+    <circle cx="920" cy="460" r="44" stroke-width="2" stroke-opacity="0.35"/>
+    <circle cx="1098" cy="448" r="56" stroke-width="3" stroke-opacity="0.75"/>
+    <circle cx="1098" cy="448" r="38" stroke-width="2" stroke-opacity="0.35"/>
+    <circle cx="1118" cy="622" r="60" stroke-width="3" stroke-opacity="0.75"/>
+    <circle cx="1118" cy="622" r="42" stroke-width="2" stroke-opacity="0.35"/>
+    <ellipse cx="930" cy="632" rx="88" ry="56" stroke-width="3" stroke-opacity="0.75"/>
+    <ellipse cx="930" cy="618" rx="88" ry="56" stroke-width="2" stroke-opacity="0.4"/>
+    <path d="M905 360c-22-28 22-46 0-74s22-46 0-74" stroke-width="3" stroke-opacity="0.55"/>
+    <path d="M945 352c-18-24 18-40 0-64s18-40 0-64" stroke-width="2.5" stroke-opacity="0.4"/>
+    <path d="M1098 350c-22-28 22-46 0-74s22-46 0-74" stroke-width="3" stroke-opacity="0.5"/>
+  </g>
+  <g fill="#FBF6EE" fill-opacity="0.5">
+    <circle cx="210" cy="820" r="5"/>
+    <circle cx="250" cy="790" r="3"/>
+    <circle cx="300" cy="840" r="4"/>
+    <circle cx="160" cy="170" r="4"/>
+    <circle cx="420" cy="120" r="3"/>
+  </g>
+</svg>

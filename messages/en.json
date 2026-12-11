@@ -1,0 +1,614 @@
+{
+  "meta": {
+    "siteName": "Neh Seva",
+    "tagline": "Small gifts. Real warmth.",
+    "description": "Neh Seva is a private, individual-run seva initiative for Ann Daan (food), Vastra Daan (blankets and warm clothes) and Gau Seva (care for street cows). Open accounts, photo proof, direct UPI.",
+    "home": {
+      "title": "Neh Seva | Donate Meals, Blankets & Gau Seva by UPI",
+      "description": "Meals, blankets and care for street cows, given by hand. A private seva initiative with open accounts and direct UPI."
+    },
+    "about": {
+      "title": "About",
+      "description": "Who runs Neh Seva, how drives are planned, and why every rupee is shown openly."
+    },
+    "services": {
+      "title": "Seva",
+      "description": "Ann Daan, Vastra Daan and Gau Seva: what each one does, what things cost and where your money goes."
+    },
+    "donate": {
+      "title": "Donate",
+      "description": "Give a meal, a blanket or fodder for a cow in three steps. Pay by UPI from an Indian bank account."
+    },
+    "gallery": {
+      "title": "Gallery",
+      "description": "Photos and videos from Neh Seva drives, shared with consent."
+    },
+    "stories": {
+      "title": "Stories",
+      "description": "Volunteers, donors and local partners of Neh Seva, in their own words."
+    },
+    "volunteer": {
+      "title": "Volunteer",
+      "description": "Join a meal, blanket or cow-care drive. No experience needed, only a few hours and a kind manner."
+    },
+    "hisaab": {
+      "title": "Hisaab",
+      "description": "Every rupee received and spent by Neh Seva, with bills."
+    },
+    "blog": {
+      "title": "Blog",
+      "description": "Short, practical guides on giving well, and notes from Neh Seva."
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "Call, WhatsApp or write to Neh Seva."
+    },
+    "privacy": {
+      "title": "Privacy policy",
+      "description": "How Neh Seva handles the details you share."
+    },
+    "terms": {
+      "title": "Terms of use",
+      "description": "The terms for using the Neh Seva website and donating."
+    },
+    "refund": {
+      "title": "Refund policy",
+      "description": "When and how Neh Seva refunds a donation."
+    },
+    "notFound": {
+      "title": "Page not found"
+    }
+  },
+  "common": {
+    "skipToContent": "Skip to content",
+    "donate": "Donate",
+    "donateNow": "Donate now",
+    "learnMore": "Learn more",
+    "readMore": "Read more",
+    "viewAll": "View all",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "close": "Close",
+    "play": "Play",
+    "pause": "Pause",
+    "playVideo": "Play video",
+    "view": "View",
+    "drag": "Drag",
+    "demo": "Demo",
+    "demoNote": "Demo content. Visible only while developing.",
+    "photoPlaceholder": "Photo placeholder",
+    "home": "Home",
+    "breadcrumb": "Breadcrumb",
+    "all": "All",
+    "minRead": "{minutes} min read",
+    "scroll": "Scroll",
+    "whatsappUs": "WhatsApp us",
+    "callUs": "Call us",
+    "setupNeeded": "Set in src/data/site.ts",
+    "faqTitle": "Questions, answered",
+    "language": "Language",
+    "switchTo": "Switch language to {language}",
+    "english": "English",
+    "hindi": "Hindi",
+    "newTab": "(opens in a new tab)",
+    "items": "{count, plural, one {# item} other {# items}}"
+  },
+  "disclaimer": {
+    "text": "Neh Seva is a private initiative. It is not a government body or a registered NGO. Donations do not receive an 80G tax receipt.",
+    "indiaOnly": "Donations are accepted only from Indian bank accounts and UPI, in rupees. We do not accept foreign currency or international payments."
+  },
+  "causes": {
+    "ann": "Ann Daan",
+    "vastra": "Vastra Daan",
+    "gau": "Gau Seva",
+    "general": "General",
+    "annShort": "Food",
+    "vastraShort": "Warm clothes",
+    "gauShort": "Cow care"
+  },
+  "topbar": {
+    "label": "Our seva",
+    "call": "Call",
+    "badge": "Private seva initiative",
+    "whatsapp": "WhatsApp",
+    "seo": {
+      "food": "Donate food to the poor and needy",
+      "blankets": "Blanket donation for the homeless this winter",
+      "clothes": "Donate warm clothes and sweaters",
+      "gau": "Gau Seva donation for street cows",
+      "fodder": "Donate fodder (chara) for cows",
+      "upi": "Online donation via UPI in India",
+      "hisaab": "Transparent donation accounts with every bill",
+      "volunteer": "Volunteer for food and blanket seva",
+      "local": "Food, blanket and Gau Seva donation in {city}"
+    }
+  },
+  "nav": {
+    "label": "Main",
+    "home": "Home",
+    "about": "About",
+    "seva": "Seva",
+    "gallery": "Gallery",
+    "stories": "Stories",
+    "volunteer": "Volunteer",
+    "hisaab": "Hisaab",
+    "blog": "Blog",
+    "contact": "Contact",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "megaEyebrow": "Three kinds of seva",
+    "megaTitle": "Choose where your warmth goes.",
+    "allServices": "See all seva",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "refund": "Refunds"
+  },
+  "preloader": {
+    "label": "Loading Neh Seva"
+  },
+  "hero": {
+    "region": "Featured seva",
+    "slideOf": "Slide {current} of {total}",
+    "prev": "Previous slide",
+    "next": "Next slide",
+    "pause": "Pause slideshow",
+    "play": "Play slideshow",
+    "goTo": "Go to slide {number}: {title}",
+    "ctaDonate": "Donate now",
+    "ctaLearn": "See how we work",
+    "scroll": "Scroll to explore",
+    "soundOn": "Turn sound on",
+    "soundOff": "Turn sound off"
+  },
+  "trust": {
+    "label": "Why you can trust Neh Seva",
+    "private": {
+      "title": "Private initiative",
+      "text": "Run by one person. Not a government body or an NGO."
+    },
+    "accounts": {
+      "title": "Open accounts",
+      "text": "Every rupee in and out is listed in the Hisaab."
+    },
+    "proof": {
+      "title": "Photo proof",
+      "text": "Drives are shared with photos, taken with consent."
+    },
+    "upi": {
+      "title": "Direct UPI",
+      "text": "You pay straight into the bank account. No middlemen."
+    }
+  },
+  "aboutPreview": {
+    "eyebrow": "About Neh Seva",
+    "title": "Small, honest acts of warmth.",
+    "text": "“Neh” comes from sneh: affection. Neh Seva is one person’s effort to turn that affection into meals, blankets and care, with every rupee shown openly.",
+    "founderLabel": "A note from the founder",
+    "cta": "Read our story"
+  },
+  "marquee": {
+    "warmth": "Warmth",
+    "dignity": "Dignity",
+    "sneh": "Sneh",
+    "honesty": "Honesty"
+  },
+  "services": {
+    "eyebrow": "What we do",
+    "title": "Three kinds of seva, one promise.",
+    "text": "Food, warm clothes and care for cows. Each drive is planned, paid for openly and shown in the Hisaab.",
+    "explore": "Explore {name}",
+    "donateTo": "Donate to {name}"
+  },
+  "impact": {
+    "eyebrow": "Impact so far",
+    "title": "Counted from real bills.",
+    "text": "These numbers are added up from the Hisaab, not estimated.",
+    "meals": "Meals and ration",
+    "blankets": "Blankets given",
+    "clothes": "Warm clothes given",
+    "cowDays": "Cow-days of fodder",
+    "spent": "Spent on seva",
+    "drives": "Purchases recorded",
+    "seeHisaab": "See the full Hisaab"
+  },
+  "how": {
+    "eyebrow": "How it works",
+    "title": "From your phone to their hands.",
+    "choose": {
+      "title": "Choose a cause",
+      "text": "Pick meals, warm clothes or cow care, and how many items."
+    },
+    "pay": {
+      "title": "Pay by UPI",
+      "text": "Scan the QR or tap to pay from any UPI app. Money goes straight to the bank account."
+    },
+    "share": {
+      "title": "Share the UTR",
+      "text": "Send the 12-digit reference number so we can match your payment."
+    },
+    "see": {
+      "title": "See it happen",
+      "text": "We confirm on WhatsApp and add the bill and photos to the Hisaab."
+    }
+  },
+  "donateCards": {
+    "eyebrow": "Give an item",
+    "title": "Pick what you want to give.",
+    "text": "Each price is what one item costs us locally. Change the quantity and give in one tap.",
+    "decrease": "Decrease quantity of {item}",
+    "increase": "Increase quantity of {item}",
+    "quantity": "Quantity",
+    "total": "Total",
+    "give": "Give {amount}"
+  },
+  "galleryShowcase": {
+    "eyebrow": "From the ground",
+    "title": "Moments of warmth.",
+    "text": "Photos from real drives, shared with consent.",
+    "open": "Open photo: {caption}",
+    "cta": "Open the gallery"
+  },
+  "helpers": {
+    "eyebrow": "Helpers and voices",
+    "title": "The people who make it happen.",
+    "text": "Volunteers, donors and local partners, in their own words.",
+    "volunteer": "Volunteer",
+    "donor": "Donor",
+    "receiver": "Receiver",
+    "partner": "Local partner",
+    "watch": "Watch the video from {name}",
+    "noVideo": "The video will appear here once it is added.",
+    "captions": "Captions on",
+    "dialog": "Video from {name}"
+  },
+  "vision": {
+    "eyebrow": "Vision and mission",
+    "visionLabel": "Vision",
+    "vision": "A town where no one sleeps hungry or cold, and no cow is left to suffer on the street.",
+    "missionLabel": "Mission",
+    "mission": "To turn small gifts into meals, warm clothes and care, handed over in person, with every rupee shown openly."
+  },
+  "recentWork": {
+    "eyebrow": "Recent work",
+    "title": "Where we have been lately.",
+    "text": "Every drive, with its date and place.",
+    "seeGallery": "See all photos"
+  },
+  "blogPreview": {
+    "eyebrow": "Notes and guides",
+    "title": "Read before you give.",
+    "cta": "All articles"
+  },
+  "finalBanner": {
+    "eyebrow": "This winter",
+    "title": "Someone is waiting for warmth tonight.",
+    "text": "A blanket, a meal, a cover for a cow. Small gifts, given by hand.",
+    "cta": "Donate now",
+    "secondary": "Volunteer with us"
+  },
+  "cta": {
+    "eyebrow": "Join the seva",
+    "title": "Your warmth can reach someone tonight.",
+    "text": "Give an item, join a drive, or share this page with someone who cares.",
+    "donate": "Donate now",
+    "volunteer": "Become a volunteer"
+  },
+  "footer": {
+    "ctaEyebrow": "Join the seva",
+    "ctaTitle": "Small gifts. Real warmth.",
+    "ctaText": "Give an item, join a drive, or simply share the page with someone who cares.",
+    "explore": "Explore",
+    "seva": "Seva",
+    "policies": "Policies",
+    "contact": "Contact",
+    "runBy": "Run by",
+    "city": "City",
+    "phone": "Phone",
+    "email": "Email",
+    "rights": "© {year} Neh Seva",
+    "madeWith": "Made with sneh in India.",
+    "social": "Follow"
+  },
+  "floating": {
+    "whatsapp": "Chat on WhatsApp",
+    "backToTop": "Back to top",
+    "donateBar": "Donate now",
+    "donateBarText": "Give warmth in one tap",
+    "whatsappText": "Namaste! I would like to know more about Neh Seva."
+  },
+  "aboutPage": {
+    "eyebrow": "About",
+    "title": "A small seva, done with care.",
+    "intro": "Neh Seva is a private, individual-run seva initiative. It is not a government body, a trust or a registered NGO. It is a simple promise: what you give reaches people and animals who need it, and you can see exactly how.",
+    "storyEyebrow": "Our story",
+    "storyTitle": "Four short chapters.",
+    "oneLabel": "Why",
+    "oneTitle": "Warmth should not depend on luck.",
+    "oneText": "Some nights are colder than others, and some people have no wall between them and the cold. Neh Seva exists for those nights: a meal, a blanket, a cover for a cow.",
+    "twoLabel": "How",
+    "twoTitle": "Small drives, planned well.",
+    "twoText": "Each drive is planned for one place and one need. Items are bought locally and handed over in person, never thrown from a vehicle into a crowd.",
+    "threeLabel": "Promise",
+    "threeTitle": "Open accounts, always.",
+    "threeText": "Every rupee received and spent is listed in the Hisaab with bills. If something is unclear, ask, and you will get an answer.",
+    "fourLabel": "Next",
+    "fourTitle": "Growing only as trust grows.",
+    "fourText": "We take on more only when we can do it just as carefully. Volunteers and local partners help us reach further without losing the personal touch.",
+    "founderEyebrow": "Who runs it",
+    "founderTitle": "A real person you can call.",
+    "basedIn": "Based in",
+    "phone": "Phone",
+    "inTheirWords": "In their words",
+    "valuesEyebrow": "What we value",
+    "valuesTitle": "Four simple values.",
+    "honestyTitle": "Honesty",
+    "honestyText": "Bills, photos and plain numbers. No big claims.",
+    "dignityTitle": "Dignity",
+    "dignityText": "No crowds, no posing, no photos without consent.",
+    "localTitle": "Local",
+    "localText": "Bought from local shops, given in our own town.",
+    "warmthTitle": "Warmth",
+    "warmthText": "Every gift is handed over with a kind word.",
+    "timelineEyebrow": "How a drive happens",
+    "timelineTitle": "From an idea to a warm night.",
+    "planTitle": "Spot the need",
+    "planText": "We visit, talk to people and decide what is needed and how much.",
+    "collectTitle": "Collect",
+    "collectText": "Donations come in by UPI, and each one is matched with its UTR.",
+    "buyTitle": "Buy locally",
+    "buyText": "Items are bought from local markets, and every bill is kept.",
+    "giveTitle": "Give by hand",
+    "giveText": "Things are handed over calmly, person to person.",
+    "reportTitle": "Report back",
+    "reportText": "Bills go into the Hisaab, photos go to the Gallery and WhatsApp."
+  },
+  "servicesPage": {
+    "eyebrow": "Seva",
+    "title": "Three ways to help.",
+    "intro": "Each seva has its own need and its own way of working. Read how we do it, what things cost and where your money goes.",
+    "itemsFrom": "Items from {price}",
+    "details": "View details"
+  },
+  "serviceDetail": {
+    "problem": "The need",
+    "approach": "How we do it",
+    "moneyGoes": "Where your money goes",
+    "priceList": "Price list",
+    "priceNote": "The local cost of one item. Prices may change with the season.",
+    "item": "Item",
+    "price": "Price",
+    "photos": "Photos",
+    "faq": "Questions",
+    "boxTitle": "Give to {name}",
+    "boxText": "Choose items on the Donate page, or send any amount you like.",
+    "boxCta": "Donate to {name}",
+    "boxWhatsapp": "Ask on WhatsApp",
+    "otherSeva": "Other seva"
+  },
+  "donatePage": {
+    "eyebrow": "Donate",
+    "title": "Give warmth in three steps.",
+    "intro": "Choose a cause, tell us who you are, then pay by UPI straight into the bank account. We confirm every gift on WhatsApp after checking it.",
+    "faqTitle": "Before you give"
+  },
+  "donation": {
+    "stepCause": "Choose",
+    "stepDetails": "Your details",
+    "stepPay": "Pay",
+    "stepOf": "Step {current} of {total}",
+    "causeLabel": "Choose a cause",
+    "itemsLabel": "Choose items",
+    "customAmount": "Or enter any amount",
+    "customHint": "If you add an amount here, it is added to the items above.",
+    "quickAmounts": "Quick amounts",
+    "summary": "Your gift",
+    "noItems": "Nothing chosen yet.",
+    "extra": "Extra amount",
+    "total": "Total",
+    "name": "Full name",
+    "phone": "Mobile number (WhatsApp)",
+    "email": "Email",
+    "city": "City",
+    "message": "Message",
+    "messageHint": "An occasion, a name to remember, or anything you want us to know.",
+    "private": "Keep my name private",
+    "privateHint": "Your name will never be shown anywhere on the site.",
+    "payTitle": "Pay {amount} by UPI",
+    "payText": "Scan with any UPI app, or tap the button if you are on your phone.",
+    "payTo": "Paying to",
+    "upiId": "UPI ID",
+    "copyUpi": "Copy UPI ID",
+    "copied": "Copied",
+    "openApp": "Pay with a UPI app",
+    "qrAlt": "UPI QR code to pay {amount} to {name}",
+    "upiMissing": "UPI details are being set up. Please message us on WhatsApp to give.",
+    "utr": "UTR / UPI reference number",
+    "utrHint": "12 digits, shown in your UPI app after paying.",
+    "screenshot": "Payment screenshot",
+    "screenshotHint": "Image only, up to 3 MB.",
+    "chooseFile": "Choose image",
+    "removeFile": "Remove file",
+    "submit": "Submit details",
+    "submitting": "Sending…",
+    "continue": "Continue",
+    "back": "Back",
+    "successTitle": "Details received",
+    "successText": "Details received. We will check the payment and confirm on WhatsApp.",
+    "successNote": "A payment is marked as received only after we see it in the bank account.",
+    "again": "Make another gift",
+    "failTitle": "Your details could not be sent",
+    "failText": "Please send them on WhatsApp instead. Your payment is safe; we only need the UTR to match it.",
+    "failCta": "Send on WhatsApp",
+    "upiNote": "Neh Seva {cause}"
+  },
+  "volunteerPage": {
+    "eyebrow": "Volunteer",
+    "title": "Give a few hours, warm a few lives.",
+    "intro": "You do not need experience, only a few hours and a kind manner. Join a drive near you.",
+    "benefitsEyebrow": "Why join",
+    "benefitsTitle": "What you will find.",
+    "realTitle": "Real work, not a photo-op",
+    "realText": "You will cook, pack, carry and hand over. Honest, useful work.",
+    "flexibleTitle": "Your time, your choice",
+    "flexibleText": "Pick the drives that suit you. No minimum hours.",
+    "peopleTitle": "Good company",
+    "peopleText": "Meet people from your own town who care about the same things.",
+    "learnTitle": "See how seva works",
+    "learnText": "Watch a drive being planned, bought for and reported, step by step.",
+    "formEyebrow": "Join us",
+    "formTitle": "Tell us about you.",
+    "formText": "We will call you before the next drive that matches your interests.",
+    "faqTitle": "Volunteer questions"
+  },
+  "volunteer": {
+    "name": "Full name",
+    "phone": "Mobile number (WhatsApp)",
+    "city": "City",
+    "interests": "What would you like to do?",
+    "interestAnn": "Ann Daan drives",
+    "interestVastra": "Vastra Daan night drives",
+    "interestGau": "Gau Seva mornings",
+    "interestPacking": "Sorting and packing",
+    "interestMedia": "Photos and social media",
+    "availability": "When are you free?",
+    "availWeekdays": "Weekdays",
+    "availWeekends": "Weekends",
+    "availEvenings": "Evenings",
+    "availFlexible": "Flexible",
+    "message": "Anything else?",
+    "consent": "I agree to be contacted by phone and WhatsApp about drives.",
+    "submit": "Send",
+    "submitting": "Sending…",
+    "successTitle": "Thank you for joining",
+    "successText": "We have your details and will call you before the next drive.",
+    "again": "Send another",
+    "failTitle": "Your details could not be sent",
+    "failText": "Please send them on WhatsApp instead.",
+    "failCta": "Send on WhatsApp"
+  },
+  "contactPage": {
+    "eyebrow": "Contact",
+    "title": "Talk to us.",
+    "intro": "Questions, ideas, or want to help in another way? Call, WhatsApp or write. We reply as soon as we can.",
+    "phone": "Phone",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "city": "City",
+    "formEyebrow": "Write to us",
+    "formTitle": "Send a message.",
+    "mapTitle": "Where we work",
+    "mapPlaceholder": "A map will appear here once it is added."
+  },
+  "contact": {
+    "name": "Full name",
+    "phone": "Mobile number",
+    "subject": "Subject",
+    "message": "Message",
+    "submit": "Send message",
+    "submitting": "Sending…",
+    "successTitle": "Message sent",
+    "successText": "Thank you. We will get back to you soon.",
+    "again": "Send another",
+    "failTitle": "Your message could not be sent",
+    "failText": "Please send it on WhatsApp instead.",
+    "failCta": "Send on WhatsApp"
+  },
+  "form": {
+    "optional": "optional",
+    "required": "required",
+    "errors": {
+      "required": "This field is required.",
+      "name": "Please enter your name (2 to 80 characters).",
+      "phone": "Enter a valid 10-digit Indian mobile number.",
+      "email": "Enter a valid email address.",
+      "city": "Please enter your city.",
+      "subject": "Please add a short subject.",
+      "message": "Please write between 10 and 1000 characters.",
+      "messageLong": "Please keep it under 1000 characters.",
+      "amount": "Enter a total between ₹{min} and ₹{max}.",
+      "utr": "The UTR number must be exactly 12 digits.",
+      "fileType": "Only JPG, PNG or WebP images.",
+      "fileSize": "The file must be under 3 MB.",
+      "consent": "Please agree so that we can contact you.",
+      "interests": "Choose at least one.",
+      "availability": "Choose one option.",
+      "cause": "Choose a cause.",
+      "rateLimited": "Too many attempts. Please wait a few minutes and try again.",
+      "server": "Something went wrong on our side.",
+      "network": "Network error. Please check your connection.",
+      "check": "Please check the highlighted fields."
+    }
+  },
+  "galleryPage": {
+    "eyebrow": "Gallery",
+    "title": "Photos from the ground.",
+    "intro": "Photos and videos from our drives, shared with the consent of the people in them.",
+    "filterLabel": "Filter photos",
+    "videos": "Videos",
+    "empty": "Photos will appear here after the first drives.",
+    "noMatch": "Nothing here yet for this filter.",
+    "consent": "We share photos only with consent and never show identifiable children without permission."
+  },
+  "storiesPage": {
+    "eyebrow": "Stories",
+    "title": "Voices of Neh Seva.",
+    "intro": "Volunteers, donors and local partners in their own words. Every story is shared with permission.",
+    "filterLabel": "Filter by role",
+    "empty": "Stories will be added as people share them, with their permission."
+  },
+  "hisaabPage": {
+    "eyebrow": "Hisaab",
+    "title": "Every rupee, in the open.",
+    "intro": "Every rupee received and spent, with bills. This page is our promise to you.",
+    "received": "Received",
+    "spent": "Spent",
+    "balance": "Balance",
+    "entries": "Entries",
+    "month": "Month",
+    "cause": "Cause",
+    "allMonths": "All months",
+    "allCauses": "All causes",
+    "date": "Date",
+    "details": "Details",
+    "type": "Type",
+    "amount": "Amount",
+    "bill": "Bill",
+    "viewBill": "View bill",
+    "noBill": "Not needed",
+    "in": "In",
+    "out": "Out",
+    "quantity": "Qty",
+    "empty": "The first entries will appear here after the first drive.",
+    "noMatch": "No entries match these filters.",
+    "note": "Donor names are never listed. Money received is grouped by date.",
+    "tableCaption": "Money received and spent"
+  },
+  "blogPage": {
+    "eyebrow": "Blog",
+    "title": "Notes and guides.",
+    "intro": "Short, practical guides on giving well, and notes from our work.",
+    "featured": "Featured",
+    "more": "More to read",
+    "readingProgress": "Reading progress",
+    "share": "Share this article",
+    "shareWhatsapp": "Share on WhatsApp",
+    "shareX": "Share on X",
+    "shareFacebook": "Share on Facebook",
+    "copyLink": "Copy link",
+    "copied": "Link copied",
+    "by": "By {author}",
+    "backToBlog": "All articles"
+  },
+  "legal": {
+    "updated": "Last updated: {date}",
+    "contents": "On this page"
+  },
+  "notFound": {
+    "eyebrow": "Error 404",
+    "title": "This page wandered off.",
+    "text": "The link may be old or mistyped. Let us take you somewhere warm.",
+    "home": "Go home",
+    "donate": "Donate"
+  }
+}

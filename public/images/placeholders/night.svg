@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0F0A07"/>
+      <stop offset="0.6" stop-color="#241911"/>
+      <stop offset="1" stop-color="#3A1E12"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#FFD9A0" stop-opacity="0.9"/>
+      <stop offset="0.3" stop-color="#E8761E" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#E8761E" stop-opacity="0"/>
+    </radialGradient>
+    <g id="diya">
+      <circle cx="0" cy="-30" r="170" fill="url(#glow)"/>
+      <path d="M-90 0c10 50 50 78 90 78s80-28 90-78z" fill="#8C2F1B"/>
+      <path d="M-90 0h180" stroke="#E8761E" stroke-width="8" stroke-linecap="round"/>
+      <path d="M-64 30h128" stroke="#F4B26B" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 14"/>
+      <path d="M0 -10c-18-22-14-52 0-82c14 30 18 60 0 82z" fill="#FFD9A0"/>
+      <path d="M0 -18c-8-12-6-28 0-44c6 16 8 32 0 44z" fill="#FBF6EE"/>
+    </g>
+  </defs>
+  <rect width="1500" height="1000" fill="url(#bg)"/>
+  <use href="#diya" transform="translate(470 700)"/>
+  <use href="#diya" transform="translate(750 640) scale(1.25)"/>
+  <use href="#diya" transform="translate(1030 700)"/>
+  <g fill="#F4B26B">
+    <circle cx="200" cy="160" r="3" fill-opacity="0.7"/>
+    <circle cx="360" cy="260" r="2" fill-opacity="0.5"/>
+    <circle cx="560" cy="140" r="2.5" fill-opacity="0.6"/>
+    <circle cx="900" cy="200" r="2" fill-opacity="0.45"/>
+    <circle cx="1120" cy="120" r="3" fill-opacity="0.65"/>
+    <circle cx="1320" cy="260" r="2" fill-opacity="0.5"/>
+    <circle cx="1240" cy="380" r="2.5" fill-opacity="0.4"/>
+    <circle cx="120" cy="420" r="2" fill-opacity="0.4"/>
+  </g>
+</svg>
