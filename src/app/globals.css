@@ -5,11 +5,16 @@
 /* Short landscape screens, e.g. laptops at 125–150% display scaling. */
 @custom-variant short (@media (max-height: 780px));
 
-/* Strength of the light inside liquid-glass buttons (registered so it can animate). */
+/* Liquid-glass Donate button: highlight strength and the rim light angle (registered so they animate). */
 @property --glass-light {
   syntax: "<number>";
   inherits: true;
   initial-value: 0;
+}
+@property --glass-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
 }
 
 @theme {
@@ -271,30 +276,28 @@ html:not(.motion-ok) [data-preloader] {
   }
 
   /*
-   * iPhone-style liquid glass (the Donate button). Back to front:
-   * a tinted, frosted body with a soft glow along its lower edge, then a soft
-   * top highlight and a light that follows the pointer (::after, under the label),
-   * a band of light that drifts across now and then (.liquid-glass-sheen),
-   * then a bright rim that catches light at the top-left and bottom-right (::before).
+   * The Donate button: a saffron glass tile. Back to front:
+   * a warm gradient body with depth (inner shadows) and a soft glow beneath it,
+   * a curved lens highlight across the top (::after, under the label),
+   * then a fine rim where a point of light slowly travels around the edge (::before).
    * The tint stays dense enough for dark text to read on any background.
    */
   .liquid-glass {
-    --mx: 30%;
-    --my: 0%;
     isolation: isolate;
     background: linear-gradient(
-      180deg,
-      rgb(252 180 100 / 0.9) 0%,
-      rgb(238 126 38 / 0.9) 52%,
-      rgb(220 106 26 / 0.94) 100%
+      160deg,
+      rgb(255 198 122 / 0.96) 0%,
+      rgb(247 158 66 / 0.95) 32%,
+      rgb(234 120 32 / 0.95) 64%,
+      rgb(204 92 20 / 0.97) 100%
     );
-    backdrop-filter: blur(12px) saturate(190%);
+    backdrop-filter: blur(14px) saturate(200%);
     box-shadow:
-      0 1px 1px rgb(23 16 11 / 0.12),
-      0 10px 26px -10px rgb(207 97 22 / 0.75),
-      inset 0 1px 0.5px rgb(255 255 255 / 0.8),
-      inset 0 -1px 0.5px rgb(110 36 20 / 0.3),
-      inset 0 -10px 16px -10px rgb(255 238 214 / 0.6);
+      0 2px 4px rgb(23 16 11 / 0.14),
+      0 12px 28px -10px rgb(232 118 30 / 0.7),
+      inset 0 1px 1px rgb(255 255 255 / 0.9),
+      inset 0 -2px 5px rgb(140 46 10 / 0.35),
+      inset 0 -12px 18px -12px rgb(255 232 196 / 0.75);
     transition:
       translate 0.55s var(--ease-spring),
       scale 0.55s var(--ease-spring),
@@ -311,68 +314,51 @@ html:not(.motion-ok) [data-preloader] {
   }
   .liquid-glass::before {
     z-index: 2;
-    padding: 1px;
-    background: linear-gradient(
-      150deg,
-      rgb(255 255 255 / 0.95) 0%,
-      rgb(255 255 255 / 0.2) 28%,
-      rgb(255 255 255 / 0) 50%,
-      rgb(255 255 255 / 0.12) 72%,
-      rgb(255 255 255 / 0.65) 100%
-    );
+    padding: 1.5px;
+    background:
+      conic-gradient(
+        from var(--glass-angle),
+        transparent 0deg,
+        rgb(255 255 255 / 0.95) 28deg,
+        transparent 70deg,
+        transparent 180deg,
+        rgb(255 238 210 / 0.8) 208deg,
+        transparent 250deg
+      ),
+      linear-gradient(
+        160deg,
+        rgb(255 255 255 / 0.75) 0%,
+        rgb(255 255 255 / 0.12) 45%,
+        rgb(255 255 255 / 0.45) 100%
+      );
     mask:
       linear-gradient(#000 0 0) content-box exclude,
       linear-gradient(#000 0 0);
+    animation: glass-orbit 5s linear infinite;
   }
   .liquid-glass::after {
     z-index: 0;
-    background:
-      radial-gradient(
-        5.5rem 4rem at var(--mx) var(--my),
-        rgb(255 255 255 / calc(0.55 * var(--glass-light))),
-        transparent 70%
-      ),
-      linear-gradient(
-        180deg,
-        rgb(255 255 255 / 0.42) 0%,
-        rgb(255 255 255 / 0.12) 38%,
-        rgb(255 255 255 / 0) 68%
-      );
+    background: radial-gradient(
+      120% 75% at 50% -20%,
+      rgb(255 255 255 / calc(0.5 + 0.18 * var(--glass-light))) 0%,
+      rgb(255 255 255 / 0.12) 52%,
+      transparent 70%
+    );
   }
   @media (hover: hover) {
     .liquid-glass:hover {
       --glass-light: 1;
       translate: 0 -2px;
       box-shadow:
-        0 2px 2px rgb(23 16 11 / 0.1),
-        0 18px 34px -12px rgb(207 97 22 / 0.85),
-        inset 0 1px 0.5px rgb(255 255 255 / 0.9),
-        inset 0 -1px 0.5px rgb(110 36 20 / 0.3),
-        inset 0 -12px 18px -10px rgb(255 238 214 / 0.75);
+        0 3px 6px rgb(23 16 11 / 0.14),
+        0 20px 38px -12px rgb(232 118 30 / 0.85),
+        inset 0 1px 1px rgb(255 255 255 / 0.95),
+        inset 0 -2px 5px rgb(140 46 10 / 0.35),
+        inset 0 -14px 20px -12px rgb(255 232 196 / 0.9);
     }
   }
-  .liquid-glass-sheen {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    overflow: hidden;
-    border-radius: inherit;
-    pointer-events: none;
-  }
-  .liquid-glass-sheen::before {
-    content: "";
-    position: absolute;
-    top: -60%;
-    bottom: -60%;
-    left: 0;
-    width: 38%;
-    rotate: 20deg;
-    translate: -170% 0;
-    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.45), transparent);
-    animation: glass-sheen 6.5s var(--ease-in-out-quart) 1.6s infinite;
-  }
   .liquid-glass:active {
-    --glass-light: 1.3;
+    --glass-light: 1.4;
     translate: 0 0;
     scale: 0.96;
     transition-duration: 0.12s;
@@ -457,13 +443,10 @@ html:not(.motion-ok) [data-preloader] {
   }
 }
 
-@keyframes glass-sheen {
-  0% {
-    translate: -170% 0;
-  }
-  24%,
-  100% {
-    translate: 380% 0;
+/* The point of light that travels around the Donate button rim. */
+@keyframes glass-orbit {
+  to {
+    --glass-angle: 360deg;
   }
 }
 

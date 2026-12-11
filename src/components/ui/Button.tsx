@@ -19,7 +19,7 @@ const variants: Record<Variant, string> = {
   light: "bg-ivory text-ink hover:bg-sand",
   ghost: "border border-ivory/35 text-ivory hover:border-ivory hover:bg-ivory hover:text-ink",
   // Saffron liquid glass with app-icon corners (see .liquid-glass in globals.css).
-  donate: "liquid-glass font-semibold tracking-[-0.01em] text-night",
+  donate: "liquid-glass font-bold tracking-[-0.01em] text-night",
 };
 
 const sizes: Record<Size, string> = {
@@ -71,10 +71,18 @@ function Inner({
 }: Pick<CommonProps, "children" | "arrow" | "icon" | "variant">) {
   if (variant === "donate") {
     return (
-      <>
-        <span aria-hidden="true" className="liquid-glass-sheen" />
-        <span className="relative z-[1] [text-shadow:0_1px_0_rgb(255_255_255/0.4)]">{children}</span>
-      </>
+      // On hover the label rolls up and a fresh copy rolls in from below.
+      <span className="relative z-[1] -my-1 block overflow-hidden py-1 [text-shadow:0_1px_0_rgb(255_255_255/0.4)]">
+        <span className="block transition-transform duration-500 ease-out-expo group-hover:-translate-y-[140%]">
+          {children}
+        </span>
+        <span
+          aria-hidden="true"
+          className="absolute inset-x-0 top-1 block translate-y-[140%] transition-transform duration-500 ease-out-expo group-hover:translate-y-0"
+        >
+          {children}
+        </span>
+      </span>
     );
   }
   return (

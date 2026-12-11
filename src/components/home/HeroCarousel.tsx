@@ -8,7 +8,6 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { PRELOADED_EVENT } from "@/components/layout/Preloader";
 import { Artwork } from "@/components/ui/Artwork";
 import { Button } from "@/components/ui/Button";
-import { MagneticButton } from "@/components/ui/MagneticButton";
 import { gsap, SplitText, useGSAP } from "@/lib/gsap";
 import { artSrc, cn, pad2, tx } from "@/lib/utils";
 
@@ -457,11 +456,9 @@ export function HeroCarousel() {
                       data-animate={i === 0 ? "" : undefined}
                       className="hero-fade mt-9 flex flex-wrap gap-3 short:mt-6"
                     >
-                      <MagneticButton strength={0.2}>
-                        <Button href={`/donate?cause=${slide.id}`} variant="donate" size="lg">
-                          {t("ctaDonate")}
-                        </Button>
-                      </MagneticButton>
+                      <Button href={`/donate?cause=${slide.id}`} variant="donate" size="lg">
+                        {t("ctaDonate")}
+                      </Button>
                       <Button href={slide.href} variant="ghost" size="lg">
                         {t("ctaLearn")}
                       </Button>

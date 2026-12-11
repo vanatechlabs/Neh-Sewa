@@ -8,7 +8,6 @@ import { initLocale } from "@/lib/locale";
 import { absoluteUrl, languageAlternates, localizedPath } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 import { Cursor } from "@/components/motion/Cursor";
-import { GlassLight } from "@/components/motion/GlassLight";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { FloatingActions } from "@/components/layout/FloatingActions";
 import { Footer } from "@/components/layout/Footer";
@@ -83,7 +82,6 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
             </a>
             <Preloader />
             <Cursor />
-            <GlassLight />
             <Topbar />
             <Navbar />
             <main id="main" tabIndex={-1} className="outline-none">

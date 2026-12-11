@@ -9,7 +9,6 @@ import { Button } from "@/components/ui/Button";
 import { Disclaimer } from "@/components/ui/Disclaimer";
 import { WhatsAppIcon } from "@/components/ui/Icons";
 import { Logo } from "@/components/ui/Logo";
-import { MagneticButton } from "@/components/ui/MagneticButton";
 import { DiyaGlow, RangoliDots } from "@/components/ui/Motifs";
 import { SetupHint } from "@/components/ui/SetupHint";
 import { SplitReveal } from "@/components/motion/SplitReveal";
@@ -52,11 +51,9 @@ export function Footer() {
             <p className="mt-6 max-w-xl text-lg text-sand/80">{t("ctaText")}</p>
           </div>
           <div className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
-            <MagneticButton>
-              <Button href="/donate" variant="donate" size="lg">
-                {tc("donateNow")}
-              </Button>
-            </MagneticButton>
+            <Button href="/donate" variant="donate" size="lg">
+              {tc("donateNow")}
+            </Button>
             {wa && (
               <Button href={wa} variant="ghost" size="lg" icon={<WhatsAppIcon className="size-5" />}>
                 {tc("whatsappUs")}

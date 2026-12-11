@@ -8,7 +8,6 @@ import { mainNav } from "@/data/nav";
 import { useScrollDirection } from "@/hooks/useScrollDirection";
 import { Button } from "@/components/ui/Button";
 import { FullLogo } from "@/components/ui/Logo";
-import { MagneticButton } from "@/components/ui/MagneticButton";
 import { LanguageSwitch } from "./LanguageSwitch";
 import { MegaMenu } from "./MegaMenu";
 import { MobileMenu } from "./MobileMenu";
@@ -175,11 +174,9 @@ export function Navbar() {
 
             <div className="flex items-center gap-2.5">
               <LanguageSwitch tone={pill ? "dark" : "light"} className="hidden sm:inline-flex" />
-              <MagneticButton className="hidden sm:inline-flex" strength={0.2}>
-                <Button href="/donate" size="sm" variant="donate">
-                  {tc("donate")}
-                </Button>
-              </MagneticButton>
+              <Button href="/donate" size="sm" variant="donate" className="hidden sm:inline-flex">
+                {tc("donate")}
+              </Button>
               <button
                 type="button"
                 onClick={openMenu}

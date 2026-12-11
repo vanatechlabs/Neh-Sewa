@@ -164,9 +164,10 @@
     "soundOff": "Turn sound off"
   },
   "trust": {
-    "eyebrow": "Why trust Neh Sewa",
-    "title": "Four promises, kept in the open.",
-    "cta": "See the Hisaab",
+    "eyebrow": "Neh Sewa",
+    "titleStart": "Four promises,",
+    "titleAccent": "kept in the open.",
+    "subtitle": "A simple, transparent and people-first sewa initiative.",
     "private": {
       "title": "Private initiative",
       "text": "Run by one person. Not a government body or an NGO."

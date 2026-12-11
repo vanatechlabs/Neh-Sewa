@@ -21,8 +21,8 @@ function useCursorEnabled(): boolean {
 
 /**
  * Simple desktop cursor: a transparent circle with a dot in its centre that
- * follows the mouse exactly, with no effects. It inverts against what is under it
- * so it stays visible on dark and light sections. Text fields keep the normal
+ * follows the mouse exactly, with no effects. A dark ring with a thin light edge
+ * stays visible on both dark and light sections. Text fields keep the normal
  * caret. Off on touch screens and for reduced-motion visitors.
  */
 export function Cursor() {
@@ -74,11 +74,11 @@ export function Cursor() {
     <div
       ref={cursor}
       aria-hidden="true"
-      className="pointer-events-none fixed top-0 left-0 z-[10001] mix-blend-difference"
+      className="pointer-events-none fixed top-0 left-0 z-[10001]"
       style={{ opacity: 0 }}
     >
-      <span className="absolute top-0 left-0 grid size-8 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-[1.5px] border-white">
-        <span className="size-1.5 rounded-full bg-white" />
+      <span className="absolute top-0 left-0 grid size-8 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-[1.5px] border-ink/85 shadow-[0_0_0_1px_rgb(255_255_255/0.65)]">
+        <span className="size-1.5 rounded-full bg-ink shadow-[0_0_0_1px_rgb(255_255_255/0.65)]" />
       </span>
     </div>
   );

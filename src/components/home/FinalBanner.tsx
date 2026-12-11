@@ -4,7 +4,6 @@ import { Reveal } from "@/components/motion/Reveal";
 import { SplitReveal } from "@/components/motion/SplitReveal";
 import { Artwork } from "@/components/ui/Artwork";
 import { Button } from "@/components/ui/Button";
-import { MagneticButton } from "@/components/ui/MagneticButton";
 import { RangoliDots } from "@/components/ui/Motifs";
 
 /** Full-bleed parallax banner with the last call to give. */
@@ -42,11 +41,9 @@ export function FinalBanner() {
           <p className="mx-auto mt-7 max-w-xl text-lg text-sand/85 md:text-xl">{t("text")}</p>
         </Reveal>
         <Reveal delay={0.3} className="mt-10 flex flex-wrap justify-center gap-3">
-          <MagneticButton strength={0.4}>
-            <Button href="/donate" variant="donate" size="lg">
-              {t("cta")}
-            </Button>
-          </MagneticButton>
+          <Button href="/donate" variant="donate" size="lg">
+            {t("cta")}
+          </Button>
           <Button href="/volunteer" variant="ghost" size="lg">
             {t("secondary")}
           </Button>

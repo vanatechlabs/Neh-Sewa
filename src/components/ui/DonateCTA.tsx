@@ -1,6 +1,5 @@
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/Button";
-import { MagneticButton } from "@/components/ui/MagneticButton";
 import { DiyaGlow, WovenPattern } from "@/components/ui/Motifs";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
@@ -20,11 +19,9 @@ export function DonateCTA() {
           tone="dark"
         />
         <div className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
-          <MagneticButton>
-            <Button href="/donate" variant="donate" size="lg">
-              {t("donate")}
-            </Button>
-          </MagneticButton>
+          <Button href="/donate" variant="donate" size="lg">
+            {t("donate")}
+          </Button>
           <Button href="/volunteer" variant="ghost" size="lg">
             {t("volunteer")}
           </Button>
