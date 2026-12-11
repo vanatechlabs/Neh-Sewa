@@ -190,6 +190,40 @@
       "text": "You pay straight into the bank account. No middlemen."
     }
   },
+  "aboutPreview": {
+    "eyebrow": "About Neh Sewa",
+    "title": "Small, honest acts of warmth.",
+    "p1": "“Neh” comes from sneh: affection. Neh Sewa began as one person’s humble effort to turn everyday compassion into real relief: meals, blankets and care for cows.",
+    "p2": "Genuine care doesn’t need complexity, big offices or hidden costs, only honest intent. Small contributions are turned into direct, immediate warmth for those who need it most.",
+    "p3": "<b>The work is done directly on the streets, hand to hand,</b> and every rupee received is shown openly in the Hisaab.",
+    "points": {
+      "direct": {
+        "title": "Direct, on-the-ground sewa",
+        "text": "Given in person, by hand, where it is needed. No agents in between."
+      },
+      "hisaab": {
+        "title": "Open and transparent Hisaab",
+        "text": "Every rupee in and out is listed, with the bill wherever there is one."
+      },
+      "sneh": {
+        "title": "Rooted in sneh (affection)",
+        "text": "Personal, caring help for elders, families living on the street and street cows."
+      },
+      "volunteers": {
+        "title": "Open to volunteers",
+        "text": "Neighbours and young volunteers can join a drive and give their time on the ground."
+      }
+    },
+    "verseMeaning": "Do your duty with pure intention, without worrying about the outcome.",
+    "verseSource": "Bhagavad Gita 2.47",
+    "ctaStory": "Read our full story",
+    "ctaHisaab": "View the open Hisaab",
+    "photos": {
+      "journey": "Our ground journey",
+      "preparation": "Behind the scenes · Preparation",
+      "sneh": "Built on affection (sneh)"
+    }
+  },
   "marquee": {
     "warmth": "Warmth",
     "dignity": "Dignity",

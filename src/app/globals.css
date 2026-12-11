@@ -34,6 +34,8 @@
 
   --font-sans: var(--font-inter), var(--font-mukta), ui-sans-serif, system-ui, sans-serif;
   --font-hindi: var(--font-mukta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  /* Sewa display serif (Eczar). To use it for every heading, add font-sewa to the h1–h3 styles. */
+  --font-sewa: var(--font-eczar), var(--font-mukta), Georgia, serif;
 
   /* Capped by height too, so the hero title never collides with the navbar on short screens. */
   --text-hero: clamp(2.75rem, min(8vw, 12vh), 7.5rem);
