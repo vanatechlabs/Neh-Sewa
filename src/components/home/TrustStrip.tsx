@@ -4,9 +4,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import handsHeart from "@/assets/iconsbg/handbg.png";
 import lotus from "@/assets/iconsbg/lotus.png";
-// direct-blurred.webp is direct.webp with the sample QR codes and bank logos blurred,
-// so no one tries to scan them or reads them as a bank tie-up.
-import directImage from "@/assets/image/direct-blurred.webp";
+import directImage from "@/assets/image/direct.webp";
 import featureImage from "@/assets/image/aa1.webp";
 import openImage from "@/assets/image/open.webp";
 import privateImage from "@/assets/image/private.webp";
@@ -20,7 +18,7 @@ import { cn } from "@/lib/utils";
 /*
  * Photos for this section. The feature photo is src/assets/image/aa1.webp, shown
  * at its own proportions. The four cards use private, open, proof and direct
- * (blurred) from the same folder. To change one, import another photo the same way
+ * from the same folder. To change one, import another photo the same way
  * (or put it in /public and set `src`), then describe it in `alt`.
  */
 const featurePhoto: Media = {

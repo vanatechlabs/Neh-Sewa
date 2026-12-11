@@ -192,26 +192,24 @@
   },
   "aboutPreview": {
     "eyebrow": "About Neh Sewa",
-    "title": "Small, honest acts of warmth.",
-    "p1": "“Neh” comes from sneh: affection. Neh Sewa began as one person’s humble effort to turn everyday compassion into real relief: meals, blankets and care for cows.",
-    "p2": "Genuine care doesn’t need complexity, big offices or hidden costs, only honest intent. Small contributions are turned into direct, immediate warmth for those who need it most.",
-    "p3": "<b>The work is done directly on the streets, hand to hand,</b> and every rupee received is shown openly in the Hisaab.",
+    "title": "Sewa that begins with sneh.",
+    "text": "Neh Sewa is one person’s way of turning everyday kindness into real help. Each drive is small and planned, the help is handed over in person, and every rupee is written down in the Hisaab for anyone to see.",
     "points": {
-      "direct": {
-        "title": "Direct, on-the-ground sewa",
-        "text": "Given in person, by hand, where it is needed. No agents in between."
+      "planned": {
+        "title": "Small, planned drives",
+        "text": "One place, one need, one drive at a time."
       },
-      "hisaab": {
-        "title": "Open and transparent Hisaab",
-        "text": "Every rupee in and out is listed, with the bill wherever there is one."
+      "local": {
+        "title": "Bought locally",
+        "text": "From nearby shops, so the money stays close to home."
       },
-      "sneh": {
-        "title": "Rooted in sneh (affection)",
-        "text": "Personal, caring help for elders, families living on the street and street cows."
+      "dignity": {
+        "title": "Given with dignity",
+        "text": "No crowds, no posing, no photos without consent."
       },
-      "volunteers": {
-        "title": "Open to volunteers",
-        "text": "Neighbours and young volunteers can join a drive and give their time on the ground."
+      "shown": {
+        "title": "Every rupee shown",
+        "text": "Bills and photos go up in the Hisaab."
       }
     },
     "verseMeaning": "Do your duty with pure intention, without worrying about the outcome.",
