@@ -44,7 +44,7 @@ export function Stepper({ steps, current, onStepClick }: StepperProps) {
                 aria-current={active ? "step" : undefined}
                 aria-label={`${i + 1}. ${label}`}
                 className={cn(
-                  "grid size-10 place-items-center rounded-full border-2 font-extrabold tabular-nums transition-colors duration-500",
+                  "grid size-10 place-items-center rounded-full border-2 font-bold tabular-nums transition-colors duration-500",
                   done && "border-maroon bg-maroon text-ivory hover:bg-maroon-deep",
                   active && "border-maroon bg-ivory text-maroon shadow-glow",
                   !done && !active && "border-ink/15 bg-ivory text-ink-soft",

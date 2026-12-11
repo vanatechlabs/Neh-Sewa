@@ -59,7 +59,7 @@ export default async function BlogPage({ params }: PageProps<"/[locale]/blog">) 
                     <span aria-hidden="true">·</span>
                     {tc("minRead", { minutes: featured.readMinutes })}
                   </p>
-                  <h2 className="mt-5 text-[clamp(1.9rem,3.4vw,3rem)] leading-tight font-extrabold text-ink group-hover:text-maroon">
+                  <h2 className="mt-5 font-serif text-[clamp(1.9rem,3.4vw,3rem)] leading-tight font-medium text-ink group-hover:text-maroon">
                     {tx(featured.title, locale)}
                   </h2>
                   <p className="mt-4 text-lg text-ink-soft">{tx(featured.excerpt, locale)}</p>
@@ -88,7 +88,7 @@ export default async function BlogPage({ params }: PageProps<"/[locale]/blog">) 
                   <span aria-hidden="true">·</span>
                   {tc("minRead", { minutes: post.readMinutes })}
                 </p>
-                <h2 className="mt-3 text-2xl leading-snug font-extrabold text-ink group-hover:text-maroon md:text-3xl">
+                <h2 className="mt-3 text-2xl leading-snug font-bold text-ink group-hover:text-maroon md:text-3xl">
                   {tx(post.title, locale)}
                 </h2>
                 <p className="mt-2 text-ink-soft">{tx(post.excerpt, locale)}</p>

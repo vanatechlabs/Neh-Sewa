@@ -62,7 +62,7 @@ export function SectionHeading({
         id={id}
         immediate={immediate}
         className={cn(
-          "mt-6 text-display font-extrabold text-balance",
+          "mt-6 font-serif text-display font-medium text-balance",
           dark ? "text-ivory" : "text-ink",
           titleClassName,
         )}

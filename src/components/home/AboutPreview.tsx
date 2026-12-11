@@ -84,7 +84,7 @@ export function AboutPreview({ number = "01" }: { number?: string }) {
           </p>
           <h2
             id="about-title"
-            className="mt-4 font-sewa text-[clamp(2rem,3.8vw,3.1rem)] leading-[1.08] font-semibold tracking-[-0.01em] text-balance text-[#3b150b]"
+            className="mt-4 font-serif text-[clamp(1.9rem,3.6vw,2.65rem)] leading-[1.08] font-medium tracking-tight text-balance text-[#3b150b]"
           >
             {t("title")}
           </h2>

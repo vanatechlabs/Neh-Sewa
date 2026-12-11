@@ -445,7 +445,7 @@ export function HeroCarousel() {
                     </p>
                     <h2
                       data-animate={i === 0 ? "" : undefined}
-                      className="hero-title mt-6 text-hero font-extrabold text-balance hi:max-w-4xl short:mt-4"
+                      className="hero-title mt-6 font-serif text-hero font-medium text-balance hi:max-w-4xl short:mt-4"
                     >
                       {tx(slide.title, locale)}
                     </h2>

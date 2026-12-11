@@ -9,7 +9,7 @@ export default function GlobalNotFound() {
       <body className="flex min-h-svh items-center justify-center bg-night p-6 text-ivory">
         <main className="max-w-md text-center">
           <p className="eyebrow mx-auto text-ember">404</p>
-          <h1 className="mt-6 text-display font-extrabold">Page not found</h1>
+          <h1 className="mt-6 font-serif text-display font-medium">Page not found</h1>
           <p lang="hi" className="mt-2 text-xl text-sand">
             पेज नहीं मिला
           </p>

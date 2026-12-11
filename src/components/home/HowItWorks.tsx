@@ -117,13 +117,13 @@ export function HowItWorks({ number = "04" }: { number?: string }) {
 
           {steps.map(({ key, Icon }, i) => (
             <li key={key} data-active="true" className="how-step group relative lg:text-center">
-              <span className="absolute top-0 -left-16 grid size-14 place-items-center rounded-full border-2 border-maroon bg-sand font-extrabold text-maroon tabular-nums transition-colors duration-500 group-data-[active=true]:bg-maroon group-data-[active=true]:text-ivory lg:static lg:mx-auto">
+              <span className="absolute top-0 -left-16 grid size-14 place-items-center rounded-full border-2 border-maroon bg-sand font-bold text-maroon tabular-nums transition-colors duration-500 group-data-[active=true]:bg-maroon group-data-[active=true]:text-ivory lg:static lg:mx-auto">
                 {pad2(i + 1)}
               </span>
               <span className="mt-0 grid size-12 place-items-center rounded-2xl bg-ivory text-saffron-deep shadow-warm lg:mx-auto lg:mt-8">
                 <Icon aria-hidden="true" className="size-5" />
               </span>
-              <h3 className="mt-5 text-xl font-extrabold text-ink">{t(`${key}.title`)}</h3>
+              <h3 className="mt-5 text-xl font-bold text-ink">{t(`${key}.title`)}</h3>
               <p className="mt-2 text-ink-soft lg:mx-auto lg:max-w-[16rem]">{t(`${key}.text`)}</p>
             </li>
           ))}

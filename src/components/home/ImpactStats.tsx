@@ -51,7 +51,7 @@ export function ImpactStats({ number = "03" }: { number?: string }) {
             <div key={stat.key} className="bg-night p-8 md:p-10">
               <Counter
                 value={stat.value}
-                className="block text-[clamp(3rem,6vw,5rem)] leading-none font-extrabold tracking-tight text-ember"
+                className="block text-[clamp(3rem,6vw,5rem)] leading-none font-semibold tracking-tight text-ember"
               />
               <p className="mt-4 text-sand/80">{t(stat.key)}</p>
             </div>
@@ -60,14 +60,14 @@ export function ImpactStats({ number = "03" }: { number?: string }) {
             <Counter
               value={s.spent}
               format="currency"
-              className="block text-[clamp(2.5rem,5vw,4.25rem)] leading-none font-extrabold tracking-tight text-ivory"
+              className="block text-[clamp(2.5rem,5vw,4.25rem)] leading-none font-semibold tracking-tight text-ivory"
             />
             <p className="mt-4 text-sand/80">{t("spent")}</p>
           </div>
           <div className="bg-night p-8 md:p-10">
             <Counter
               value={s.drives}
-              className="block text-[clamp(2.5rem,5vw,4.25rem)] leading-none font-extrabold tracking-tight text-ivory"
+              className="block text-[clamp(2.5rem,5vw,4.25rem)] leading-none font-semibold tracking-tight text-ivory"
             />
             <p className="mt-4 text-sand/80">{t("drives")}</p>
           </div>

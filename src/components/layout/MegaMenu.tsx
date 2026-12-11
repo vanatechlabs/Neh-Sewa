@@ -7,6 +7,7 @@ import { Link } from "@/i18n/navigation";
 import { services } from "@/data/services";
 import { Button } from "@/components/ui/Button";
 import { CauseIcon } from "@/components/ui/Icons";
+import { RollText } from "@/components/ui/RollText";
 import type { CauseTone } from "@/types";
 import { cn, tx } from "@/lib/utils";
 
@@ -67,21 +68,19 @@ export function MegaMenu({ open, onOpenChange, active, solid }: MegaMenuProps) {
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => onOpenChange(!open)}
+        // The navbar's gliding underline finds this through data-nav-link.
+        data-nav-link=""
+        data-active={active || undefined}
         className={cn(
-          "group/link relative inline-flex items-center gap-1 px-3 py-2 text-[0.92rem] font-medium tracking-[-0.01em] transition-colors duration-300",
-          solid
-            ? "text-ink/75 hover:text-saffron-deep"
-            : "text-ivory/90 [text-shadow:0_1px_12px_rgb(0_0_0/0.55)] hover:text-ember",
-          (active || open) && (solid ? "text-ink" : "text-ivory"),
+          "group/nav relative inline-flex items-center gap-1 px-3 py-2 text-[0.92rem] font-medium tracking-[-0.01em] transition-colors duration-300",
+          solid ? "text-night" : "text-ivory/90 [text-shadow:0_1px_12px_rgb(0_0_0/0.55)]",
+          open && (solid ? "text-saffron-deep" : "text-ember"),
         )}
       >
-        {t("seva")}
-        <span
-          aria-hidden="true"
-          className={cn(
-            "absolute inset-x-3 -bottom-0.5 h-0.5 origin-center rounded-full bg-saffron transition-transform duration-300 ease-out-expo",
-            active || open ? "scale-x-100" : "scale-x-0 group-hover/link:scale-x-100",
-          )}
+        <RollText
+          text={t("seva")}
+          hoverClassName={solid ? "text-saffron-deep" : "text-ember"}
+          perLetter={locale !== "hi"}
         />
         <ChevronDown
           aria-hidden="true"

@@ -49,7 +49,7 @@ export function BlogPreview({ number = "10" }: { number?: string }) {
                 <span aria-hidden="true">·</span>
                 <span>{tc("minRead", { minutes: main.readMinutes })}</span>
               </p>
-              <h3 className="mt-4 text-[clamp(1.75rem,3vw,2.6rem)] leading-tight font-extrabold text-ink group-hover:text-maroon">
+              <h3 className="mt-4 font-serif text-[clamp(1.75rem,3vw,2.6rem)] leading-tight font-medium text-ink group-hover:text-maroon">
                 {tx(main.title, locale)}
               </h3>
               <p className="mt-3 max-w-2xl text-lg text-ink-soft">{tx(main.excerpt, locale)}</p>
@@ -75,7 +75,7 @@ export function BlogPreview({ number = "10" }: { number?: string }) {
                     <span className="text-maroon">{tx(post.category, locale)}</span> ·{" "}
                     {tc("minRead", { minutes: post.readMinutes })}
                   </p>
-                  <h3 className="mt-2 text-xl leading-snug font-extrabold text-ink group-hover:text-maroon md:text-2xl">
+                  <h3 className="mt-2 text-xl leading-snug font-bold text-ink group-hover:text-maroon md:text-2xl">
                     {tx(post.title, locale)}
                   </h3>
                   <p className="mt-2 line-clamp-2 text-ink-soft">{tx(post.excerpt, locale)}</p>

@@ -53,7 +53,7 @@ export function VideoCard({ helper, onPlay, className }: VideoCardProps) {
           </span>
         )}
         <span className="absolute inset-x-0 bottom-0 p-5 text-left">
-          <span className="block text-xl font-extrabold">{name}</span>
+          <span className="block text-xl font-bold">{name}</span>
           <span className="mt-0.5 block text-sm text-sand/80">
             {t(helper.role)} · {tx(helper.city, locale)}
           </span>

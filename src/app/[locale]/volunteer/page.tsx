@@ -52,7 +52,7 @@ export default async function VolunteerPage({ params }: PageProps<"/[locale]/vol
                   </span>
                   <span className="text-sm font-bold text-ink-soft tabular-nums">{pad2(i + 1)}</span>
                 </div>
-                <h3 className="mt-8 text-xl font-extrabold text-ink">{t(`${key}Title`)}</h3>
+                <h3 className="mt-8 text-xl font-bold text-ink">{t(`${key}Title`)}</h3>
                 <p className="mt-2 text-ink-soft">{t(`${key}Text`)}</p>
               </Card>
             ))}

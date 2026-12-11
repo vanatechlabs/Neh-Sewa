@@ -92,12 +92,12 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
                   <a
                     href={href}
                     {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="mt-1 block text-lg font-extrabold break-words text-ink hover:text-maroon"
+                    className="mt-1 block text-lg font-bold break-words text-ink hover:text-maroon"
                   >
                     {value}
                   </a>
                 ) : (
-                  <p className="mt-1 text-lg font-extrabold text-ink">{value}</p>
+                  <p className="mt-1 text-lg font-bold text-ink">{value}</p>
                 )}
               </div>
             ))}

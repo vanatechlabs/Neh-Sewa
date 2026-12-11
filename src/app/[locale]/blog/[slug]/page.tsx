@@ -49,7 +49,7 @@ function Block({ block, locale }: { block: BlogBlock; locale: string }) {
       );
     case "quote":
       return (
-        <blockquote className="border-l-4 border-saffron pl-6 text-[1.5rem] leading-snug font-extrabold text-maroon">
+        <blockquote className="border-l-4 border-saffron pl-6 text-[1.5rem] leading-snug font-bold text-maroon">
           {tx(block.text, locale)}
         </blockquote>
       );
@@ -158,7 +158,7 @@ export default async function BlogPostPage({ params }: PageProps<"/[locale]/blog
                   <Artwork media={p.cover} className="aspect-[4/3] rounded-[20px]" sizes="20vw" hideChip />
                   <span>
                     <span className="block text-sm font-semibold text-maroon">{tx(p.category, locale)}</span>
-                    <span className="mt-1 block text-xl leading-snug font-extrabold text-ink group-hover:text-maroon">
+                    <span className="mt-1 block text-xl leading-snug font-bold text-ink group-hover:text-maroon">
                       {tx(p.title, locale)}
                     </span>
                   </span>

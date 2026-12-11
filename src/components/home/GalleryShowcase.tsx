@@ -215,7 +215,7 @@ function Showcase({ items, number }: { items: GalleryItem[]; number: string }) {
             </button>
             <div className="gs-caption container-x pointer-events-none absolute inset-x-0 bottom-0 pb-14 text-ivory">
               <p className="eyebrow text-ember">{t("eyebrow")}</p>
-              <p className="mt-4 max-w-3xl text-[clamp(2rem,4.5vw,4rem)] leading-tight font-extrabold">
+              <p className="mt-4 max-w-3xl font-serif text-[clamp(2rem,4.5vw,4rem)] leading-tight font-medium">
                 {tx(centre.caption, locale)}
               </p>
               {centre.demo && <DemoBadge className="mt-4" />}

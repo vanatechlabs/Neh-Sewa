@@ -66,7 +66,7 @@ export function DrawTimeline({ steps }: { steps: TimelineStep[] }) {
         <li key={step.title} className="tl-step relative grid pb-14 pl-16 last:pb-0 md:grid-cols-2 md:pl-0">
           <span
             aria-hidden="true"
-            className="tl-dot absolute top-1 left-5 grid size-10 -translate-x-1/2 place-items-center rounded-full bg-maroon text-sm font-extrabold text-ivory tabular-nums ring-8 ring-sand md:left-1/2"
+            className="tl-dot absolute top-1 left-5 grid size-10 -translate-x-1/2 place-items-center rounded-full bg-maroon text-sm font-bold text-ivory tabular-nums ring-8 ring-sand md:left-1/2"
           >
             {pad2(i + 1)}
           </span>
@@ -76,7 +76,7 @@ export function DrawTimeline({ steps }: { steps: TimelineStep[] }) {
               i % 2 === 0 ? "md:col-start-1 md:pr-16 md:text-right" : "md:col-start-2 md:pl-16",
             )}
           >
-            <h3 className="text-2xl font-extrabold text-ink">{step.title}</h3>
+            <h3 className="text-2xl font-bold text-ink">{step.title}</h3>
             <p className="mt-2 text-ink-soft">{step.text}</p>
           </div>
         </li>

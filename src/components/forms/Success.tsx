@@ -75,7 +75,7 @@ export function Success({ title, text, note, action }: SuccessProps) {
         />
       </svg>
       <div className="ok-copy mx-auto mt-6 max-w-lg">
-        <h2 ref={heading} tabIndex={-1} className="text-3xl font-extrabold text-ink outline-none">
+        <h2 ref={heading} tabIndex={-1} className="text-3xl font-bold text-ink outline-none">
           {title}
         </h2>
         <p className="mt-3 text-lg text-ink">{text}</p>
@@ -102,7 +102,7 @@ interface FailureProps {
 export function Failure({ title, text, detail, whatsapp, whatsappLabel }: FailureProps) {
   return (
     <div role="alert" className="rounded-[22px] border border-maroon/25 bg-maroon/[0.06] p-6">
-      <p className="flex items-center gap-2 text-lg font-extrabold text-maroon">
+      <p className="flex items-center gap-2 text-lg font-bold text-maroon">
         <CircleAlert aria-hidden="true" className="size-5" />
         {title}
       </p>

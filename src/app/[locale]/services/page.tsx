@@ -62,7 +62,7 @@ export default async function ServicesPage({ params }: PageProps<"/[locale]/serv
                   </p>
                   <SplitReveal
                     as="h2"
-                    className="mt-5 text-[clamp(2.75rem,6vw,5.5rem)] leading-[0.98] font-extrabold tracking-tight text-ink hi:leading-[1.2]"
+                    className="mt-5 font-serif text-[clamp(2.75rem,6vw,5.5rem)] leading-[0.98] font-medium tracking-tight text-ink hi:leading-[1.2]"
                   >
                     {tx(service.title, locale)}
                   </SplitReveal>

@@ -130,7 +130,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
                   onClick={onClose}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "mm-link flex items-baseline gap-4 py-1.5 text-[clamp(2rem,8.5vw,3.5rem)] leading-[1.1] font-extrabold tracking-tight hi:leading-[1.3]",
+                    "mm-link flex items-baseline gap-4 py-1.5 font-serif text-[clamp(2rem,8.5vw,3.5rem)] leading-[1.1] font-medium tracking-tight hi:leading-[1.3]",
                     active ? "text-ember" : "text-ivory hover:text-ember",
                   )}
                 >

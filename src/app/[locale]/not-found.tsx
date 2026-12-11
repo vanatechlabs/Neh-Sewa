@@ -36,11 +36,13 @@ export default function NotFound() {
         <p className="eyebrow mx-auto items-center text-ember">{t("eyebrow")}</p>
         <p
           aria-hidden="true"
-          className="mt-8 flex items-end justify-center text-[clamp(7rem,26vw,18rem)] leading-[0.8] font-extrabold tracking-tighter text-sand"
+          className="mt-8 flex items-end justify-center text-[clamp(7rem,26vw,18rem)] leading-[0.8] font-semibold tracking-tighter text-sand"
         >
           4<CssDiya />4
         </p>
-        <h1 className="mx-auto mt-10 max-w-2xl text-display font-extrabold text-balance">{t("title")}</h1>
+        <h1 className="mx-auto mt-10 max-w-2xl font-serif text-display font-medium text-balance">
+          {t("title")}
+        </h1>
         <p className="mx-auto mt-5 max-w-xl text-lg text-sand/80">{t("text")}</p>
         <div className="mt-10 flex flex-wrap justify-center gap-3">
           <Button href="/" variant="light" size="lg">

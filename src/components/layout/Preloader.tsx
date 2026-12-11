@@ -112,7 +112,7 @@ export function Preloader() {
           </svg>
           <BrandMark size={96} priority className="pl-mark size-24 opacity-0" />
         </div>
-        <div className="relative h-12 w-48 overflow-hidden text-center text-4xl font-extrabold text-ivory">
+        <div className="relative h-12 w-48 overflow-hidden text-center text-4xl font-bold text-ivory">
           <span className="pl-en absolute inset-0 opacity-0" lang="en">
             Neh
           </span>

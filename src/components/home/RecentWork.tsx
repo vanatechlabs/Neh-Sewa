@@ -36,7 +36,7 @@ function WorkCard({ item }: { item: WorkItem }) {
         <span className={cn("size-2 rounded-full", tone.bg)} aria-hidden="true" />
         {tc(item.cause)}
       </div>
-      <h3 className="mt-2 text-2xl font-extrabold text-ink">{tx(item.title, locale)}</h3>
+      <h3 className="mt-2 text-2xl font-bold text-ink">{tx(item.title, locale)}</h3>
       <p className="mt-1 inline-flex items-center gap-1.5 text-ink-soft">
         <MapPin aria-hidden="true" className="size-4" />
         {tx(item.place, locale)}

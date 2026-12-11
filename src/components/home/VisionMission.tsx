@@ -59,14 +59,14 @@ export function VisionMission({ number = "08" }: { number?: string }) {
         <div className="mt-14 space-y-20 md:space-y-28">
           {blocks.map((block, i) => (
             <div key={block.label} className="grid gap-6 lg:grid-cols-12">
-              <h2 className="text-sm font-extrabold tracking-[0.16em] text-maroon uppercase lg:col-span-2 lg:pt-4 hi:text-lg hi:tracking-normal hi:normal-case">
+              <h2 className="text-sm font-bold tracking-[0.16em] text-maroon uppercase lg:col-span-2 lg:pt-4 hi:text-lg hi:tracking-normal hi:normal-case">
                 {block.label}
               </h2>
               <p
                 className={
                   i === 0
-                    ? "vm-text text-[clamp(1.9rem,4.6vw,4.25rem)] leading-[1.12] font-extrabold tracking-tight text-ink lg:col-span-10 hi:leading-[1.35]"
-                    : "vm-text text-[clamp(1.9rem,4.6vw,4.25rem)] leading-[1.12] font-extrabold tracking-tight text-maroon lg:col-span-10 lg:col-start-3 hi:leading-[1.35]"
+                    ? "vm-text font-serif text-[clamp(1.9rem,4.6vw,4.25rem)] leading-[1.12] font-medium tracking-tight text-ink lg:col-span-10 hi:leading-[1.35]"
+                    : "vm-text font-serif text-[clamp(1.9rem,4.6vw,4.25rem)] leading-[1.12] font-medium tracking-tight text-maroon lg:col-span-10 lg:col-start-3 hi:leading-[1.35]"
                 }
               >
                 {block.text}

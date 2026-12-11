@@ -33,7 +33,7 @@ export function FinalBanner() {
         <p className="eyebrow mx-auto mt-4 items-center text-ember">{t("eyebrow")}</p>
         <SplitReveal
           as="h2"
-          className="mx-auto mt-8 max-w-5xl text-[clamp(2.5rem,7vw,6.5rem)] leading-[1] font-extrabold tracking-tight text-balance hi:leading-[1.2]"
+          className="mx-auto mt-8 max-w-5xl font-serif text-[clamp(2.5rem,7vw,6.5rem)] leading-[1] font-medium tracking-tight text-balance hi:leading-[1.2]"
         >
           {t("title")}
         </SplitReveal>

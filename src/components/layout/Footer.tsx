@@ -44,7 +44,7 @@ export function Footer() {
             <p className="eyebrow text-ember">{t("ctaEyebrow")}</p>
             <SplitReveal
               as="p"
-              className="mt-6 text-[clamp(2.6rem,7vw,6.5rem)] leading-[0.98] font-extrabold tracking-tight text-ivory hi:leading-[1.2]"
+              className="mt-6 font-serif text-[clamp(2.6rem,7vw,6.5rem)] leading-[0.98] font-medium tracking-tight text-ivory hi:leading-[1.2]"
             >
               {t("ctaTitle")}
             </SplitReveal>

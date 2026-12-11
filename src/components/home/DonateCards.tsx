@@ -31,7 +31,7 @@ function ItemCard({ item }: { item: DonationItem }) {
           {tc(item.cause)}
         </span>
       </div>
-      <h3 className="mt-6 text-2xl font-extrabold text-ink">{name}</h3>
+      <h3 className="mt-6 text-2xl font-bold text-ink">{name}</h3>
       <p className="mt-1 text-ink-soft">
         <span className="font-bold text-ink">{formatINR(item.price, locale)}</span> {tx(item.unit, locale)}
       </p>
@@ -63,7 +63,7 @@ function ItemCard({ item }: { item: DonationItem }) {
               max={MAX_QTY}
               value={qty}
               onChange={(e) => setQty(clamp(Math.round(Number(e.target.value) || 1), 1, MAX_QTY))}
-              className="w-12 bg-transparent text-center text-lg font-extrabold text-ink tabular-nums outline-none focus-visible:ring-2 focus-visible:ring-saffron"
+              className="w-12 bg-transparent text-center text-lg font-bold text-ink tabular-nums outline-none focus-visible:ring-2 focus-visible:ring-saffron"
             />
             <button
               type="button"
@@ -76,7 +76,7 @@ function ItemCard({ item }: { item: DonationItem }) {
           </div>
           <p className="text-right">
             <span className="block text-xs font-semibold text-ink-soft">{t("total")}</span>
-            <span className="text-xl font-extrabold text-ink tabular-nums" aria-live="polite">
+            <span className="text-xl font-bold text-ink tabular-nums" aria-live="polite">
               {formatINR(total, locale)}
             </span>
           </p>

@@ -59,7 +59,7 @@ export function PageBanner({
           as="h1"
           immediate
           delay={0.15}
-          className="mt-6 max-w-5xl text-[clamp(2.5rem,6.4vw,5.75rem)] leading-[1] font-extrabold tracking-tight text-balance hi:leading-[1.2]"
+          className="mt-6 max-w-5xl font-serif text-[clamp(2.5rem,6.4vw,5.75rem)] leading-[1] font-medium tracking-tight text-balance hi:leading-[1.2]"
         >
           {title}
         </SplitReveal>

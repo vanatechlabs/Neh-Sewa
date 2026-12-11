@@ -100,7 +100,7 @@ export function TrustStrip() {
       <div className="container-x">
         {/* Intro */}
         <div className="mx-auto max-w-3xl text-center">
-          <p className="flex items-center justify-center gap-3 text-sm font-semibold tracking-[0.14em] text-saffron-deep uppercase hi:text-base hi:tracking-normal">
+          <p className="flex items-center justify-center gap-3 text-sm font-bold tracking-[0.2em] text-saffron-deep uppercase hi:text-base hi:tracking-normal">
             <span aria-hidden="true" className="h-px w-12 bg-saffron/60 sm:w-20" />
             <span aria-hidden="true">·</span>
             {t("eyebrow")}
@@ -110,13 +110,13 @@ export function TrustStrip() {
           <h2
             id="trust-title"
             className={cn(
-              "mt-3 text-[clamp(1.9rem,4vw,2.9rem)] leading-[1.1] font-semibold tracking-[-0.02em] text-balance",
+              "mt-3 font-serif text-[clamp(1.9rem,4vw,2.65rem)] leading-[1.08] font-medium tracking-tight text-balance",
               heading,
             )}
           >
             {t("titleStart")} <span className="text-saffron">{t("titleAccent")}</span>
           </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-[1.05rem] leading-relaxed text-pretty text-ink-soft">
+          <p className="mx-auto mt-3 max-w-2xl text-[1.05rem] leading-relaxed font-semibold text-pretty text-ink-soft">
             {t("subtitle")}
           </p>
         </div>
@@ -149,25 +149,25 @@ export function TrustStrip() {
           <div className="lg:col-span-6 lg:flex lg:items-center">
             <span aria-hidden="true" className="mx-10 hidden h-44 w-px shrink-0 bg-saffron/30 lg:block" />
             <div>
-              <p className="inline-flex rounded-full bg-saffron/12 px-3 py-1 text-xs font-semibold tracking-[0.12em] text-saffron-deep uppercase hi:text-sm hi:tracking-normal">
+              <p className="inline-flex rounded-full bg-saffron/12 px-3 py-1 text-xs font-bold tracking-[0.2em] text-saffron-deep uppercase hi:text-sm hi:tracking-normal">
                 {t("promiseLabel")}
               </p>
               <h3
                 className={cn(
-                  "mt-3 text-[clamp(1.6rem,3vw,2.3rem)] leading-[1.15] font-semibold tracking-[-0.02em]",
+                  "mt-3 font-serif text-[clamp(1.6rem,3vw,2.2rem)] leading-[1.08] font-medium tracking-tight",
                   heading,
                 )}
               >
                 {t("promiseStart")} <span className="text-saffron">{t("promiseAccent")}</span>
               </h3>
-              <p className="mt-3 max-w-xl text-[1.02rem] leading-relaxed text-pretty text-ink-soft">
+              <p className="mt-3 max-w-xl text-[1.02rem] leading-relaxed font-medium text-pretty text-ink-soft">
                 {t.rich("promiseText", {
                   b: (chunks) => <strong className="font-semibold text-ink">{chunks}</strong>,
                 })}
               </p>
               <Link
                 href="/about"
-                className="group mt-5 inline-flex items-center gap-2 rounded-full border-[1.5px] border-saffron px-5 py-2.5 text-[0.95rem] font-semibold text-saffron-deep transition-colors duration-300 hover:bg-saffron hover:text-night"
+                className="group mt-5 inline-flex items-center gap-2 rounded-full border-[1.5px] border-saffron px-5 py-2.5 text-[0.8rem] font-bold tracking-wider text-saffron-deep uppercase transition-colors duration-300 hover:bg-saffron hover:text-night"
               >
                 {t("cta")}
                 <ArrowRight
@@ -200,10 +200,12 @@ export function TrustStrip() {
                   <Icon aria-hidden="true" className="size-5" strokeWidth={1.75} />
                 </span>
                 <div className="min-w-0">
-                  <h3 className={cn("text-[1.05rem] font-semibold tracking-[-0.01em]", heading)}>
+                  <h3 className={cn("text-[1.05rem] font-bold tracking-[-0.01em]", heading)}>
                     {t(`${key}.title`)}
                   </h3>
-                  <p className="mt-1 text-[0.92rem] leading-relaxed text-ink-soft">{t(`${key}.text`)}</p>
+                  <p className="mt-1 text-[0.92rem] leading-relaxed font-medium text-ink-soft">
+                    {t(`${key}.text`)}
+                  </p>
                 </div>
               </div>
             </article>
@@ -216,7 +218,7 @@ export function TrustStrip() {
         >
           <ShieldCheck aria-hidden="true" className="size-7 shrink-0 text-[#df6a12]" strokeWidth={1.75} />
           <span aria-hidden="true" className="h-8 w-px shrink-0 bg-saffron/50" />
-          <p className="text-[0.95rem] leading-relaxed text-ink">{td("text")}</p>
+          <p className="text-[0.95rem] leading-relaxed font-medium text-ink">{td("text")}</p>
         </div>
       </div>
     </section>

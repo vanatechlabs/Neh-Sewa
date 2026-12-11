@@ -34,8 +34,8 @@
 
   --font-sans: var(--font-inter), var(--font-mukta), ui-sans-serif, system-ui, sans-serif;
   --font-hindi: var(--font-mukta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  /* Sewa display serif (Eczar). To use it for every heading, add font-sewa to the h1–h3 styles. */
-  --font-sewa: var(--font-eczar), var(--font-mukta), Georgia, serif;
+  /* Headings: serif, medium weight, like the Design House site (Georgia on Windows); Mukta covers Devanagari. */
+  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, var(--font-mukta), serif;
 
   /* Capped by height too, so the hero title never collides with the navbar on short screens. */
   --text-hero: clamp(2.75rem, min(8vw, 12vh), 7.5rem);
@@ -51,7 +51,7 @@
   --text-body--line-height: 1.7;
   --text-eyebrow: 0.75rem;
   --text-eyebrow--line-height: 1.2;
-  --text-eyebrow--letter-spacing: 0.16em;
+  --text-eyebrow--letter-spacing: 0.2em;
 
   --radius-card: 24px;
 
@@ -140,6 +140,8 @@ html:lang(hi) {
     background: var(--color-ivory);
     color: var(--color-ink);
     font-family: var(--font-sans);
+    /* Medium body text, like the Design House site. */
+    font-weight: 500;
     font-size: var(--text-body);
     line-height: var(--text-body--line-height);
     overflow-x: clip;

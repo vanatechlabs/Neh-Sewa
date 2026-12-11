@@ -42,12 +42,12 @@ export function FooterGiant() {
       <div className="container-x flex flex-col pb-4">
         <span
           data-text={first}
-          className="fg-line block text-[clamp(4rem,17vw,17rem)] leading-[0.85] font-extrabold tracking-tighter whitespace-nowrap text-ivory/[0.07] before:content-[attr(data-text)] hi:leading-[1.05]"
+          className="fg-line block font-serif text-[clamp(4rem,17vw,17rem)] leading-[0.85] font-medium tracking-tight whitespace-nowrap text-ivory/[0.07] before:content-[attr(data-text)] hi:leading-[1.05]"
         />
         <span
           lang={locale === "hi" ? "en" : "hi"}
           data-text={second}
-          className="fg-line -mt-[0.1em] block self-end text-[clamp(3rem,12vw,12rem)] leading-[1.05] font-extrabold whitespace-nowrap text-saffron/[0.16] before:content-[attr(data-text)]"
+          className="fg-line -mt-[0.1em] block self-end font-serif text-[clamp(3rem,12vw,12rem)] leading-[1.05] font-medium whitespace-nowrap text-saffron/[0.16] before:content-[attr(data-text)]"
         />
       </div>
     </div>

@@ -8,7 +8,7 @@ export function DemoBadge({ className }: { className?: string }) {
     <span
       title={t("demoNote")}
       className={cn(
-        "inline-flex items-center rounded-full border border-dashed border-current bg-ivory/90 px-2.5 py-0.5 text-[0.68rem] font-extrabold tracking-[0.14em] text-maroon uppercase",
+        "inline-flex items-center rounded-full border border-dashed border-current bg-ivory/90 px-2.5 py-0.5 text-[0.68rem] font-bold tracking-[0.14em] text-maroon uppercase",
         className,
       )}
     >

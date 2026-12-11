@@ -139,7 +139,7 @@ export function VideoModal({ helper, onClose }: VideoModalProps) {
         </div>
 
         <div className="mt-5 text-ivory">
-          <p className="text-xl font-extrabold">{name}</p>
+          <p className="text-xl font-bold">{name}</p>
           <p className="mt-1 text-sand/80">“{tx(helper.quote, locale)}”</p>
         </div>
       </div>

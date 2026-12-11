@@ -77,7 +77,7 @@ export function HisaabExplorer({ entries, isDemo }: { entries: HisaabEntry[]; is
         {cards.map((card) => (
           <div key={card.label} className={cn("rounded-[24px] p-6 md:p-8", card.className)}>
             <p className="text-sm font-semibold">{card.label}</p>
-            <p className="mt-3 text-[clamp(1.5rem,3vw,2.5rem)] leading-none font-extrabold tabular-nums">
+            <p className="mt-3 text-[clamp(1.5rem,3vw,2.5rem)] leading-none font-semibold tabular-nums">
               {card.value}
             </p>
           </div>
@@ -177,7 +177,7 @@ export function HisaabExplorer({ entries, isDemo }: { entries: HisaabEntry[]; is
                     </td>
                     <td
                       className={cn(
-                        "px-5 py-4 text-right font-extrabold whitespace-nowrap tabular-nums",
+                        "px-5 py-4 text-right font-bold whitespace-nowrap tabular-nums",
                         e.kind === "in" ? "text-leaf-deep" : "text-maroon",
                       )}
                     >
@@ -217,7 +217,7 @@ export function HisaabExplorer({ entries, isDemo }: { entries: HisaabEntry[]; is
                   </div>
                   <p
                     className={cn(
-                      "shrink-0 text-lg font-extrabold tabular-nums",
+                      "shrink-0 text-lg font-bold tabular-nums",
                       e.kind === "in" ? "text-leaf-deep" : "text-maroon",
                     )}
                   >

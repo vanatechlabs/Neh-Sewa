@@ -106,7 +106,7 @@ export function ServicesStack({ number = "02" }: { number?: string }) {
                       <span aria-hidden="true" className="h-px w-10 bg-current opacity-50" />
                       <span>{tx(service.short, locale)}</span>
                     </p>
-                    <h3 className="mt-6 text-[clamp(2.75rem,7vw,6.5rem)] leading-[0.95] font-extrabold tracking-tighter hi:leading-[1.15]">
+                    <h3 className="mt-6 font-serif text-[clamp(2.75rem,7vw,6.5rem)] leading-[0.95] font-medium tracking-tight hi:leading-[1.15]">
                       {tx(service.title, locale)}
                     </h3>
                     <p className={cn("mt-6 max-w-xl text-lg", tone.soft)}>{tx(service.intro, locale)}</p>

@@ -9,7 +9,7 @@ function Row({ words, filledEvery }: { words: string[]; filledEvery?: number }) 
         <span key={`${word}-${i}`} className="flex items-center">
           <span
             className={cn(
-              "px-6 text-[clamp(3.5rem,11vw,10rem)] leading-[1.15] font-extrabold tracking-tight whitespace-nowrap md:px-10",
+              "px-6 font-serif text-[clamp(3.5rem,11vw,10rem)] leading-[1.15] font-medium tracking-tight whitespace-nowrap md:px-10",
               filledEvery && i % filledEvery === 1 ? "text-maroon" : "text-stroke-ink",
             )}
           >

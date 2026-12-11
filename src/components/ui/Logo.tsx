@@ -106,7 +106,7 @@ export function Logo({ locale, className, tone = "dark", priority }: LogoProps) 
       <span className="flex flex-col leading-none">
         <span
           className={cn(
-            "text-[1.15rem] font-extrabold tracking-tight",
+            "text-[1.15rem] font-bold tracking-tight",
             tone === "light" ? "text-ivory" : "text-ink",
           )}
         >

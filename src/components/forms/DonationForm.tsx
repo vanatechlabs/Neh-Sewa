@@ -314,7 +314,7 @@ export function DonationForm({ preset = {} }: { preset?: DonationPreset }) {
           <div className="w-full space-y-3 text-center sm:text-left lg:text-center">
             <div>
               <p className="text-xs font-semibold text-ink-soft">{t("payTo")}</p>
-              <p className="font-extrabold">{site.upi.payeeName}</p>
+              <p className="font-bold">{site.upi.payeeName}</p>
             </div>
             <div>
               <p className="text-xs font-semibold text-ink-soft">{t("upiId")}</p>
@@ -403,7 +403,7 @@ export function DonationForm({ preset = {} }: { preset?: DonationPreset }) {
             <h2
               ref={step === 0 ? stepHeading : undefined}
               tabIndex={-1}
-              className="text-title font-extrabold text-ink outline-none"
+              className="font-serif text-title font-medium text-ink outline-none"
             >
               {t("causeLabel")}
             </h2>
@@ -425,7 +425,7 @@ export function DonationForm({ preset = {} }: { preset?: DonationPreset }) {
                     <span className={cn("grid size-12 place-items-center rounded-2xl", tone.bg, tone.text)}>
                       <CauseIcon cause={s.cause} className="size-6" />
                     </span>
-                    <span className="text-lg font-extrabold text-ink">{tx(s.title, locale)}</span>
+                    <span className="text-lg font-bold text-ink">{tx(s.title, locale)}</span>
                     <span className="text-sm text-ink-soft">{tx(s.short, locale)}</span>
                     {active && (
                       <span className="absolute top-4 right-4 grid size-6 place-items-center rounded-full bg-maroon text-ivory">
@@ -443,7 +443,7 @@ export function DonationForm({ preset = {} }: { preset?: DonationPreset }) {
             )}
 
             <div>
-              <h3 className="text-lg font-extrabold text-ink">{t("itemsLabel")}</h3>
+              <h3 className="text-lg font-bold text-ink">{t("itemsLabel")}</h3>
               <ul className="mt-4 divide-y divide-ink/10 rounded-[22px] border border-ink/10">
                 {itemsForCause(cause).map((item) => {
                   const qty = items[item.id] ?? 0;
@@ -488,7 +488,7 @@ export function DonationForm({ preset = {} }: { preset?: DonationPreset }) {
                             value={qty}
                             onChange={(e) => setQty(item.id, Number(e.target.value))}
                             aria-label={`${t("itemsLabel")}: ${itemName}`}
-                            className="w-12 bg-transparent text-center font-extrabold tabular-nums outline-none focus-visible:ring-2 focus-visible:ring-saffron"
+                            className="w-12 bg-transparent text-center font-bold tabular-nums outline-none focus-visible:ring-2 focus-visible:ring-saffron"
                           />
                           <button
                             type="button"
@@ -499,7 +499,7 @@ export function DonationForm({ preset = {} }: { preset?: DonationPreset }) {
                             <Plus aria-hidden="true" className="size-4" />
                           </button>
                         </div>
-                        <span className="w-20 text-right font-extrabold text-ink tabular-nums">
+                        <span className="w-20 text-right font-bold text-ink tabular-nums">
                           {formatINR(item.price * qty, locale)}
                         </span>
                       </div>
@@ -550,7 +550,7 @@ export function DonationForm({ preset = {} }: { preset?: DonationPreset }) {
             <h2
               ref={step === 1 ? stepHeading : undefined}
               tabIndex={-1}
-              className="mb-2 text-title font-extrabold text-ink outline-none"
+              className="mb-2 font-serif text-title font-medium text-ink outline-none"
             >
               {t("stepDetails")}
             </h2>
@@ -607,7 +607,7 @@ export function DonationForm({ preset = {} }: { preset?: DonationPreset }) {
               <h2
                 ref={step === 2 ? stepHeading : undefined}
                 tabIndex={-1}
-                className="text-title font-extrabold text-ink outline-none"
+                className="font-serif text-title font-medium text-ink outline-none"
               >
                 {t("payTitle", { amount: formatINR(total, locale) })}
               </h2>
@@ -724,7 +724,7 @@ export function DonationForm({ preset = {} }: { preset?: DonationPreset }) {
         <div className="space-y-4 lg:sticky lg:top-28">
           <div className="rounded-[28px] bg-night p-6 text-ivory shadow-warm-lg md:p-8">
             <p className="eyebrow text-ember">{t("summary")}</p>
-            <p className="mt-5 flex items-center gap-2 text-xl font-extrabold">
+            <p className="mt-5 flex items-center gap-2 text-xl font-bold">
               <CauseIcon cause={cause} className="size-5 text-ember" />
               {tc(cause)}
             </p>
@@ -747,7 +747,7 @@ export function DonationForm({ preset = {} }: { preset?: DonationPreset }) {
             </ul>
             <div className="mt-5 flex items-end justify-between border-t border-ivory/15 pt-5">
               <span className="font-semibold text-sand/80">{t("total")}</span>
-              <span className="text-4xl font-extrabold text-ember tabular-nums" aria-live="polite">
+              <span className="text-4xl font-bold text-ember tabular-nums" aria-live="polite">
                 {formatINR(total, locale)}
               </span>
             </div>

@@ -73,7 +73,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
               <Reveal key={chapter.label} className="grid gap-6 py-12 md:grid-cols-12 md:py-16">
                 <div className="md:col-span-3">
                   <p className="flex items-baseline gap-3">
-                    <span className="text-5xl font-extrabold text-saffron-deep tabular-nums md:text-6xl">
+                    <span className="text-5xl font-bold text-saffron-deep tabular-nums md:text-6xl">
                       {pad2(i + 1)}
                     </span>
                     <span className="text-sm font-bold tracking-[0.16em] text-maroon uppercase hi:text-base hi:tracking-normal hi:normal-case">
@@ -82,7 +82,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
                   </p>
                 </div>
                 <div className="md:col-span-8 md:col-start-5">
-                  <h3 className="text-title font-extrabold text-ink">{chapter.title}</h3>
+                  <h3 className="font-serif text-title font-medium text-ink">{chapter.title}</h3>
                   <p className="mt-4 max-w-2xl text-lg text-ink-soft">{chapter.text}</p>
                 </div>
               </Reveal>
@@ -111,7 +111,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
           <div className="lg:col-span-6 lg:col-start-7">
             <SectionHeading eyebrow={t("founderEyebrow")} title={t("founderTitle")} tone="dark" number="02" />
             <Reveal className="mt-10 space-y-6">
-              <p className="text-[clamp(1.6rem,3vw,2.4rem)] font-extrabold text-ember">
+              <p className="font-serif text-[clamp(1.6rem,3vw,2.4rem)] font-medium text-ember">
                 {hasOwnerName ? tx(site.owner.name, locale) : <SetupHint label="founder name" />}
               </p>
               <dl className="grid gap-4 sm:grid-cols-2">
@@ -162,7 +162,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
                 <WovenPattern id={`value-${key}`} className="-z-10 opacity-[0.06]" />
                 <Icon aria-hidden="true" className="size-8" />
                 <div className="mt-10">
-                  <h3 className="text-[clamp(1.75rem,3vw,2.75rem)] leading-tight font-extrabold">
+                  <h3 className="font-serif text-[clamp(1.75rem,3vw,2.75rem)] leading-tight font-medium">
                     {t(`${key}Title`)}
                   </h3>
                   <p className={cn("mt-3 max-w-md text-lg", soft)}>{t(`${key}Text`)}</p>

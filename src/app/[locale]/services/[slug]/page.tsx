@@ -85,7 +85,7 @@ export default async function ServiceDetailPage({ params }: PageProps<"/[locale]
                   >
                     <span
                       className={cn(
-                        "grid size-11 shrink-0 place-items-center rounded-full font-extrabold tabular-nums",
+                        "grid size-11 shrink-0 place-items-center rounded-full font-bold tabular-nums",
                         tone.bg,
                         tone.text,
                       )}
@@ -147,7 +147,7 @@ export default async function ServiceDetailPage({ params }: PageProps<"/[locale]
                           </span>
                         </th>
                         <td className="px-5 py-4 text-right whitespace-nowrap">
-                          <span className="font-extrabold text-ink tabular-nums">
+                          <span className="font-bold text-ink tabular-nums">
                             {formatINR(item.price, locale)}
                           </span>{" "}
                           <span className="text-sm text-ink-soft">{tx(item.unit, locale)}</span>
@@ -206,7 +206,7 @@ export default async function ServiceDetailPage({ params }: PageProps<"/[locale]
                 )}
               >
                 <p className="text-sm font-bold">{tx(service.short, locale)}</p>
-                <h2 className="mt-3 text-3xl font-extrabold">{t("boxTitle", { name })}</h2>
+                <h2 className="mt-3 text-3xl font-bold">{t("boxTitle", { name })}</h2>
                 <p className="mt-3">{t("boxText")}</p>
                 <ul className="mt-6 space-y-2">
                   {items.map((item) => (
@@ -264,7 +264,7 @@ export default async function ServiceDetailPage({ params }: PageProps<"/[locale]
               >
                 <Artwork media={other.media} className="aspect-square rounded-[18px]" sizes="7rem" hideChip />
                 <span>
-                  <span className="block text-2xl font-extrabold text-ink">{tx(other.title, locale)}</span>
+                  <span className="block text-2xl font-bold text-ink">{tx(other.title, locale)}</span>
                   <span className="mt-1 block text-ink-soft">{tx(other.short, locale)}</span>
                 </span>
                 <ArrowUpRight
