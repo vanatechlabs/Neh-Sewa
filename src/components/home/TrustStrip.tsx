@@ -4,9 +4,13 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import handsHeart from "@/assets/iconsbg/handbg.png";
 import lotus from "@/assets/iconsbg/lotus.png";
+// direct-blurred.webp is direct.webp with the sample QR codes and bank logos blurred,
+// so no one tries to scan them or reads them as a bank tie-up.
+import directImage from "@/assets/image/direct-blurred.webp";
 import featureImage from "@/assets/image/aa1.webp";
 import openImage from "@/assets/image/open.webp";
 import privateImage from "@/assets/image/private.webp";
+import proofImage from "@/assets/image/proof.webp";
 import { Link } from "@/i18n/navigation";
 import { Reveal } from "@/components/motion/Reveal";
 import { Artwork } from "@/components/ui/Artwork";
@@ -15,10 +19,9 @@ import { cn } from "@/lib/utils";
 
 /*
  * Photos for this section. The feature photo is src/assets/image/aa1.webp, shown
- * at its own proportions. The "private" and "open" cards use private.webp and
- * open.webp from the same folder. For the other cards, import a photo the same
- * way (or put it in /public and set `src`), then describe it in `alt`.
- * While `src` is empty a soft placeholder pattern is shown.
+ * at its own proportions. The four cards use private, open, proof and direct
+ * (blurred) from the same folder. To change one, import another photo the same way
+ * (or put it in /public and set `src`), then describe it in `alt`.
  */
 const featurePhoto: Media = {
   src: featureImage.src,
@@ -60,15 +63,25 @@ const items: { key: Key; Icon: LucideIcon; photo: Media }[] = [
     key: "proof",
     Icon: Camera,
     photo: {
-      src: "",
+      src: proofImage.src,
       art: "vastra",
-      alt: { en: "Warm blankets ready to give", hi: "बाँटने के लिए तैयार गरम कंबल" },
+      alt: {
+        en: "Photographing a smiling elder in her new shawl, with her consent",
+        hi: "नई शॉल ओढ़े मुस्कुराती एक बुज़ुर्ग की, उनकी सहमति से, फ़ोटो लेते हुए",
+      },
     },
   },
   {
     key: "upi",
     Icon: Smartphone,
-    photo: { src: "", art: "night", alt: { en: "Paying by UPI on a phone", hi: "फ़ोन पर UPI से भुगतान" } },
+    photo: {
+      src: directImage.src,
+      art: "night",
+      alt: {
+        en: "Scanning a UPI QR code with a phone at a drive",
+        hi: "ड्राइव पर फ़ोन से UPI QR कोड स्कैन करते हुए",
+      },
+    },
   },
 ];
 

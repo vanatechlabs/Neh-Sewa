@@ -225,14 +225,14 @@
     }
   },
   "marquee": {
-    "food": "Donate food online",
-    "blankets": "Blanket donation for the homeless",
-    "gau": "Gau Sewa donation",
-    "upi": "Donate by UPI",
-    "clothes": "Winter clothes donation",
-    "hungry": "Feed the hungry",
-    "fodder": "Fodder for street cows",
-    "open": "Transparent donation accounts"
+    "ann": "Ann Daan",
+    "kapda": "Kapda Daan",
+    "gau": "Gau Sewa",
+    "winter": "Help the needy this winter",
+    "birthday": "Give on your birthday",
+    "memory": "Daan in memory of a loved one",
+    "elders": "Care for elders on the street",
+    "warmth": "Small daan, big warmth"
   },
   "services": {
     "eyebrow": "What we do",
