@@ -265,15 +265,6 @@ html:not(.motion-ok) [data-preloader] {
     text-transform: none;
   }
 
-  .text-stroke {
-    color: transparent;
-    -webkit-text-stroke: 1.5px currentColor;
-  }
-  .text-stroke-ink {
-    color: transparent;
-    -webkit-text-stroke: 1.5px var(--color-ink);
-  }
-
   .glass {
     background: rgb(251 246 238 / 0.08);
     backdrop-filter: blur(14px) saturate(140%);

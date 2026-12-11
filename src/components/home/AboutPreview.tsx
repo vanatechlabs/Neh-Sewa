@@ -54,7 +54,10 @@ export function AboutPreview({ number = "01" }: { number?: string }) {
   const bold = (chunks: React.ReactNode) => <strong className="font-semibold text-ink">{chunks}</strong>;
 
   return (
-    <section aria-labelledby="about-title" className="relative overflow-x-clip bg-ivory py-12 md:py-16">
+    <section
+      aria-labelledby="about-title"
+      className="relative overflow-x-clip bg-ivory pt-12 pb-6 md:pt-16 md:pb-8"
+    >
       <div className="container-x grid gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
         {/* Photo collage: one tall photo and two stacked */}
         <Reveal className="grid h-[28rem] grid-cols-2 grid-rows-2 gap-3 sm:h-[36rem] sm:gap-4 lg:h-full lg:min-h-[38rem]">

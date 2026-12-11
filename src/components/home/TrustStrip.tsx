@@ -4,6 +4,9 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import handsHeart from "@/assets/iconsbg/handbg.png";
 import lotus from "@/assets/iconsbg/lotus.png";
+import featureImage from "@/assets/image/aa1.webp";
+import openImage from "@/assets/image/open.webp";
+import privateImage from "@/assets/image/private.webp";
 import { Link } from "@/i18n/navigation";
 import { Reveal } from "@/components/motion/Reveal";
 import { Artwork } from "@/components/ui/Artwork";
@@ -11,14 +14,19 @@ import type { Media } from "@/types";
 import { cn } from "@/lib/utils";
 
 /*
- * Photos for this section. Put your files in /public/images/trust/ and set `src`,
- * e.g. "/images/trust/feature.jpg", then describe the photo in `alt`.
+ * Photos for this section. The feature photo is src/assets/image/aa1.webp, shown
+ * at its own proportions. The "private" and "open" cards use private.webp and
+ * open.webp from the same folder. For the other cards, import a photo the same
+ * way (or put it in /public and set `src`), then describe it in `alt`.
  * While `src` is empty a soft placeholder pattern is shown.
  */
 const featurePhoto: Media = {
-  src: "",
+  src: featureImage.src,
   art: "warm",
-  alt: { en: "Neh Sewa handing over a warm meal", hi: "गरम भोजन देती नेह सेवा" },
+  alt: {
+    en: "Three moments of sewa: a warm cover for a cow, a hot meal served by the road and a shawl for an elder",
+    hi: "सेवा के तीन पल: गाय के लिए गरम कवर, सड़क किनारे गरम भोजन और एक बुज़ुर्ग के लिए शॉल",
+  },
 };
 
 type Key = "private" | "accounts" | "proof" | "upi";
@@ -28,15 +36,25 @@ const items: { key: Key; Icon: LucideIcon; photo: Media }[] = [
     key: "private",
     Icon: HandHeart,
     photo: {
-      src: "",
+      src: privateImage.src,
       art: "warm",
-      alt: { en: "A person Neh Sewa helped", hi: "नेह सेवा से मदद पाने वाले व्यक्ति" },
+      alt: {
+        en: "Loading bundles of blankets from a car by the roadside for a winter drive",
+        hi: "सर्दियों की ड्राइव के लिए सड़क किनारे कार से कंबलों के गट्ठर उतारते हुए",
+      },
     },
   },
   {
     key: "accounts",
     Icon: Coins,
-    photo: { src: "", art: "ann", alt: { en: "Food being cooked for a drive", hi: "सेवा के लिए बनता भोजन" } },
+    photo: {
+      src: openImage.src,
+      art: "ann",
+      alt: {
+        en: "Writing every bill into the account book beside blankets and ration boxes",
+        hi: "कंबलों और राशन के डिब्बों के पास हर बिल को हिसाब की कॉपी में लिखते हुए",
+      },
+    },
   },
   {
     key: "proof",
@@ -126,24 +144,9 @@ export function TrustStrip() {
           <Reveal className="relative overflow-hidden rounded-3xl lg:col-span-6">
             <Artwork
               media={featurePhoto}
-              className="aspect-[16/9] w-full lg:aspect-[2.3/1]"
+              className="aspect-[1693/830] w-full"
               sizes="(min-width: 1024px) 46vw, 92vw"
             />
-            <svg
-              viewBox="0 0 400 90"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-              className="absolute right-0 bottom-0 h-12 w-2/3"
-            >
-              <defs>
-                <linearGradient id="trust-swoosh" x1="0" x2="1" y1="0" y2="0">
-                  <stop offset="0" stopColor="#f7a552" stopOpacity="0" />
-                  <stop offset="0.45" stopColor="#f08a2c" />
-                  <stop offset="1" stopColor="#e8761e" />
-                </linearGradient>
-              </defs>
-              <path d="M0 90C140 86 290 62 400 0V90Z" fill="url(#trust-swoosh)" />
-            </svg>
           </Reveal>
 
           <div className="lg:col-span-6 lg:flex lg:items-center">

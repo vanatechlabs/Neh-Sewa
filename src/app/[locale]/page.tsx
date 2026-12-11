@@ -10,7 +10,7 @@ import { HowItWorks } from "@/components/home/HowItWorks";
 import { ImpactStats } from "@/components/home/ImpactStats";
 import { RecentWork } from "@/components/home/RecentWork";
 import { ServicesStack } from "@/components/home/ServicesStack";
-import { StrokeMarquee } from "@/components/home/StrokeMarquee";
+import { RibbonMarquee } from "@/components/home/RibbonMarquee";
 import { TrustStrip } from "@/components/home/TrustStrip";
 import { VisionMission } from "@/components/home/VisionMission";
 import { YarnLine } from "@/components/motion/YarnLine";
@@ -52,7 +52,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <div className="relative">
         <YarnLine />
         <AboutPreview number={n("about")} />
-        <StrokeMarquee />
+        <RibbonMarquee />
         <ServicesStack number={n("services")} />
         <ImpactStats number={n("impact")} />
         <HowItWorks number={n("how")} />

@@ -225,10 +225,14 @@
     }
   },
   "marquee": {
-    "warmth": "Warmth",
-    "dignity": "Dignity",
-    "sneh": "Sneh",
-    "honesty": "Honesty"
+    "food": "Donate food online",
+    "blankets": "Blanket donation for the homeless",
+    "gau": "Gau Sewa donation",
+    "upi": "Donate by UPI",
+    "clothes": "Winter clothes donation",
+    "hungry": "Feed the hungry",
+    "fodder": "Fodder for street cows",
+    "open": "Transparent donation accounts"
   },
   "services": {
     "eyebrow": "What we do",

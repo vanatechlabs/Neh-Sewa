@@ -72,7 +72,7 @@ export function ServicesStack({ number = "02" }: { number?: string }) {
   );
 
   return (
-    <section ref={root} className="relative bg-ivory pt-16 pb-24 md:pb-36">
+    <section ref={root} className="relative bg-ivory pt-8 pb-24 md:pt-10 md:pb-36">
       <div className="container-x">
         <SectionHeading number={number} eyebrow={t("eyebrow")} title={t("title")} text={t("text")} />
       </div>

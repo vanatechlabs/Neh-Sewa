@@ -13,6 +13,8 @@ interface MarqueeProps {
   direction?: 1 | -1;
   /** Speeds up with scroll velocity and flips with scroll direction. */
   velocity?: boolean;
+  /** Keep the direction when the visitor scrolls up (scrolling still speeds it up). */
+  steady?: boolean;
   label?: string;
 }
 
@@ -22,6 +24,7 @@ export function Marquee({
   speed = 50,
   direction = 1,
   velocity = true,
+  steady = false,
   label,
 }: MarqueeProps) {
   const root = useRef<HTMLDivElement>(null);
@@ -59,7 +62,7 @@ export function Marquee({
               onUpdate(self) {
                 const v = Math.abs(self.getVelocity());
                 boost = Math.max(boost, Math.min(v * 0.18, 900));
-                dir = self.direction === -1 ? -direction : direction;
+                if (!steady) dir = self.direction === -1 ? -direction : direction;
               },
             })
           : null;
