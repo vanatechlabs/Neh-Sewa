@@ -31,14 +31,14 @@ export function BrandMark({ className, size = 44, priority, alt = "" }: BrandMar
 }
 
 /**
- * The full logo (emblem + wordmark + "Gau Sewa · Ann Daan · Kapda Daan") with a
- * transparent background, built from /public/logo.webp by `npm run logo`.
+ * The logo lockup (emblem + "NEH SEWA / नेह सेवा", without the small tagline row)
+ * with a transparent background, built from /public/logo.webp by `npm run logo`.
  * - colour: original colours, for light backgrounds
  * - light:  the same logo with light text, for dark backgrounds
  */
-export const LOGO_FULL_SRC = "/brand/logo-color.png";
-export const LOGO_FULL_LIGHT_SRC = "/brand/logo-light.png";
-const FULL_RATIO = 720 / 332;
+export const LOGO_FULL_SRC = "/brand/logo-lockup-color.png";
+export const LOGO_FULL_LIGHT_SRC = "/brand/logo-lockup-light.png";
+const FULL_RATIO = 908 / 336;
 
 interface FullLogoProps {
   locale: string;
@@ -56,7 +56,7 @@ interface FullLogoProps {
 export function FullLogo({ locale, tone = "light", className, priority, height = 48 }: FullLogoProps) {
   const width = Math.round(height * FULL_RATIO);
   const alt = locale === "hi" ? "नेह सेवा" : "Neh Sewa";
-  const shared = { fill: true, sizes: "200px", quality: 80 } as const;
+  const shared = { fill: true, sizes: "220px", quality: 80 } as const;
   return (
     <span className={cn("relative block shrink-0", className)} style={{ width, height }}>
       <Image

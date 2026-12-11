@@ -3,6 +3,9 @@
 // - public/brand/logo-light.png  full logo, transparent, light text (dark backgrounds)
 // - public/brand/logo-full.png       full logo on white (social share image)
 // - public/brand/logo-mark.png       round emblem with a transparent background
+// - public/brand/logo-lockup-color.png / logo-lockup-light.png
+//   navbar logo: emblem + the two name rows only (no small tagline), name enlarged
+//   and centred; the site sets its own, readable tagline next to it in HTML
 // (Favicons are your own files in /public: favicon.ico, favicon-16x16.png, ... This script leaves them alone.)
 // Assumes the layout of the current logo: a round emblem on the left, text on the right,
 // on a white background. Uses sharp, which ships with Next.js.
@@ -152,8 +155,64 @@ await sharp(light, raw)
   .toFile("public/brand/logo-light.png");
 await sharp(SRC).resize({ width: 1200 }).png({ compressionLevel: 9 }).toFile("public/brand/logo-full.png");
 
+/* ── Navbar lockup: emblem + the two name rows ────────────────────── */
+const LH = 336; // lockup height in px
+let lockupRatio = 0;
+if (bands.length >= 2) {
+  const nameTop = Math.max(0, bands[0][0]);
+  const nameBottom = Math.min(H, bands[1][1]);
+  let nx0 = W,
+    nx1 = 0;
+  for (let y = nameTop; y < nameBottom; y++)
+    for (let x = textX; x < W; x++)
+      if (ink(x, y, 200)) {
+        if (x < nx0) nx0 = x;
+        if (x > nx1) nx1 = x;
+      }
+  const nameLeft = Math.max(0, nx0 - 3);
+  const name = {
+    left: nameLeft,
+    top: nameTop,
+    width: Math.min(W, nx1 + 4) - nameLeft,
+    height: nameBottom - nameTop,
+  };
+  const discLeft = Math.max(0, Math.round(cx - radius));
+  const discTop = Math.max(0, Math.round(cy - radius));
+  const discSide = Math.min(W - discLeft, H - discTop, Math.round(radius * 2));
+  const nameH = Math.round(LH * 0.58);
+  const nameW = Math.round(name.width * (nameH / name.height));
+  const gap = Math.round(LH * 0.1);
+  lockupRatio = (LH + gap + nameW) / LH;
+  for (const [buf, file] of [
+    [keyed, "logo-lockup-color.png"],
+    [light, "logo-lockup-light.png"],
+  ]) {
+    const emblem = await sharp(buf, raw)
+      .extract({ left: discLeft, top: discTop, width: discSide, height: discSide })
+      .resize(LH, LH)
+      .png()
+      .toBuffer();
+    const words = await sharp(buf, raw).extract(name).resize(nameW, nameH).png().toBuffer();
+    await sharp({
+      create: {
+        width: LH + gap + nameW,
+        height: LH,
+        channels: 4,
+        background: { r: 0, g: 0, b: 0, alpha: 0 },
+      },
+    })
+      .composite([
+        { input: emblem, left: 0, top: 0 },
+        { input: words, left: LH + gap, top: Math.round((LH - nameH) / 2) },
+      ])
+      .png({ compressionLevel: 9 })
+      .toFile(`public/brand/${file}`);
+  }
+}
+
 const nav = await sharp("public/brand/logo-color.png").metadata();
 console.log(
   `✓ logo assets rebuilt (${bands.length} text rows found). Navbar logo is ${nav.width}x${nav.height}.`,
 );
-console.log(`  If the ratio changes, update FULL_RATIO in src/components/ui/Logo.tsx.`);
+console.log(`  Navbar lockup ratio: ${lockupRatio.toFixed(4)} (LOCKUP_RATIO).`);
+console.log(`  If a ratio changes, update FULL_RATIO / LOCKUP_RATIO in src/components/ui/Logo.tsx.`);

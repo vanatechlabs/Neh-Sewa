@@ -99,17 +99,37 @@ export function Navbar() {
             <Link
               href="/"
               className={cn(
-                "shrink-0 self-start rounded-md transition-[margin] duration-500 ease-out-expo",
-                pill ? "mt-0.5" : "mt-2",
+                "flex shrink-0 items-center gap-4 self-start rounded-md transition-[margin] duration-500 ease-out-expo",
+                pill ? "mt-1" : "mt-1.5",
               )}
             >
               <FullLogo
                 locale={locale}
                 tone={pill ? "dark" : "light"}
                 priority
-                height={pill ? 60 : 84}
+                height={pill ? 56 : 76}
                 className="transition-[width,height] duration-500 ease-out-expo"
               />
+              {/* Tagline: shown when there is room next to the links (or when they are folded away). */}
+              <span className="hidden items-center gap-4 min-[1440px]:flex sm:max-xl:flex">
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "h-10 w-px transition-colors duration-500",
+                    pill ? "bg-ink/15" : "bg-ivory/40",
+                  )}
+                />
+                <span
+                  className={cn(
+                    "text-[0.85rem] leading-[1.3] font-semibold tracking-[-0.005em] transition-colors duration-500",
+                    pill ? "text-ink-soft" : "text-ivory [text-shadow:0_1px_10px_rgb(0_0_0/0.55)]",
+                  )}
+                >
+                  {t("tagline1")}
+                  <br />
+                  {t("tagline2")}
+                </span>
+              </span>
             </Link>
 
             <ul className="hidden items-center gap-2.5 xl:flex">

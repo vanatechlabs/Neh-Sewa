@@ -142,7 +142,9 @@
     "allServices": "See all sewa",
     "privacy": "Privacy",
     "terms": "Terms",
-    "refund": "Refunds"
+    "refund": "Refunds",
+    "tagline1": "A People's",
+    "tagline2": "Sewa Initiative"
   },
   "preloader": {
     "label": "Loading Neh Sewa"
@@ -162,7 +164,9 @@
     "soundOff": "Turn sound off"
   },
   "trust": {
-    "label": "Why you can trust Neh Sewa",
+    "eyebrow": "Why trust Neh Sewa",
+    "title": "Four promises, kept in the open.",
+    "cta": "See the Hisaab",
     "private": {
       "title": "Private initiative",
       "text": "Run by one person. Not a government body or an NGO."

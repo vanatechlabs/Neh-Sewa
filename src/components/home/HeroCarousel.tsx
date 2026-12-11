@@ -474,7 +474,7 @@ export function HeroCarousel() {
         </div>
 
         {/* Controls */}
-        <div className="mt-12 flex items-end justify-between gap-6 border-t border-ivory/20 pt-5 [text-shadow:0_1px_10px_rgb(0_0_0/0.6)] md:mt-16 short:md:mt-8">
+        <div className="mt-12 flex items-center justify-between gap-6 border-t border-ivory/20 pt-3 [text-shadow:0_1px_10px_rgb(0_0_0/0.6)] md:mt-16 short:md:mt-8">
           <div
             data-animate=""
             className="hero-ui flex flex-1 gap-3 sm:gap-6"
