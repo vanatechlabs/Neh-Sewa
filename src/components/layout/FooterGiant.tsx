@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { useLocale } from "next-intl";
 import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
 
-/** Giant "NEH SEVA / नेह सेवा" that rises into place as the footer scrolls in. */
+/** Giant "NEH SEWA / नेह सेवा" that rises into place as the footer scrolls in. */
 export function FooterGiant() {
   const locale = useLocale();
   const ref = useRef<HTMLDivElement>(null);
@@ -31,7 +31,7 @@ export function FooterGiant() {
     { scope: ref },
   );
 
-  const en = "NEH SEVA";
+  const en = "NEH SEWA";
   const hi = "नेह सेवा";
   const [first, second] = locale === "hi" ? [hi, en] : [en, hi];
 

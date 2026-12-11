@@ -10,7 +10,7 @@ export const blogs: BlogPost[] = [
     date: "2026-12-08",
     readMinutes: 4,
     category: { en: "Guide", hi: "गाइड" },
-    author: { en: "Neh Seva", hi: "नेह सेवा" },
+    author: { en: "Neh Sewa", hi: "नेह सेवा" },
     title: {
       en: "How to read our Hisaab: following every rupee",
       hi: "हमारा हिसाब कैसे पढ़ें: हर रुपये का पता",
@@ -68,7 +68,7 @@ export const blogs: BlogPost[] = [
       {
         type: "p",
         text: {
-          en: "Neh Seva is a private initiative, not a registered NGO. We cannot offer 80G receipts or audited reports. What we can offer is openness: plain numbers, real bills and photos from the ground.",
+          en: "Neh Sewa is a private initiative, not a registered NGO. We cannot offer 80G receipts or audited reports. What we can offer is openness: plain numbers, real bills and photos from the ground.",
           hi: "नेह सेवा एक निजी पहल है, पंजीकृत NGO नहीं। हम 80G रसीद या ऑडिट रिपोर्ट नहीं दे सकते। जो हम दे सकते हैं, वह है खुलापन: सीधे आँकड़े, असली बिल और ज़मीन से फ़ोटो।",
         },
       },
@@ -86,7 +86,7 @@ export const blogs: BlogPost[] = [
     date: "2026-11-26",
     readMinutes: 4,
     category: { en: "Guide", hi: "गाइड" },
-    author: { en: "Neh Seva", hi: "नेह सेवा" },
+    author: { en: "Neh Sewa", hi: "नेह सेवा" },
     title: {
       en: "Giving warm clothes in winter: what really helps",
       hi: "सर्दियों में गरम कपड़े देना: असल में क्या काम आता है",
@@ -169,7 +169,7 @@ export const blogs: BlogPost[] = [
     date: "2026-11-14",
     readMinutes: 3,
     category: { en: "Guide", hi: "गाइड" },
-    author: { en: "Neh Seva", hi: "नेह सेवा" },
+    author: { en: "Neh Sewa", hi: "नेह सेवा" },
     title: {
       en: "Feeding street cows safely: a short guide",
       hi: "सड़क की गायों को सुरक्षित तरीक़े से खिलाना: छोटी गाइड",

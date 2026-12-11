@@ -41,7 +41,7 @@ export const legal: Record<"privacy" | "terms" | "refund", LegalDoc> = {
         title: { en: "Where it goes", hi: "जानकारी कहाँ जाती है" },
         body: [
           {
-            en: "Form details are sent by email to the person who runs Neh Seva, through an email delivery service (Resend). We do not run a separate database, and we never sell or share your details with anyone.",
+            en: "Form details are sent by email to the person who runs Neh Sewa, through an email delivery service (Resend). We do not run a separate database, and we never sell or share your details with anyone.",
             hi: "फ़ॉर्म की जानकारी एक ईमेल सेवा (Resend) के ज़रिए नेह सेवा चलाने वाले व्यक्ति को ईमेल से भेजी जाती है। हमारा कोई अलग डेटाबेस नहीं है, और हम आपकी जानकारी किसी को न बेचते हैं, न देते हैं।",
           },
         ],
@@ -106,7 +106,7 @@ export const legal: Record<"privacy" | "terms" | "refund", LegalDoc> = {
         title: { en: "Who we are", hi: "हम कौन हैं" },
         body: [
           {
-            en: "Neh Seva is a private initiative run by an individual. It is not a government body, a trust or a registered NGO, and donations do not qualify for an 80G tax receipt.",
+            en: "Neh Sewa is a private initiative run by an individual. It is not a government body, a trust or a registered NGO, and donations do not qualify for an 80G tax receipt.",
             hi: "नेह सेवा एक व्यक्ति द्वारा चलाई जाने वाली निजी पहल है। यह कोई सरकारी संस्था, ट्रस्ट या पंजीकृत NGO नहीं है, और दान पर 80G टैक्स रसीद नहीं मिलती।",
           },
         ],
@@ -134,7 +134,7 @@ export const legal: Record<"privacy" | "terms" | "refund", LegalDoc> = {
             hi: "हम केवल भारतीय बैंक खातों और UPI से, रुपयों में भुगतान लेते हैं। विदेशी मुद्रा या अंतरराष्ट्रीय भुगतान नहीं लिए जाते।",
           },
           {
-            en: "We will never ask for your UPI PIN, OTP or card details. Do not share them with anyone who claims to be from Neh Seva.",
+            en: "We will never ask for your UPI PIN, OTP or card details. Do not share them with anyone who claims to be from Neh Sewa.",
             hi: "हम कभी भी आपका UPI PIN, OTP या कार्ड की जानकारी नहीं माँगेंगे। नेह सेवा के नाम पर कोई माँगे, तो उसे न दें।",
           },
         ],
@@ -154,7 +154,7 @@ export const legal: Record<"privacy" | "terms" | "refund", LegalDoc> = {
         title: { en: "Content", hi: "सामग्री" },
         body: [
           {
-            en: "The text and design of this site belong to Neh Seva. Photos of people are shared with their consent and may not be reused elsewhere.",
+            en: "The text and design of this site belong to Neh Sewa. Photos of people are shared with their consent and may not be reused elsewhere.",
             hi: "इस साइट का लेख और डिज़ाइन नेह सेवा का है। लोगों की फ़ोटो उनकी सहमति से लगी हैं, इन्हें कहीं और इस्तेमाल न करें।",
           },
         ],

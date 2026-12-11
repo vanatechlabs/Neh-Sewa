@@ -1,15 +1,15 @@
-# Neh Seva · नेह सेवा
+# Neh Sewa · नेह सेवा
 
 _Small gifts. Real warmth. · छोटा दान, सच्ची गरमाहट।_
 
 A bilingual (English + Hindi) donation website for a **private, individual-run seva initiative**:
-Ann Daan (food), Vastra Daan (blankets and warm clothes) and Gau Seva (care for street cows).
+Ann Daan (food), Kapda Daan (blankets and warm clothes) and Gau Sewa (care for street cows).
 
 Built with Next.js 16 (App Router), TypeScript, Tailwind CSS 4, next-intl, GSAP, Lenis,
 Embla, react-hook-form + zod, Resend and qrcode.react.
 Fonts: **Inter** for English (the same family as the Moksha Voyage admin) and **Mukta** for Hindi.
 
-> **Honesty first.** The site says, in both languages, that Neh Seva is not a government body
+> **Honesty first.** The site says, in both languages, that Neh Sewa is not a government body
 > or a registered NGO and that donations get no 80G receipt. It accepts only Indian bank accounts
 > and UPI. It never invents numbers, photos or testimonials: empty sections hide themselves in
 > production, and labelled **DEMO** content appears only while you run `npm run dev`.
@@ -81,7 +81,7 @@ Run `npm run check:i18n` after editing.
 | -------------- | ----------------------------------------------------------------------------- |
 | `site.ts`      | Who runs it, phone, UPI, socials, map                                         |
 | `hero.ts`      | The three hero slides                                                         |
-| `services.ts`  | Ann Daan, Vastra Daan, Gau Seva pages (need, approach, where money goes, FAQ) |
+| `services.ts`  | Ann Daan, Kapda Daan, Gau Sewa pages (need, approach, where money goes, FAQ) |
 | `donations.ts` | Items and prices, quick amounts, min/max                                      |
 | `gallery.ts`   | Gallery photos/videos and "Recent work" drives                                |
 | `helpers.ts`   | Helper and testimonial videos (with written consent only)                     |
@@ -168,11 +168,11 @@ Form submissions (donation details, volunteers, messages) are emailed to you thr
    NEXT_PUBLIC_SITE_URL=https://your-domain.in
    RESEND_API_KEY=re_...
    CONTACT_TO_EMAIL=you@example.com          # comma-separate for more than one
-   MAIL_FROM="Neh Seva <onboarding@resend.dev>"
+   MAIL_FROM="Neh Sewa <onboarding@resend.dev>"
    ```
 3. `onboarding@resend.dev` works for testing (it can only send to your own Resend email).
    To send from your own address, verify your domain in Resend and change `MAIL_FROM`,
-   e.g. `"Neh Seva <seva@your-domain.in>"`.
+   e.g. `"Neh Sewa <seva@your-domain.in>"`.
 
 If email is not set up or fails, the forms do not lose anything: visitors see a
 **"Send on WhatsApp"** button with their details pre-filled (once your phone is in `site.ts`).

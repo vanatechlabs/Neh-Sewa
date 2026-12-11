@@ -16,7 +16,7 @@ export type IconName =
 export interface Media {
   /** Path inside /public, e.g. "/images/hero/vastra.jpg". Leave empty to use placeholder art. */
   src?: string;
-  /** Muted background video, e.g. "/videos/hero-vastra.mp4". */
+  /** Background video, e.g. "/videos/hero-vastra.mp4". */
   video?: string;
   alt: L;
   art: ArtKey;
@@ -48,7 +48,7 @@ export interface PriceLine {
 }
 
 export interface Service {
-  slug: "ann-daan" | "vastra-daan" | "gau-seva";
+  slug: "ann-daan" | "kapda-daan" | "gau-sewa";
   cause: CauseId;
   tone: CauseTone;
   title: L;

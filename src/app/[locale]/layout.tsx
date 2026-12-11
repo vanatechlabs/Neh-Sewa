@@ -62,7 +62,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: tm("siteName"),
-    alternateName: locale === "hi" ? "Neh Seva" : "नेह सेवा",
+    alternateName: locale === "hi" ? "Neh Sewa" : "नेह सेवा",
     url: absoluteUrl(localizedPath(locale, "/")),
     inLanguage: locale === "hi" ? "hi-IN" : "en-IN",
     description: tm("description"),

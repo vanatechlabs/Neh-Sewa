@@ -55,7 +55,7 @@ interface FullLogoProps {
  */
 export function FullLogo({ locale, tone = "light", className, priority, height = 48 }: FullLogoProps) {
   const width = Math.round(height * FULL_RATIO);
-  const alt = locale === "hi" ? "नेह सेवा" : "Neh Seva";
+  const alt = locale === "hi" ? "नेह सेवा" : "Neh Sewa";
   const shared = { fill: true, sizes: "200px", quality: 80 } as const;
   return (
     <span className={cn("relative block shrink-0", className)} style={{ width, height }}>
@@ -91,8 +91,8 @@ interface LogoProps {
 
 /** Emblem + bilingual wordmark. The active language leads. */
 export function Logo({ locale, className, tone = "dark", priority }: LogoProps) {
-  const primary = locale === "hi" ? "नेह सेवा" : "Neh Seva";
-  const secondary = locale === "hi" ? "Neh Seva" : "नेह सेवा";
+  const primary = locale === "hi" ? "नेह सेवा" : "Neh Sewa";
+  const secondary = locale === "hi" ? "Neh Sewa" : "नेह सेवा";
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
       <BrandMark

@@ -4,7 +4,7 @@ export const donateFaqs: Faq[] = [
   {
     q: { en: "Will I get an 80G tax receipt?", hi: "क्या मुझे 80G टैक्स रसीद मिलेगी?" },
     a: {
-      en: "No. Neh Seva is a private initiative, not a registered NGO or trust, so donations do not qualify for 80G. We send a simple WhatsApp confirmation once the payment is checked.",
+      en: "No. Neh Sewa is a private initiative, not a registered NGO or trust, so donations do not qualify for 80G. We send a simple WhatsApp confirmation once the payment is checked.",
       hi: "नहीं। नेह सेवा एक निजी पहल है, पंजीकृत NGO या ट्रस्ट नहीं, इसलिए दान पर 80G छूट नहीं मिलती। भुगतान जाँचने के बाद हम WhatsApp पर एक सादी पुष्टि भेजते हैं।",
     },
   },

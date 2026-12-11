@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
-export const alt = "Neh Seva: Small gifts. Real warmth.";
+export const alt = "Neh Sewa: Small gifts. Real warmth.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -32,7 +32,7 @@ export default async function OpenGraphImage() {
         Small gifts. Real warmth.
       </div>
       <div style={{ fontSize: 22, color: "#5E4A3B" }}>
-        A private seva initiative · Open accounts · Direct UPI
+        A private sewa initiative · Open accounts · Direct UPI
       </div>
     </div>,
     size,

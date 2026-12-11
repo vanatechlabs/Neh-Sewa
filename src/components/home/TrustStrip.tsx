@@ -9,7 +9,7 @@ const items = [
   { key: "upi", Icon: Smartphone },
 ] as const;
 
-/** Four honest reasons to trust Neh Seva, right under the hero. */
+/** Four honest reasons to trust Neh Sewa, right under the hero. */
 export function TrustStrip() {
   const t = useTranslations("trust");
   return (

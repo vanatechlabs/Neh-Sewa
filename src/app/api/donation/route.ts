@@ -116,7 +116,7 @@ export async function POST(request: NextRequest) {
   });
 
   if (!mail.ok) {
-    const summary = `Namaste! Donation details for Neh Seva.\nCause: ${cause}\nTotal: ${formatINR(total, "en")}\nUTR: ${data.utr}\nName: ${data.name}\nPhone: ${data.phone}\nCity: ${data.city}`;
+    const summary = `Namaste! Donation details for Neh Sewa.\nCause: ${cause}\nTotal: ${formatINR(total, "en")}\nUTR: ${data.utr}\nName: ${data.name}\nPhone: ${data.phone}\nCity: ${data.city}`;
     return reply({ ok: false, error: "server", whatsapp: whatsappUrl(summary) ?? undefined }, 502);
   }
   return reply({ ok: true });

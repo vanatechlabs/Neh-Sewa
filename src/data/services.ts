@@ -83,10 +83,10 @@ export const services: Service[] = [
     ],
   },
   {
-    slug: "vastra-daan",
+    slug: "kapda-daan",
     cause: "vastra",
     tone: "maroon",
-    title: { en: "Vastra Daan", hi: "वस्त्र दान" },
+    title: { en: "Kapda Daan", hi: "कपड़ा दान" },
     short: {
       en: "Blankets, coats, sweaters and socks for cold nights.",
       hi: "ठंडी रातों के लिए कंबल, कोट, स्वेटर और मोज़े।",
@@ -157,10 +157,10 @@ export const services: Service[] = [
     ],
   },
   {
-    slug: "gau-seva",
+    slug: "gau-sewa",
     cause: "gau",
     tone: "leaf",
-    title: { en: "Gau Seva", hi: "गौ सेवा" },
+    title: { en: "Gau Sewa", hi: "गौ सेवा" },
     short: {
       en: "Fodder, warm gunny-bag covers and care for street cows.",
       hi: "बेसहारा गायों के लिए चारा, बोरी के गरम कवर और देखभाल।",
@@ -210,7 +210,7 @@ export const services: Service[] = [
       {
         q: { en: "Do you run a gaushala?", hi: "क्या आपकी कोई गौशाला है?" },
         a: {
-          en: "No. We help cows on the streets and support local gaushalas when needed. Neh Seva does not own land or a shelter.",
+          en: "No. We help cows on the streets and support local gaushalas when needed. Neh Sewa does not own land or a shelter.",
           hi: "नहीं। हम सड़कों पर रहने वाली गायों की मदद करते हैं और ज़रूरत पड़ने पर स्थानीय गौशालाओं का साथ देते हैं। नेह सेवा के पास अपनी ज़मीन या गौशाला नहीं है।",
         },
       },

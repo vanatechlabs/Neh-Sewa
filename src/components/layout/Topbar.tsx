@@ -14,11 +14,11 @@ type SeoKey = "food" | "blankets" | "clothes" | "gau" | "fodder" | "upi" | "hisa
  */
 const ITEMS: { key: SeoKey; href: string }[] = [
   { key: "food", href: "/services/ann-daan" },
-  { key: "blankets", href: "/services/vastra-daan" },
-  { key: "gau", href: "/services/gau-seva" },
+  { key: "blankets", href: "/services/kapda-daan" },
+  { key: "gau", href: "/services/gau-sewa" },
   { key: "upi", href: "/donate" },
-  { key: "clothes", href: "/services/vastra-daan" },
-  { key: "fodder", href: "/services/gau-seva" },
+  { key: "clothes", href: "/services/kapda-daan" },
+  { key: "fodder", href: "/services/gau-sewa" },
   { key: "hisaab", href: "/hisaab" },
   { key: "volunteer", href: "/volunteer" },
 ];

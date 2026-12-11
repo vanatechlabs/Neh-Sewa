@@ -2,9 +2,9 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Neh Seva · नेह सेवा",
-    short_name: "Neh Seva",
-    description: "Small gifts. Real warmth. Ann Daan, Vastra Daan and Gau Seva.",
+    name: "Neh Sewa · नेह सेवा",
+    short_name: "Neh Sewa",
+    description: "Small gifts. Real warmth. Ann Daan, Kapda Daan and Gau Sewa.",
     start_url: "/",
     display: "standalone",
     background_color: "#FBF6EE",

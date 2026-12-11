@@ -36,7 +36,7 @@ function renderHtml({ subject, rows, intro }: MailInput): string {
     .join("");
   return `<!doctype html><html><body style="margin:0;background:#fbf6ee;font-family:Arial,Helvetica,sans-serif">
 <div style="max-width:620px;margin:0 auto;padding:28px">
-  <p style="margin:0 0 6px;color:#a84c0c;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:bold">Neh Seva · नेह सेवा</p>
+  <p style="margin:0 0 6px;color:#a84c0c;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:bold">Neh Sewa · नेह सेवा</p>
   <h1 style="margin:0 0 12px;color:#2b1e15;font-size:22px">${escapeHtml(subject)}</h1>
   ${intro ? `<p style="margin:0 0 18px;color:#5e4a3b;font-size:14px">${escapeHtml(intro)}</p>` : ""}
   <table role="presentation" style="width:100%;border-collapse:collapse;background:#ffffff;border-radius:12px;overflow:hidden">${body}</table>
@@ -55,7 +55,7 @@ function renderText({ subject, rows, intro }: MailInput): string {
 export async function sendMail(input: MailInput): Promise<MailResult> {
   const apiKey = process.env.RESEND_API_KEY;
   const to = process.env.CONTACT_TO_EMAIL;
-  const from = process.env.MAIL_FROM || "Neh Seva <onboarding@resend.dev>";
+  const from = process.env.MAIL_FROM || "Neh Sewa <onboarding@resend.dev>";
 
   if (!apiKey || !to) {
     console.warn("[mail] RESEND_API_KEY or CONTACT_TO_EMAIL is missing; email not sent.");

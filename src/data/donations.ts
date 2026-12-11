@@ -23,7 +23,7 @@ export const donationItems: DonationItem[] = [
     name: { en: "Dry ration kit", hi: "सूखा राशन किट" },
     unit: { en: "per family", hi: "प्रति परिवार" },
   },
-  // ── Vastra Daan
+  // ── Kapda Daan
   {
     id: "blanket",
     cause: "vastra",
@@ -56,7 +56,7 @@ export const donationItems: DonationItem[] = [
     name: { en: "Socks and cap set", hi: "मोज़े और टोपी का सेट" },
     unit: { en: "per set", hi: "प्रति सेट" },
   },
-  // ── Gau Seva
+  // ── Gau Sewa
   {
     id: "fodder",
     cause: "gau",

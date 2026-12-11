@@ -71,10 +71,10 @@ export const causeTone: Record<CauseId, CauseTone> = {
   gau: "leaf",
 };
 
-export const causeSlug: Record<CauseId, "ann-daan" | "vastra-daan" | "gau-seva"> = {
+export const causeSlug: Record<CauseId, "ann-daan" | "kapda-daan" | "gau-sewa"> = {
   ann: "ann-daan",
-  vastra: "vastra-daan",
-  gau: "gau-seva",
+  vastra: "kapda-daan",
+  gau: "gau-sewa",
 };
 
 /** Background + text classes for each tone. All pass WCAG AA. */

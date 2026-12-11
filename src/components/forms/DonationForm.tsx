@@ -167,7 +167,7 @@ export function DonationForm({ preset = {} }: { preset?: DonationPreset }) {
 
   const fallbackWhatsapp = () =>
     whatsappUrl(
-      `Namaste! Donation details for Neh Seva.\nCause: ${causeName}\nTotal: ${formatINR(total, "en")}\nUTR: ${utr || "-"}\nName: ${name || "-"}\nPhone: ${phone || "-"}`,
+      `Namaste! Donation details for Neh Sewa.\nCause: ${causeName}\nTotal: ${formatINR(total, "en")}\nUTR: ${utr || "-"}\nName: ${name || "-"}\nPhone: ${phone || "-"}`,
     );
 
   // Apply a preset from the URL once, after hydration (keeps the page static).

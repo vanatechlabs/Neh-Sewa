@@ -7,8 +7,8 @@ import { fieldErrors, volunteerSchema } from "@/lib/validations";
 
 const INTEREST_LABELS = {
   ann: "Ann Daan drives",
-  vastra: "Vastra Daan night drives",
-  gau: "Gau Seva mornings",
+  vastra: "Kapda Daan night drives",
+  gau: "Gau Sewa mornings",
   packing: "Sorting and packing",
   media: "Photos and social media",
 } as const;
@@ -51,7 +51,7 @@ export async function POST(request: NextRequest) {
   });
 
   if (!mail.ok) {
-    const summary = `Namaste! I want to volunteer with Neh Seva.\nName: ${data.name}\nPhone: ${data.phone}\nCity: ${data.city}`;
+    const summary = `Namaste! I want to volunteer with Neh Sewa.\nName: ${data.name}\nPhone: ${data.phone}\nCity: ${data.city}`;
     return reply({ ok: false, error: "server", whatsapp: whatsappUrl(summary) ?? undefined }, 502);
   }
   return reply({ ok: true });

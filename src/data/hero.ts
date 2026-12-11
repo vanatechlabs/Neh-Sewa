@@ -1,8 +1,8 @@
 import type { HeroSlide } from "@/types";
 
 /**
- * Hero slides: three videos shown without text, in this order: v3 (Gau Seva),
- * v1 (Ann Daan), v2 (Vastra Daan). Each plays once with sound when the browser
+ * Hero slides: three videos shown without text, in this order: v3 (Gau Sewa),
+ * v1 (Ann Daan), v2 (Kapda Daan). Each plays once with sound when the browser
  * allows, then the next one starts. `eyebrow` is the label under the slide and
  * `title` is read out to screen readers only.
  *
@@ -16,7 +16,7 @@ export const heroSlides: HeroSlide[] = [
     id: "gau",
     textless: true,
     duration: 10,
-    href: "/services/gau-seva",
+    href: "/services/gau-sewa",
     media: {
       art: "gau",
       src: "/images/hero/v3-poster.jpg",
@@ -26,7 +26,7 @@ export const heroSlides: HeroSlide[] = [
         hi: "गौशाला में एक बछड़े को गरम बोरी का कवर बाँधती एक महिला",
       },
     },
-    eyebrow: { en: "Gau Seva", hi: "गौ सेवा" },
+    eyebrow: { en: "Gau Sewa", hi: "गौ सेवा" },
     title: { en: "Warm covers for calves in winter", hi: "सर्दी में बछड़ों के लिए गरम कवर" },
     text: { en: "", hi: "" },
   },
@@ -52,7 +52,7 @@ export const heroSlides: HeroSlide[] = [
     id: "vastra",
     textless: true,
     duration: 10,
-    href: "/services/vastra-daan",
+    href: "/services/kapda-daan",
     media: {
       art: "vastra",
       src: "/images/hero/v2-poster.jpg",
@@ -62,7 +62,7 @@ export const heroSlides: HeroSlide[] = [
         hi: "एक बुज़ुर्ग महिला को गरम शॉल और एक बच्चे को स्वेटर पहनाती एक महिला",
       },
     },
-    eyebrow: { en: "Vastra Daan", hi: "वस्त्र दान" },
+    eyebrow: { en: "Kapda Daan", hi: "कपड़ा दान" },
     title: { en: "No one should sleep cold tonight", hi: "आज रात कोई ठंड में न सोए" },
     text: { en: "", hi: "" },
   },

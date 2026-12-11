@@ -1,19 +1,19 @@
 {
   "meta": {
-    "siteName": "Neh Seva",
+    "siteName": "Neh Sewa",
     "tagline": "Small gifts. Real warmth.",
-    "description": "Neh Seva is a private, individual-run seva initiative for Ann Daan (food), Vastra Daan (blankets and warm clothes) and Gau Seva (care for street cows). Open accounts, photo proof, direct UPI.",
+    "description": "Neh Sewa is a private, individual-run sewa initiative for Ann Daan (food), Kapda Daan (blankets and warm clothes) and Gau Sewa (care for street cows). Open accounts, photo proof, direct UPI.",
     "home": {
-      "title": "Neh Seva | Donate Meals, Blankets & Gau Seva by UPI",
-      "description": "Meals, blankets and care for street cows, given by hand. A private seva initiative with open accounts and direct UPI."
+      "title": "Neh Sewa | Donate Meals, Blankets & Gau Sewa by UPI",
+      "description": "Meals, blankets and care for street cows, given by hand. A private sewa initiative with open accounts and direct UPI."
     },
     "about": {
       "title": "About",
-      "description": "Who runs Neh Seva, how drives are planned, and why every rupee is shown openly."
+      "description": "Who runs Neh Sewa, how drives are planned, and why every rupee is shown openly."
     },
     "services": {
-      "title": "Seva",
-      "description": "Ann Daan, Vastra Daan and Gau Seva: what each one does, what things cost and where your money goes."
+      "title": "Sewa",
+      "description": "Ann Daan, Kapda Daan and Gau Sewa: what each one does, what things cost and where your money goes."
     },
     "donate": {
       "title": "Donate",
@@ -21,11 +21,11 @@
     },
     "gallery": {
       "title": "Gallery",
-      "description": "Photos and videos from Neh Seva drives, shared with consent."
+      "description": "Photos and videos from Neh Sewa drives, shared with consent."
     },
     "stories": {
       "title": "Stories",
-      "description": "Volunteers, donors and local partners of Neh Seva, in their own words."
+      "description": "Volunteers, donors and local partners of Neh Sewa, in their own words."
     },
     "volunteer": {
       "title": "Volunteer",
@@ -33,27 +33,27 @@
     },
     "hisaab": {
       "title": "Hisaab",
-      "description": "Every rupee received and spent by Neh Seva, with bills."
+      "description": "Every rupee received and spent by Neh Sewa, with bills."
     },
     "blog": {
       "title": "Blog",
-      "description": "Short, practical guides on giving well, and notes from Neh Seva."
+      "description": "Short, practical guides on giving well, and notes from Neh Sewa."
     },
     "contact": {
       "title": "Contact",
-      "description": "Call, WhatsApp or write to Neh Seva."
+      "description": "Call, WhatsApp or write to Neh Sewa."
     },
     "privacy": {
       "title": "Privacy policy",
-      "description": "How Neh Seva handles the details you share."
+      "description": "How Neh Sewa handles the details you share."
     },
     "terms": {
       "title": "Terms of use",
-      "description": "The terms for using the Neh Seva website and donating."
+      "description": "The terms for using the Neh Sewa website and donating."
     },
     "refund": {
       "title": "Refund policy",
-      "description": "When and how Neh Seva refunds a donation."
+      "description": "When and how Neh Sewa refunds a donation."
     },
     "notFound": {
       "title": "Page not found"
@@ -95,40 +95,40 @@
     "items": "{count, plural, one {# item} other {# items}}"
   },
   "disclaimer": {
-    "text": "Neh Seva is a private initiative. It is not a government body or a registered NGO. Donations do not receive an 80G tax receipt.",
+    "text": "Neh Sewa is a private initiative. It is not a government body or a registered NGO. Donations do not receive an 80G tax receipt.",
     "indiaOnly": "Donations are accepted only from Indian bank accounts and UPI, in rupees. We do not accept foreign currency or international payments."
   },
   "causes": {
     "ann": "Ann Daan",
-    "vastra": "Vastra Daan",
-    "gau": "Gau Seva",
+    "vastra": "Kapda Daan",
+    "gau": "Gau Sewa",
     "general": "General",
     "annShort": "Food",
     "vastraShort": "Warm clothes",
     "gauShort": "Cow care"
   },
   "topbar": {
-    "label": "Our seva",
+    "label": "Our sewa",
     "call": "Call",
-    "badge": "Private seva initiative",
+    "badge": "Private sewa initiative",
     "whatsapp": "WhatsApp",
     "seo": {
       "food": "Donate food to the poor and needy",
       "blankets": "Blanket donation for the homeless this winter",
       "clothes": "Donate warm clothes and sweaters",
-      "gau": "Gau Seva donation for street cows",
+      "gau": "Gau Sewa donation for street cows",
       "fodder": "Donate fodder (chara) for cows",
       "upi": "Online donation via UPI in India",
       "hisaab": "Transparent donation accounts with every bill",
-      "volunteer": "Volunteer for food and blanket seva",
-      "local": "Food, blanket and Gau Seva donation in {city}"
+      "volunteer": "Volunteer for food and blanket sewa",
+      "local": "Food, blanket and Gau Sewa donation in {city}"
     }
   },
   "nav": {
     "label": "Main",
     "home": "Home",
     "about": "About",
-    "seva": "Seva",
+    "seva": "Sewa",
     "gallery": "Gallery",
     "stories": "Stories",
     "volunteer": "Volunteer",
@@ -137,18 +137,18 @@
     "contact": "Contact",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "megaEyebrow": "Three kinds of seva",
+    "megaEyebrow": "Three kinds of sewa",
     "megaTitle": "Choose where your warmth goes.",
-    "allServices": "See all seva",
+    "allServices": "See all sewa",
     "privacy": "Privacy",
     "terms": "Terms",
     "refund": "Refunds"
   },
   "preloader": {
-    "label": "Loading Neh Seva"
+    "label": "Loading Neh Sewa"
   },
   "hero": {
-    "region": "Featured seva",
+    "region": "Featured sewa",
     "slideOf": "Slide {current} of {total}",
     "prev": "Previous slide",
     "next": "Next slide",
@@ -162,7 +162,7 @@
     "soundOff": "Turn sound off"
   },
   "trust": {
-    "label": "Why you can trust Neh Seva",
+    "label": "Why you can trust Neh Sewa",
     "private": {
       "title": "Private initiative",
       "text": "Run by one person. Not a government body or an NGO."
@@ -181,9 +181,9 @@
     }
   },
   "aboutPreview": {
-    "eyebrow": "About Neh Seva",
+    "eyebrow": "About Neh Sewa",
     "title": "Small, honest acts of warmth.",
-    "text": "“Neh” comes from sneh: affection. Neh Seva is one person’s effort to turn that affection into meals, blankets and care, with every rupee shown openly.",
+    "text": "“Neh” comes from sneh: affection. Neh Sewa is one person’s effort to turn that affection into meals, blankets and care, with every rupee shown openly.",
     "founderLabel": "A note from the founder",
     "cta": "Read our story"
   },
@@ -195,7 +195,7 @@
   },
   "services": {
     "eyebrow": "What we do",
-    "title": "Three kinds of seva, one promise.",
+    "title": "Three kinds of sewa, one promise.",
     "text": "Food, warm clothes and care for cows. Each drive is planned, paid for openly and shown in the Hisaab.",
     "explore": "Explore {name}",
     "donateTo": "Donate to {name}"
@@ -208,7 +208,7 @@
     "blankets": "Blankets given",
     "clothes": "Warm clothes given",
     "cowDays": "Cow-days of fodder",
-    "spent": "Spent on seva",
+    "spent": "Spent on sewa",
     "drives": "Purchases recorded",
     "seeHisaab": "See the full Hisaab"
   },
@@ -288,25 +288,25 @@
     "secondary": "Volunteer with us"
   },
   "cta": {
-    "eyebrow": "Join the seva",
+    "eyebrow": "Join the sewa",
     "title": "Your warmth can reach someone tonight.",
     "text": "Give an item, join a drive, or share this page with someone who cares.",
     "donate": "Donate now",
     "volunteer": "Become a volunteer"
   },
   "footer": {
-    "ctaEyebrow": "Join the seva",
+    "ctaEyebrow": "Join the sewa",
     "ctaTitle": "Small gifts. Real warmth.",
     "ctaText": "Give an item, join a drive, or simply share the page with someone who cares.",
     "explore": "Explore",
-    "seva": "Seva",
+    "seva": "Sewa",
     "policies": "Policies",
     "contact": "Contact",
     "runBy": "Run by",
     "city": "City",
     "phone": "Phone",
     "email": "Email",
-    "rights": "© {year} Neh Seva",
+    "rights": "© {year} Neh Sewa",
     "madeWith": "Made with sneh in India.",
     "social": "Follow"
   },
@@ -315,17 +315,17 @@
     "backToTop": "Back to top",
     "donateBar": "Donate now",
     "donateBarText": "Give warmth in one tap",
-    "whatsappText": "Namaste! I would like to know more about Neh Seva."
+    "whatsappText": "Namaste! I would like to know more about Neh Sewa."
   },
   "aboutPage": {
     "eyebrow": "About",
-    "title": "A small seva, done with care.",
-    "intro": "Neh Seva is a private, individual-run seva initiative. It is not a government body, a trust or a registered NGO. It is a simple promise: what you give reaches people and animals who need it, and you can see exactly how.",
+    "title": "A small sewa, done with care.",
+    "intro": "Neh Sewa is a private, individual-run sewa initiative. It is not a government body, a trust or a registered NGO. It is a simple promise: what you give reaches people and animals who need it, and you can see exactly how.",
     "storyEyebrow": "Our story",
     "storyTitle": "Four short chapters.",
     "oneLabel": "Why",
     "oneTitle": "Warmth should not depend on luck.",
-    "oneText": "Some nights are colder than others, and some people have no wall between them and the cold. Neh Seva exists for those nights: a meal, a blanket, a cover for a cow.",
+    "oneText": "Some nights are colder than others, and some people have no wall between them and the cold. Neh Sewa exists for those nights: a meal, a blanket, a cover for a cow.",
     "twoLabel": "How",
     "twoTitle": "Small drives, planned well.",
     "twoText": "Each drive is planned for one place and one need. Items are bought locally and handed over in person, never thrown from a vehicle into a crowd.",
@@ -364,9 +364,9 @@
     "reportText": "Bills go into the Hisaab, photos go to the Gallery and WhatsApp."
   },
   "servicesPage": {
-    "eyebrow": "Seva",
+    "eyebrow": "Sewa",
     "title": "Three ways to help.",
-    "intro": "Each seva has its own need and its own way of working. Read how we do it, what things cost and where your money goes.",
+    "intro": "Each sewa has its own need and its own way of working. Read how we do it, what things cost and where your money goes.",
     "itemsFrom": "Items from {price}",
     "details": "View details"
   },
@@ -384,7 +384,7 @@
     "boxText": "Choose items on the Donate page, or send any amount you like.",
     "boxCta": "Donate to {name}",
     "boxWhatsapp": "Ask on WhatsApp",
-    "otherSeva": "Other seva"
+    "otherSeva": "Other sewa"
   },
   "donatePage": {
     "eyebrow": "Donate",
@@ -440,7 +440,7 @@
     "failTitle": "Your details could not be sent",
     "failText": "Please send them on WhatsApp instead. Your payment is safe; we only need the UTR to match it.",
     "failCta": "Send on WhatsApp",
-    "upiNote": "Neh Seva {cause}"
+    "upiNote": "Neh Sewa {cause}"
   },
   "volunteerPage": {
     "eyebrow": "Volunteer",
@@ -454,7 +454,7 @@
     "flexibleText": "Pick the drives that suit you. No minimum hours.",
     "peopleTitle": "Good company",
     "peopleText": "Meet people from your own town who care about the same things.",
-    "learnTitle": "See how seva works",
+    "learnTitle": "See how sewa works",
     "learnText": "Watch a drive being planned, bought for and reported, step by step.",
     "formEyebrow": "Join us",
     "formTitle": "Tell us about you.",
@@ -467,8 +467,8 @@
     "city": "City",
     "interests": "What would you like to do?",
     "interestAnn": "Ann Daan drives",
-    "interestVastra": "Vastra Daan night drives",
-    "interestGau": "Gau Seva mornings",
+    "interestVastra": "Kapda Daan night drives",
+    "interestGau": "Gau Sewa mornings",
     "interestPacking": "Sorting and packing",
     "interestMedia": "Photos and social media",
     "availability": "When are you free?",
@@ -552,7 +552,7 @@
   },
   "storiesPage": {
     "eyebrow": "Stories",
-    "title": "Voices of Neh Seva.",
+    "title": "Voices of Neh Sewa.",
     "intro": "Volunteers, donors and local partners in their own words. Every story is shared with permission.",
     "filterLabel": "Filter by role",
     "empty": "Stories will be added as people share them, with their permission."

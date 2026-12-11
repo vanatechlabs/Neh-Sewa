@@ -101,7 +101,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
                 media={{
                   src: site.owner.photo || undefined,
                   art: "night",
-                  alt: { en: "The founder of Neh Seva", hi: "नेह सेवा के संस्थापक" },
+                  alt: { en: "The founder of Neh Sewa", hi: "नेह सेवा के संस्थापक" },
                 }}
                 className="h-full w-full"
                 sizes="(min-width: 1024px) 40vw, 100vw"

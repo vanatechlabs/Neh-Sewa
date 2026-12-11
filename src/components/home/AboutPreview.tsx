@@ -27,7 +27,7 @@ export function AboutPreview({ number = "01" }: { number?: string }) {
                 media={{
                   src: site.owner.photo || undefined,
                   art: "warm",
-                  alt: { en: "Neh Seva at work", hi: "काम करती नेह सेवा" },
+                  alt: { en: "Neh Sewa at work", hi: "काम करती नेह सेवा" },
                 }}
                 className="h-full w-full"
                 sizes="(min-width: 1024px) 38vw, 78vw"

@@ -10,9 +10,9 @@ import type { L } from "@/types";
  */
 export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
-  name: { en: "Neh Seva", hi: "नेह सेवा" } satisfies L,
+  name: { en: "Neh Sewa", hi: "नेह सेवा" } satisfies L,
 
-  /** The person who runs Neh Seva. Shown in the footer, About and Contact pages. */
+  /** The person who runs Neh Sewa. Shown in the footer, About and Contact pages. */
   owner: {
     // TODO: your full name as people know you
     name: { en: "", hi: "" } satisfies L,
@@ -26,7 +26,7 @@ export const site = {
     email: "",
     // TODO: a short note in your own words. Keep it true.
     note: {
-      en: "I started Neh Seva to make small acts of care simple and honest. Whatever you send is spent on food, warm clothes or care for cows, and the bills are shown in the Hisaab.",
+      en: "I started Neh Sewa to make small acts of care simple and honest. Whatever you send is spent on food, warm clothes or care for cows, and the bills are shown in the Hisaab.",
       hi: "नेह सेवा मैंने इसलिए शुरू की ताकि छोटी-छोटी मदद आसान और ईमानदार रहे। आप जो भेजते हैं, वह खाने, गरम कपड़ों या गायों की देखभाल पर खर्च होता है, और हर बिल हिसाब में दिखाया जाता है।",
     } satisfies L,
     // TODO: path to your photo in /public, e.g. "/images/founder.jpg" (optional)

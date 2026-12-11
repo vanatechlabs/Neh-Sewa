@@ -68,7 +68,7 @@ export function VolunteerForm() {
   const fallback = () => {
     const v = getValues();
     return whatsappUrl(
-      `Namaste! I want to volunteer with Neh Seva.\nName: ${v.name}\nPhone: ${v.phone}\nCity: ${v.city}`,
+      `Namaste! I want to volunteer with Neh Sewa.\nName: ${v.name}\nPhone: ${v.phone}\nCity: ${v.city}`,
     );
   };
 
