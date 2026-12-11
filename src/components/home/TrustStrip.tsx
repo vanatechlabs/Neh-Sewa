@@ -1,6 +1,9 @@
 import { Camera, Database, HandHeart, ShieldCheck, Smartphone } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
+import handsHeart from "@/assets/iconsbg/handbg.png";
+import lotus from "@/assets/iconsbg/lotus.png";
 import { Reveal } from "@/components/motion/Reveal";
 import { cn } from "@/lib/utils";
 
@@ -16,18 +19,12 @@ const items: { key: Key; Icon: LucideIcon }[] = [
 /** A hairline ring with a faint drop shadow, for the cards and the notice bar. */
 const ring = "shadow-[0_1px_3px_0_rgb(0_0_0/0.02),0_0_0_1px_rgb(27_31_35/0.15)]";
 
-/** Five-petal lotus: outlined for the small mark, softly filled for the large decoration. */
-function Lotus({ className, soft = false }: { className?: string; soft?: boolean }) {
+/** Small outlined five-petal lotus for the eyebrow. */
+function Lotus({ className }: { className?: string }) {
   const petal = "M50 6C61 24 62 52 50 74C38 52 39 24 50 6Z";
   return (
     <svg viewBox="0 0 100 80" aria-hidden="true" className={className}>
-      <g
-        fill={soft ? "currentColor" : "none"}
-        fillOpacity={soft ? 0.35 : undefined}
-        stroke="currentColor"
-        strokeWidth={soft ? 1 : 4}
-        strokeLinejoin="round"
-      >
+      <g fill="none" stroke="currentColor" strokeWidth={4} strokeLinejoin="round">
         <path d={petal} transform="rotate(-68 50 74)" />
         <path d={petal} transform="rotate(68 50 74)" />
         <path d={petal} transform="rotate(-34 50 74)" />
@@ -55,32 +52,22 @@ export function TrustStrip() {
   return (
     <section
       aria-labelledby="trust-title"
-      className="relative isolate overflow-hidden border-b border-ink/10 bg-[linear-gradient(180deg,#fdf1e4_0%,var(--color-ivory)_70%)] py-10 md:py-12"
+      className="relative isolate overflow-hidden border-b border-ink/10 bg-[linear-gradient(180deg,#fdf1e4_0%,var(--color-ivory)_70%)] pt-10 pb-6 md:pt-12 md:pb-7"
     >
-      <Waves className="pointer-events-none absolute inset-x-0 top-28 -z-10 h-44 w-full text-saffron/[0.08]" />
+      <Waves className="pointer-events-none absolute inset-x-0 top-10 -z-10 h-40 w-full [mask-image:linear-gradient(180deg,black_45%,transparent)] text-saffron/[0.08]" />
 
-      {/* Lotus and cupped hands with a heart, faded, top right (wide screens only). */}
+      {/* Lotus and cupped hands with a heart, top right (wide screens only). */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-6 right-[5%] -z-10 hidden items-end xl:flex"
+        className="pointer-events-none absolute top-5 right-[4%] -z-10 hidden items-end gap-10 xl:flex"
       >
-        <Lotus soft className="h-36 w-48 text-saffron/50" />
-        <div className="relative -ml-4">
-          <svg
-            viewBox="0 0 100 40"
-            className="absolute -top-9 left-1/2 h-12 w-32 -translate-x-1/2 text-saffron/70"
-          >
-            <g stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
-              <path d="M50 4v12M28 10l5 9M72 10l-5 9M10 24l8 5M90 24l-8 5" />
-            </g>
-          </svg>
-          <HandHeart className="size-40 text-saffron/60" strokeWidth={1} />
-        </div>
+        <Image src={lotus} alt="" sizes="240px" className="h-auto w-56 opacity-90" />
+        <Image src={handsHeart} alt="" sizes="160px" className="mb-2 h-auto w-36" />
       </div>
 
       <div className="container-x">
         <div className="mx-auto max-w-3xl text-center xl:mx-0 xl:ml-[6%]">
-          <p className="flex items-center justify-center gap-3 text-base font-bold text-maroon-deep">
+          <p className="flex items-center justify-center gap-3 text-base font-semibold text-maroon-deep">
             <span aria-hidden="true" className="h-px w-10 bg-saffron-deep/40 sm:w-14" />
             <Lotus className="h-6 w-8 text-saffron" />
             {t("eyebrow")}
@@ -88,7 +75,7 @@ export function TrustStrip() {
           </p>
           <h2
             id="trust-title"
-            className="mt-3 text-title font-extrabold text-balance text-[#3b150b] md:text-[2.6rem] md:leading-[1.1]"
+            className="mt-3 text-title font-semibold text-balance text-[#3b150b] md:text-[2.6rem] md:leading-[1.1]"
           >
             {t("titleStart")} <span className="text-saffron">{t("titleAccent")}</span>
           </h2>
@@ -100,7 +87,7 @@ export function TrustStrip() {
             <article
               key={key}
               className={cn(
-                "group relative isolate overflow-hidden rounded-3xl bg-[linear-gradient(180deg,rgb(255_255_255/0.9),rgb(255_250_243/0.75))] p-5 pb-14 transition-[translate,box-shadow] duration-500 ease-out-expo hover:-translate-y-1 hover:shadow-[0_1px_3px_0_rgb(0_0_0/0.02),0_0_0_1px_rgb(232_118_30/0.45),0_18px_36px_-22px_rgb(232_118_30/0.55)] md:p-6 md:pb-16",
+                "group relative isolate overflow-hidden rounded-3xl bg-[linear-gradient(180deg,rgb(255_255_255/0.9),rgb(255_250_243/0.75))] p-5 pb-8 transition-[translate,box-shadow] duration-500 ease-out-expo hover:-translate-y-1 hover:shadow-[0_1px_3px_0_rgb(0_0_0/0.02),0_0_0_1px_rgb(232_118_30/0.45),0_18px_36px_-22px_rgb(232_118_30/0.55)] md:p-6 md:pb-9",
                 ring,
               )}
             >
@@ -108,12 +95,12 @@ export function TrustStrip() {
                 <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-[linear-gradient(145deg,#ffe1c2,#fff4e8)] text-[#df6a12] shadow-[inset_0_1px_0_rgb(255_255_255/0.85)] transition-transform duration-500 ease-spring group-hover:-rotate-6">
                   <Icon aria-hidden="true" className="size-7" strokeWidth={1.75} />
                 </span>
-                <h3 className="text-lg font-extrabold tracking-[-0.01em] text-[#3b150b]">
+                <h3 className="text-lg font-semibold tracking-[-0.01em] text-[#3b150b]">
                   {t(`${key}.title`)}
                 </h3>
               </div>
               <p className="mt-4 text-[0.98rem] leading-relaxed text-ink-soft">{t(`${key}.text`)}</p>
-              <Waves className="absolute inset-x-0 bottom-0 -z-10 h-16 w-full text-saffron/[0.13]" />
+              <Waves className="absolute inset-x-0 bottom-0 -z-10 h-10 w-full text-saffron/[0.13]" />
             </article>
           ))}
         </Reveal>
