@@ -165,9 +165,14 @@
   },
   "trust": {
     "eyebrow": "Neh Sewa",
-    "titleStart": "Four promises,",
-    "titleAccent": "kept in the open.",
-    "subtitle": "A simple, transparent and people-first sewa initiative.",
+    "titleStart": "Small, honest",
+    "titleAccent": "acts of warmth.",
+    "subtitle": "A people-first sewa initiative that turns kindness into meals, warm clothes and care for those who need it most.",
+    "promiseLabel": "Our promise",
+    "promiseStart": "Care, share,",
+    "promiseAccent": "support.",
+    "promiseText": "“Neh” means affection, and <b>Neh Sewa</b> is one person’s effort to turn that affection into real help: meals, blankets, care for cows and a little warmth in someone’s life.",
+    "cta": "Read our story",
     "private": {
       "title": "Private initiative",
       "text": "Run by one person. Not a government body or an NGO."
@@ -184,13 +189,6 @@
       "title": "Direct UPI",
       "text": "You pay straight into the bank account. No middlemen."
     }
-  },
-  "aboutPreview": {
-    "eyebrow": "About Neh Sewa",
-    "title": "Small, honest acts of warmth.",
-    "text": "“Neh” comes from sneh: affection. Neh Sewa is one person’s effort to turn that affection into meals, blankets and care, with every rupee shown openly.",
-    "founderLabel": "A note from the founder",
-    "cta": "Read our story"
   },
   "marquee": {
     "warmth": "Warmth",

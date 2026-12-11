@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { AboutPreview } from "@/components/home/AboutPreview";
 import { BlogPreview } from "@/components/home/BlogPreview";
 import { DonateCards } from "@/components/home/DonateCards";
 import { FinalBanner } from "@/components/home/FinalBanner";
@@ -31,7 +30,6 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
   // Number only the sections that will actually render (data-driven ones hide when empty).
   const order = [
-    "about",
     "services",
     withDemo(hisaabEntries, demoHisaab).length > 0 && "impact",
     "how",
@@ -51,7 +49,6 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       {/* The yarn thread links every section knot below the hero. */}
       <div className="relative">
         <YarnLine />
-        <AboutPreview number={n("about")} />
         <StrokeMarquee />
         <ServicesStack number={n("services")} />
         <ImpactStats number={n("impact")} />
