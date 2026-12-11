@@ -107,6 +107,13 @@ export function upiUrl(amount: number, note: string): string | null {
   return `upi://pay?${params.toString().replace(/\+/g, "%20")}`;
 }
 
+/** UPI link to the payee with no amount, for a general "scan to give" QR. */
+export function upiPayUrl(): string | null {
+  if (!site.upi.id.includes("@") || !site.upi.payeeName) return null;
+  const params = new URLSearchParams({ pa: site.upi.id, pn: site.upi.payeeName, cu: "INR" });
+  return `upi://pay?${params.toString().replace(/\+/g, "%20")}`;
+}
+
 export function clamp(value: number, min: number, max: number) {
   return Math.min(max, Math.max(min, value));
 }

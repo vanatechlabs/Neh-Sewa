@@ -1,6 +1,9 @@
 import { ArrowRight, ClipboardList, HeartHandshake, ReceiptText, Store } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
+import about1 from "@/assets/image/about1.webp";
+import about2 from "@/assets/image/about2.webp";
+import about3 from "@/assets/image/about3.webp";
 import { Link } from "@/i18n/navigation";
 import { Reveal } from "@/components/motion/Reveal";
 import { Artwork } from "@/components/ui/Artwork";
@@ -8,29 +11,35 @@ import type { Media } from "@/types";
 import { cn } from "@/lib/utils";
 
 /*
- * Photos for this section. Put your files in /public/images/about/ and set `src`,
- * e.g. "/images/about/journey.jpg", then describe the photo in `alt`.
- * While `src` is empty a soft placeholder pattern is shown.
+ * Photos for this section: about1 (tall), about2 and about3 from src/assets/image.
+ * To change one, import another photo the same way and describe it in `alt`.
  */
 const photos: { key: "journey" | "preparation" | "sneh"; media: Media; className: string }[] = [
   {
     key: "journey",
     media: {
-      src: "",
+      src: about1.src,
       art: "vastra",
-      alt: { en: "A Neh Sewa drive on the street", hi: "सड़क पर नेह सेवा की ड्राइव" },
+      alt: {
+        en: "Unloading blankets and food from a car for a street drive",
+        hi: "सड़क पर ड्राइव के लिए कार से कंबल और खाना उतारते हुए",
+      },
     },
     className: "row-span-2",
   },
   {
     key: "preparation",
-    media: { src: "", art: "ann", alt: { en: "Packing food for a drive", hi: "ड्राइव के लिए भोजन पैक करते हुए" } },
+    media: {
+      src: about2.src,
+      art: "ann",
+      alt: { en: "Packing food kits into boxes for a drive", hi: "ड्राइव के लिए डिब्बों में खाने की किट पैक करते हुए" },
+    },
     className: "",
   },
   {
     key: "sneh",
     media: {
-      src: "",
+      src: about3.src,
       art: "warm",
       alt: { en: "Sitting and talking with an elder", hi: "एक बुज़ुर्ग के साथ बैठकर बात करते हुए" },
     },
@@ -55,7 +64,7 @@ export function AboutPreview({ number = "01" }: { number?: string }) {
   return (
     <section
       aria-labelledby="about-title"
-      className="relative overflow-x-clip bg-ivory pt-6 pb-4 md:pt-8 md:pb-5"
+      className="relative overflow-x-clip bg-ivory pt-3 pb-4 md:pt-4 md:pb-5"
     >
       <div className="container-x grid items-center gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
         {/* Photo collage: one tall photo and two stacked */}

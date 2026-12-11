@@ -18,6 +18,7 @@ export function FloatingActions() {
   const ring = useRef<SVGCircleElement>(null);
   const [showTop, setShowTop] = useState(false);
   const [showBar, setShowBar] = useState(false);
+  const [inFooter, setInFooter] = useState(false);
   const wa = whatsappUrl(t("whatsappText"));
   const onDonate = pathname.startsWith("/donate");
 
@@ -46,14 +47,26 @@ export function FloatingActions() {
     };
   }, []);
 
+  // The footer has its own WhatsApp link and up arrow, so step aside once it is in view.
+  useEffect(() => {
+    const footer = document.getElementById("site-footer");
+    if (!footer) return;
+    const io = new IntersectionObserver(([entry]) => setInFooter(entry.isIntersecting), {
+      rootMargin: "0px 0px -120px 0px",
+    });
+    io.observe(footer);
+    return () => io.disconnect();
+  }, []);
+
   const barVisible = showBar && !onDonate;
 
   return (
     <>
       <div
         className={cn(
-          "fixed right-4 z-[55] flex flex-col items-end gap-3 transition-[bottom] duration-500 ease-out-expo sm:right-6",
+          "fixed right-4 z-[55] flex flex-col items-end gap-3 transition-[bottom,opacity,translate] duration-500 ease-out-expo sm:right-6",
           barVisible ? "bottom-24 md:bottom-6" : "bottom-5 md:bottom-6",
+          inFooter && "pointer-events-none translate-y-6 opacity-0",
         )}
       >
         <button

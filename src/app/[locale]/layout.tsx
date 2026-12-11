@@ -3,7 +3,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { site } from "@/data/site";
-import { inter, mukta } from "@/lib/fonts";
+import { cinzel, inter, mukta, roboto, robotoCondensed } from "@/lib/fonts";
 import { initLocale } from "@/lib/locale";
 import { absoluteUrl, languageAlternates, localizedPath } from "@/lib/seo";
 import { cn } from "@/lib/utils";
@@ -68,7 +68,17 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   };
 
   return (
-    <html lang={locale} className={cn(inter.variable, mukta.variable)} suppressHydrationWarning>
+    <html
+      lang={locale}
+      className={cn(
+        inter.variable,
+        mukta.variable,
+        roboto.variable,
+        robotoCondensed.variable,
+        cinzel.variable,
+      )}
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
         <JsonLd data={websiteLd} />
