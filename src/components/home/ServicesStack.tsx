@@ -1,18 +1,23 @@
 "use client";
 
-import { useRef } from "react";
-import { ArrowRight } from "lucide-react";
+import { useRef, useState } from "react";
+import { ArrowDown, ArrowRight, CheckCircle2 } from "lucide-react";
+import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
+import leafArt from "@/assets/iconsbg/leaf.png";
+import mandirArt from "@/assets/iconsbg/mandir.png";
 import annPhoto from "@/assets/image/a1.webp";
 import kapdaPhoto from "@/assets/image/a2.webp";
 import { Link } from "@/i18n/navigation";
 import { itemsForCause } from "@/data/donations";
+import { demoHisaab, hisaabEntries, summarise } from "@/data/hisaab";
 import { services } from "@/data/services";
+import { scrollToTarget } from "@/components/motion/SmoothScroll";
 import { Artwork } from "@/components/ui/Artwork";
-import { ItemIcon } from "@/components/ui/Icons";
+import { CauseIcon, ItemIcon } from "@/components/ui/Icons";
 import type { CauseId, Media } from "@/types";
 import { gsap, MOTION_OK, ScrollTrigger, useGSAP } from "@/lib/gsap";
-import { formatINR, pad2, tx } from "@/lib/utils";
+import { cn, formatINR, intlLocale, pad2, tx, withDemo } from "@/lib/utils";
 
 /*
  * Card photos: a1 and a2 from src/assets/image, and the calf frame from the hero video
@@ -36,156 +41,145 @@ const photos: Record<CauseId, Media> = {
   },
 };
 
-/** Desktop with enough height: the section pins and the cards come in one by one. */
-const PIN = `${MOTION_OK} and (min-width: 1024px) and (min-height: 720px)`;
-/** Everywhere else: each card simply rises in when it scrolls into view. */
-const REVEAL = `${MOTION_OK} and (max-width: 1023px), ${MOTION_OK} and (max-height: 719px)`;
+/** Card colours while a card waits behind (only its top tab shows). */
+const tint: Record<CauseId, { peek: string; num: string }> = {
+  ann: { peek: "border-saffron/45 bg-[#fdeedd]", num: "bg-saffron/15 text-saffron-deep" },
+  vastra: { peek: "border-[#e3a99f] bg-[#fbe6e2]", num: "bg-maroon/10 text-maroon" },
+  gau: { peek: "border-[#a9cfa9] bg-[#e7f2e6]", num: "bg-leaf/12 text-leaf-deep" },
+};
 
-/** A soft leafy sprig for the corners of the section. */
-function Sprig({ className }: { className?: string }) {
-  const leaf = "M0 0C6-7 16-8 24-4C16 3 7 4 0 0Z";
-  return (
-    <svg viewBox="0 0 120 120" aria-hidden="true" className={className}>
-      <path
-        d="M8 112C30 82 58 48 104 14"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-      />
-      <g fill="currentColor">
-        {[
-          [26, 88, -70],
-          [36, 74, 20],
-          [48, 62, -60],
-          [58, 50, 30],
-          [70, 40, -50],
-          [80, 30, 35],
-          [92, 22, -40],
-        ].map(([x, y, r], i) => (
-          <path key={i} d={leaf} transform={`translate(${x} ${y}) rotate(${r}) scale(1.4)`} />
-        ))}
-      </g>
-    </svg>
-  );
-}
+/**
+ * Desktop with enough height: the section pins and scrolling steps through the deck.
+ * Keep in sync with the `deck` variant in globals.css (which lays the deck out).
+ */
+const DECK = `${MOTION_OK} and (min-width: 1024px) and (min-height: 720px)`;
+/** Everywhere else the cards are a simple list that rises in on scroll. */
+const LIST = `${MOTION_OK} and (max-width: 1023px), ${MOTION_OK} and (max-height: 719px)`;
 
-/** A small temple outline (shikhara with a flag) for the top right. */
-function Temple({ className }: { className?: string }) {
+/** How far each waiting card peeks out above the one in front (px). */
+const PEEK = 54;
+/** Timeline positions (seconds): hold, card 1 → 2, hold, card 2 → 3, hold. */
+const STEP_AT = [0.15, 1.55, 3.0];
+const SWITCH_AT = [0.8, 2.3];
+const TOTAL = 3.1;
+
+/** A tiny leafy flourish for either side of the eyebrow. */
+function Flourish({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 160 120" aria-hidden="true" className={className}>
-      <g fill="currentColor">
-        <path d="M80 22c-10 18-22 40-26 72h52c-4-32-16-54-26-72Z" />
-        <path d="M40 94c3-18 9-30 16-40 7 10 12 22 14 40Z" opacity="0.7" />
-        <path d="M90 94c2-18 7-30 14-40 7 10 13 22 16 40Z" opacity="0.7" />
-        <rect x="30" y="94" width="100" height="10" rx="2" />
-        <rect x="22" y="104" width="116" height="8" rx="2" opacity="0.8" />
+    <svg viewBox="0 0 64 18" aria-hidden="true" className={className}>
+      <path d="M2 9h58" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+      <g fill="none" stroke="currentColor" strokeWidth="1.2">
+        <path d="M14 9c3-6 9-7 13-5-3 4-8 6-13 5Z" />
+        <path d="M14 9c3 6 9 7 13 5-3-4-8-6-13-5Z" />
+        <path d="M34 9c3-5 8-6 11-4-2 3-7 5-11 4Z" />
+        <path d="M34 9c3 5 8 6 11 4-2-3-7-5-11-4Z" />
       </g>
-      <path d="M80 22V4" stroke="currentColor" strokeWidth="2" />
-      <path d="M80 4l14 5-14 5Z" fill="currentColor" />
     </svg>
   );
 }
 
 /**
- * The three sewa as compact cards side by side. On desktop the section stays put
- * while you scroll and the cards come in one after another (photo opening up,
- * text following); on phones each card rises in as it scrolls into view.
+ * "What we do" as a drive tracker. On desktop the section stays put while you
+ * scroll: the front card slides away and the next one comes forward, and the
+ * tracker on the left follows (or jumps there on click). On phones, short screens
+ * and for reduced-motion visitors the three cards are a plain list.
  */
-export function ServicesStack() {
+export function ServicesStack({ number = "02" }: { number?: string }) {
   const t = useTranslations("services");
   const locale = useLocale();
   const root = useRef<HTMLElement>(null);
+  const jump = useRef<(step: number) => void>(() => undefined);
+  const [active, setActive] = useState(0);
+  const [deck, setDeck] = useState(false);
+
+  // Impact counted from the Hisaab only (labelled demo data while developing, hidden when empty).
+  const entries = withDemo(hisaabEntries, demoHisaab);
+  const impact = summarise(entries).impact;
+  const nf = new Intl.NumberFormat(intlLocale(locale));
+  const impactFor: Record<CauseId, number> = {
+    ann: impact.meals,
+    vastra: impact.blankets + impact.clothes,
+    gau: impact.cowDays,
+  };
 
   useGSAP(
     () => {
       const section = root.current;
       if (!section) return;
-      const cards = gsap.utils.toArray<HTMLElement>(".sewa-card", section);
-      const parts = (card: HTMLElement) => ({
-        media: card.querySelector(".sewa-media"),
-        img: card.querySelector(".sewa-img"),
-        text: card.querySelectorAll(".sewa-reveal"),
-      });
+      const cards = gsap.utils.toArray<HTMLElement>(".deck-card", section);
       const mm = gsap.matchMedia();
 
-      mm.add(PIN, () => {
+      mm.add(DECK, () => {
+        setDeck(true);
+        const peekOf = (card: HTMLElement) => card.querySelector(".deck-peek");
+        const bodyOf = (card: HTMLElement) => card.querySelectorAll(".deck-reveal");
+        const imgOf = (card: HTMLElement) => card.querySelector(".deck-img");
+
+        cards.forEach((card, i) => {
+          gsap.set(card, { y: -i * PEEK, scale: 1 - i * 0.04, transformOrigin: "50% 0%", zIndex: 10 - i });
+          gsap.set(peekOf(card), { opacity: i === 0 ? 0 : 1 });
+        });
+
         const tl = gsap.timeline({
-          defaults: { ease: "power2.out" },
+          defaults: { ease: "power2.inOut" },
+          // Runs on every frame of the (smoothed) scrub, so the tracker always matches the cards.
+          onUpdate: () => {
+            const time = tl.time();
+            const next = time < SWITCH_AT[0] ? 0 : time < SWITCH_AT[1] ? 1 : 2;
+            setActive((prev) => (prev === next ? prev : next));
+          },
           scrollTrigger: {
             trigger: section,
             start: "top top+=84",
-            end: () => `+=${Math.round(window.innerHeight * 1.6)}`,
+            end: () => `+=${Math.round(window.innerHeight * 1.8)}`,
             pin: true,
-            scrub: 0.8,
+            scrub: 0.7,
             anticipatePin: 1,
             invalidateOnRefresh: true,
           },
         });
-        cards.forEach((card, i) => {
-          const { media, img, text } = parts(card);
-          const at = i * 0.9;
-          tl.fromTo(
-            card,
-            { opacity: 0, yPercent: 60, rotate: (i - 1) * 4, scale: 0.9, transformOrigin: "50% 100%" },
-            { opacity: 1, yPercent: 0, rotate: 0, scale: 1, duration: 1 },
-            at,
-          )
+
+        tl.to({}, { duration: 0.3 }, 0);
+        [0, 1].forEach((k) => {
+          const at = k === 0 ? 0.3 : 1.8;
+          // The front card slides down and away…
+          tl.to(cards[k], { y: 70, opacity: 0, rotate: -2.5, scale: 0.94, duration: 0.8 }, at);
+          // …and every card behind moves one place forward.
+          cards.slice(k + 1).forEach((card, j) => {
+            tl.to(card, { y: -j * PEEK, scale: 1 - j * 0.04, duration: 0.9 }, at + 0.1);
+          });
+          const next = cards[k + 1];
+          tl.to(peekOf(next), { opacity: 0, duration: 0.45 }, at + 0.35)
+            .fromTo(imgOf(next), { scale: 1.15 }, { scale: 1, duration: 0.8 }, at + 0.35)
             .fromTo(
-              media,
-              { clipPath: "inset(22% 16% 22% 16% round 12px)" },
-              { clipPath: "inset(0% 0% 0% 0% round 12px)", duration: 0.9 },
-              at + 0.15,
-            )
-            .fromTo(img, { scale: 1.3 }, { scale: 1, duration: 1.1 }, at + 0.1)
-            .fromTo(
-              text,
+              bodyOf(next),
               { opacity: 0, y: 14 },
-              { opacity: 1, y: 0, duration: 0.45, stagger: 0.07 },
-              at + 0.4,
+              { opacity: 1, y: 0, duration: 0.5, stagger: 0.06 },
+              at + 0.5,
             );
         });
-        tl.to({}, { duration: 0.5 }); // a short hold with all three in place
+        tl.to({}, { duration: 0.3 }, 2.8);
+
+        jump.current = (step: number) => {
+          const st = tl.scrollTrigger;
+          if (!st) return;
+          scrollToTarget(Math.round(st.start + (STEP_AT[step] / TOTAL) * (st.end - st.start)));
+        };
+
+        return () => {
+          setDeck(false);
+          setActive(0);
+          jump.current = () => undefined;
+        };
       });
 
-      mm.add(REVEAL, () => {
-        cards.forEach((card) => {
-          const { media, img, text } = parts(card);
-          gsap.set(card, {
-            opacity: 0,
-            y: 70,
-            rotateX: 10,
-            transformPerspective: 1000,
-            transformOrigin: "50% 100%",
-          });
-          gsap.set(media, { clipPath: "inset(18% 12% 18% 12% round 12px)" });
-          gsap.set(img, { scale: 1.25 });
-          gsap.set(text, { opacity: 0, y: 14 });
-        });
+      mm.add(LIST, () => {
+        gsap.set(cards, { opacity: 0, y: 60 });
         const triggers = ScrollTrigger.batch(cards, {
           start: "top 88%",
           once: true,
           onEnter: (batch) =>
-            batch.forEach((card, i) => {
-              const { media, img, text } = parts(card as HTMLElement);
-              const delay = i * 0.15;
-              gsap.to(card, { opacity: 1, y: 0, rotateX: 0, duration: 1.1, delay, ease: "power4.out" });
-              gsap.to(media, {
-                clipPath: "inset(0% 0% 0% 0% round 12px)",
-                duration: 1.1,
-                delay,
-                ease: "power4.inOut",
-              });
-              gsap.to(img, { scale: 1, duration: 1.5, delay, ease: "power3.out" });
-              gsap.to(text, {
-                opacity: 1,
-                y: 0,
-                duration: 0.7,
-                stagger: 0.06,
-                delay: delay + 0.3,
-                ease: "power3.out",
-              });
-            }),
+            gsap.to(batch, { opacity: 1, y: 0, duration: 1, stagger: 0.12, ease: "power4.out" }),
         });
         return () => triggers.forEach((trigger) => trigger.kill());
       });
@@ -193,21 +187,36 @@ export function ServicesStack() {
     { scope: root },
   );
 
+  const percent = Math.round(((active + 1) / services.length) * 100);
+
   return (
-    <section ref={root} className="relative isolate overflow-hidden bg-ivory pt-8 pb-10 md:pt-10 md:pb-12">
-      <Sprig className="pointer-events-none absolute top-4 -left-6 -z-10 hidden w-32 -scale-x-100 text-saffron/20 md:block lg:w-40" />
-      <Temple className="pointer-events-none absolute top-2 right-[12%] -z-10 hidden w-32 text-saffron/[0.14] lg:block" />
-      <Sprig className="pointer-events-none absolute top-12 -right-6 -z-10 hidden w-28 text-saffron/20 md:block lg:w-36" />
+    <section ref={root} className="relative isolate overflow-hidden bg-ivory pt-6 pb-8 md:pt-8 md:pb-10">
+      {/* Leaf (top left) and mandir (top right), faded behind the header. */}
+      <Image
+        src={leafArt}
+        alt=""
+        sizes="180px"
+        className="pointer-events-none absolute top-4 -left-3 -z-10 hidden h-auto w-32 opacity-60 md:block lg:w-40"
+      />
+      <Image
+        src={mandirArt}
+        alt=""
+        sizes="280px"
+        className="pointer-events-none absolute top-6 right-[2%] -z-10 hidden h-auto w-52 opacity-40 lg:block xl:w-64"
+      />
 
       <div className="container-x">
         {/* Header */}
         <div className="mx-auto max-w-3xl text-center">
-          <p className="flex items-center justify-center gap-2.5 text-[0.8rem] font-bold tracking-[0.2em] text-saffron-deep uppercase hi:text-base hi:tracking-normal">
+          <p className="flex items-center justify-center gap-2.5 text-[0.78rem] font-bold tracking-[0.2em] text-saffron-deep uppercase hi:text-base hi:tracking-normal">
+            <Flourish className="h-3.5 w-12 -scale-x-100 text-saffron/70" />
             <span aria-hidden="true" className="size-1.5 rounded-full bg-saffron" />
+            <span className="tabular-nums">{number}</span>
             {t("eyebrow")}
             <span aria-hidden="true" className="size-1.5 rounded-full bg-saffron" />
+            <Flourish className="h-3.5 w-12 text-saffron/70" />
           </p>
-          <h2 className="mt-2.5 font-serif text-[clamp(1.6rem,3vw,2.3rem)] leading-[1.15] font-medium tracking-tight text-balance text-[#3b150b]">
+          <h2 className="mt-2 font-serif text-[clamp(1.55rem,2.8vw,2.2rem)] leading-[1.15] font-medium tracking-tight text-balance text-[#3b150b]">
             {t("titleStart")}{" "}
             <span className="relative inline-block font-semibold text-[#c9471a] italic">
               {t("titleAccent")}
@@ -227,82 +236,197 @@ export function ServicesStack() {
               </svg>
             </span>
           </h2>
-          <p className="mt-3 text-[0.95rem] leading-relaxed font-medium text-pretty text-ink-soft">
+          <p className="mt-3 text-[0.92rem] leading-relaxed font-medium text-pretty text-ink-soft">
             {t("text")}
           </p>
         </div>
 
-        {/* Cards */}
-        <div className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {services.map((service, i) => {
-            const items = itemsForCause(service.cause);
-            const name = tx(service.title, locale);
-            return (
-              <article
-                key={service.slug}
-                className="sewa-card group flex flex-col rounded-2xl bg-[linear-gradient(180deg,#fffdf9,#fdf6ee)] p-2.5 shadow-[0_2px_5px_-1px_rgb(50_50_93/0.25),0_1px_3px_-1px_rgb(0_0_0/0.3)] transition-[translate,box-shadow] duration-500 ease-out-expo hover:-translate-y-1 hover:shadow-[0_14px_26px_-10px_rgb(50_50_93/0.3),0_6px_12px_-6px_rgb(0_0_0/0.3)]"
-              >
-                <div className="sewa-media overflow-hidden rounded-xl">
-                  <Artwork
-                    media={photos[service.cause]}
-                    hideChip
-                    className="aspect-[2.1/1] w-full"
-                    imgClassName="sewa-img transition-transform duration-700 ease-out-expo group-hover:scale-105"
-                    sizes="(min-width: 1024px) 30vw, (min-width: 768px) 46vw, 92vw"
-                  />
-                </div>
+        <div className="mt-6 grid gap-8 deck:grid-cols-[17rem_minmax(0,1fr)] deck:gap-10 xl:deck:grid-cols-[19rem_minmax(0,1fr)]">
+          {/* Drive tracker (desktop deck only) */}
+          <div role="group" aria-label={t("tracker")} className="hidden deck:block">
+            <p className="inline-flex items-center gap-2 rounded-full bg-saffron/10 px-3 py-1 text-[0.72rem] font-bold tracking-[0.14em] text-saffron-deep uppercase hi:text-[0.85rem] hi:tracking-normal">
+              {t("tracker")}
+              <span aria-hidden="true">·</span>
+              <span className="tabular-nums">
+                {pad2(active + 1)} / {pad2(services.length)}
+              </span>
+            </p>
+            <p className="mt-2 text-[0.85rem] text-ink-soft">{t("trackerHint")}</p>
 
-                <div className="flex flex-1 flex-col px-2.5 pt-3 pb-2">
-                  <p className="sewa-reveal text-[0.7rem] font-bold tracking-[0.12em] text-[#c9471a] uppercase hi:text-[0.82rem] hi:tracking-normal">
-                    {pad2(i + 1)} · {t(`kind.${service.cause}`)}
-                  </p>
-                  <h3 className="sewa-reveal mt-1 font-serif text-[1.45rem] leading-tight font-medium tracking-tight text-[#3b150b]">
-                    {name}
-                  </h3>
-                  <p className="sewa-reveal mt-1.5 text-[0.88rem] leading-snug text-ink-soft">
-                    {tx(service.short, locale)}
-                  </p>
-
-                  <ul className="sewa-reveal mt-3 flex flex-wrap gap-1.5">
-                    {items.slice(0, 3).map((item) => (
-                      <li
-                        key={item.id}
-                        className="inline-flex items-center gap-1 rounded-md bg-sand/70 px-2 py-0.5 text-[0.75rem] font-medium text-ink"
-                      >
-                        <ItemIcon name={item.icon} className="size-3 text-saffron-deep" />
-                        {tx(item.name, locale)}
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="sewa-reveal mt-2 text-[0.8rem] text-ink-soft">
-                    {items
-                      .slice(0, 2)
-                      .map((item) => `${formatINR(item.price, locale)} ${tx(item.unit, locale)}`)
-                      .join("  ·  ")}
-                  </p>
-
-                  <div className="sewa-reveal mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-3.5">
-                    <Link
-                      href={`/donate?cause=${service.cause}`}
-                      className="group/btn inline-flex items-center gap-1.5 rounded-full bg-[#c9471a] px-4 py-2 text-[0.82rem] font-semibold text-ivory shadow-[0_8px_18px_-10px_rgb(201_71_26/0.8)] transition-colors duration-300 hover:bg-maroon"
+            <ol className="relative mt-4 space-y-2.5 pl-7">
+              <span aria-hidden="true" className="absolute top-3 bottom-3 left-[7px] w-px bg-ink/15" />
+              {services.map((service, i) => {
+                const on = i === active;
+                return (
+                  <li key={service.slug} className="relative">
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        "absolute top-1/2 -left-7 size-[15px] -translate-y-1/2 rounded-full border-2 transition-colors duration-300",
+                        on ? "border-saffron bg-saffron ring-4 ring-saffron/20" : "border-ink/20 bg-ivory",
+                      )}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => jump.current(i)}
+                      aria-current={on ? "step" : undefined}
+                      className={cn(
+                        "flex w-full items-center gap-3 rounded-xl border px-3.5 py-2.5 text-left transition-[background-color,border-color,color,box-shadow] duration-300",
+                        on
+                          ? "border-transparent bg-[linear-gradient(135deg,#e07524,#c9471a)] text-ivory shadow-[0_10px_22px_-12px_rgb(201_71_26/0.9)]"
+                          : "border-ink/10 bg-white/80 text-ink hover:border-saffron/50",
+                      )}
                     >
-                      {t("donateTo", { name })}
-                      <ArrowRight
-                        aria-hidden="true"
-                        className="size-3.5 transition-transform duration-300 ease-out-expo group-hover/btn:translate-x-1"
+                      <CauseIcon
+                        cause={service.cause}
+                        className={cn("size-6 shrink-0", on ? "text-ivory" : "text-saffron-deep")}
                       />
-                    </Link>
-                    <Link
-                      href={`/services/${service.slug}`}
-                      className="text-[0.82rem] font-semibold text-[#c9471a] underline-offset-4 transition-colors hover:text-maroon hover:underline"
-                    >
-                      {t("explore", { name })}
-                    </Link>
+                      <span className="min-w-0">
+                        <span
+                          className={cn(
+                            "block text-[0.7rem] tabular-nums",
+                            on ? "text-ivory/80" : "text-ink-soft",
+                          )}
+                        >
+                          {pad2(i + 1)}
+                        </span>
+                        <span className="block text-[0.95rem] leading-tight font-semibold">
+                          {tx(service.title, locale)}
+                        </span>
+                        <span
+                          className={cn(
+                            "block truncate text-[0.76rem]",
+                            on ? "text-ivory/85" : "text-ink-soft",
+                          )}
+                        >
+                          {t(`peek.${service.cause}`)}
+                        </span>
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+
+            <div className="mt-4 pl-7">
+              <p className="text-[0.8rem] text-ink-soft">
+                <span className="font-bold text-ink tabular-nums">{percent}%</span> ·{" "}
+                {t("trackerCount", { current: active + 1, total: services.length })}
+              </p>
+              <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-ink/10">
+                <div
+                  className="h-full rounded-full bg-saffron transition-[width] duration-500 ease-out-expo"
+                  style={{ width: `${percent}%` }}
+                />
+              </div>
+              <p className="mt-2 flex items-center gap-1.5 text-[0.78rem] text-ink-soft">
+                {active < services.length - 1 ? t("trackerNext") : t("trackerDone")}
+                <ArrowDown aria-hidden="true" className="size-3.5 motion-safe:animate-bounce" />
+              </p>
+            </div>
+          </div>
+
+          {/* Deck of cards (a plain list on phones) */}
+          <div className="grid gap-5 deck:gap-0 deck:pt-[108px]">
+            {services.map((service, i) => {
+              const items = itemsForCause(service.cause);
+              const name = tx(service.title, locale);
+              const count = entries.length > 0 ? impactFor[service.cause] : 0;
+              return (
+                <article
+                  key={service.slug}
+                  inert={deck && i !== active}
+                  className="deck-card relative rounded-2xl border border-saffron/30 bg-[linear-gradient(180deg,#fffaf3,#fdf3e7)] p-4 shadow-[0_2px_5px_-1px_rgb(50_50_93/0.25),0_1px_3px_-1px_rgb(0_0_0/0.3)] md:p-5 deck:[grid-area:1/1]"
+                >
+                  <div className="grid gap-5 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] md:items-center">
+                    <div className="order-2 md:order-1">
+                      <p className="deck-reveal inline-flex items-center gap-1.5 rounded-full bg-saffron/12 px-3 py-1 text-[0.72rem] font-bold tracking-[0.12em] text-saffron-deep uppercase hi:text-[0.85rem] hi:tracking-normal">
+                        <span className="tabular-nums">
+                          {pad2(i + 1)} / {pad2(services.length)}
+                        </span>
+                        <span aria-hidden="true">·</span>
+                        {t(`kind.${service.cause}`)}
+                      </p>
+                      <h3 className="deck-reveal mt-2.5 font-serif text-[clamp(1.6rem,2.4vw,2.1rem)] leading-tight font-medium tracking-tight text-[#3b150b]">
+                        {name}
+                      </h3>
+                      <p className="deck-reveal mt-2 text-[0.92rem] leading-relaxed text-ink-soft">
+                        {t(`deck.${service.cause}`)}
+                      </p>
+                      <ul className="deck-reveal mt-3.5 flex flex-wrap gap-2">
+                        {items.slice(0, 2).map((item) => (
+                          <li
+                            key={item.id}
+                            className="inline-flex items-center gap-1.5 rounded-full bg-sand/70 px-3 py-1 text-[0.8rem] font-medium text-ink"
+                          >
+                            <ItemIcon name={item.icon} className="size-3.5 text-saffron-deep" />
+                            {tx(item.name, locale)} · {formatINR(item.price, locale)}
+                          </li>
+                        ))}
+                        {count > 0 && (
+                          <li className="inline-flex items-center gap-1.5 rounded-full bg-sand/70 px-3 py-1 text-[0.8rem] font-medium text-ink">
+                            <CheckCircle2 aria-hidden="true" className="size-3.5 text-saffron-deep" />
+                            {t(`impact.${service.cause}`, { count: nf.format(count) })}
+                          </li>
+                        )}
+                      </ul>
+                      <div className="deck-reveal mt-4 flex flex-wrap items-center gap-2.5">
+                        <Link
+                          href={`/donate?cause=${service.cause}`}
+                          className="group/btn inline-flex items-center gap-1.5 rounded-full bg-[#c9471a] px-4.5 py-2 text-[0.85rem] font-semibold text-ivory shadow-[0_8px_18px_-10px_rgb(201_71_26/0.8)] transition-colors duration-300 hover:bg-maroon"
+                        >
+                          {t("donateTo", { name })}
+                          <ArrowRight
+                            aria-hidden="true"
+                            className="size-3.5 transition-transform duration-300 ease-out-expo group-hover/btn:translate-x-1"
+                          />
+                        </Link>
+                        <Link
+                          href={`/services/${service.slug}`}
+                          className="inline-flex items-center rounded-full border border-ink/25 px-4.5 py-2 text-[0.85rem] font-semibold text-ink transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-ivory"
+                        >
+                          {t("explore", { name })}
+                        </Link>
+                      </div>
+                    </div>
+                    <div className="order-1 overflow-hidden rounded-xl md:order-2">
+                      <Artwork
+                        media={photos[service.cause]}
+                        hideChip
+                        className="aspect-[16/10] w-full"
+                        imgClassName="deck-img"
+                        sizes="(min-width: 1024px) 34vw, (min-width: 768px) 46vw, 92vw"
+                      />
+                    </div>
                   </div>
-                </div>
-              </article>
-            );
-          })}
+
+                  {/* While waiting behind, only this tinted tab with the drive's name shows. */}
+                  <div
+                    aria-hidden="true"
+                    className={cn(
+                      "deck-peek pointer-events-none absolute inset-0 hidden rounded-2xl border-2 deck:block",
+                      i === 0 && "opacity-0",
+                      tint[service.cause].peek,
+                    )}
+                  >
+                    <p className="flex items-center gap-2.5 px-5 pt-3.5 text-[0.95rem] font-semibold text-[#3b150b]">
+                      <span
+                        className={cn(
+                          "rounded-full px-2 py-0.5 text-[0.75rem] font-bold tabular-nums",
+                          tint[service.cause].num,
+                        )}
+                      >
+                        {pad2(i + 1)}
+                      </span>
+                      {name}
+                      <span className="text-ink-soft">·</span>
+                      <span className="font-medium text-ink-soft">{t(`peek.${service.cause}`)}</span>
+                    </p>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

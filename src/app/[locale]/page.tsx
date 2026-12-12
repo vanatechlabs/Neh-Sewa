@@ -32,6 +32,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   // Number only the sections that will actually render (data-driven ones hide when empty).
   const order = [
     "about",
+    "services",
     withDemo(hisaabEntries, demoHisaab).length > 0 && "impact",
     "how",
     "donate",
@@ -52,7 +53,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         <YarnLine />
         <AboutPreview number={n("about")} />
         <RibbonMarquee />
-        <ServicesStack />
+        <ServicesStack number={n("services")} />
         <ImpactStats number={n("impact")} />
         <HowItWorks number={n("how")} />
         <DonateCards number={n("donate")} />

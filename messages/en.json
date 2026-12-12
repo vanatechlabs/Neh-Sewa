@@ -243,6 +243,26 @@
       "ann": "Food relief",
       "vastra": "Winter warmth",
       "gau": "Animal care"
+    },
+    "tracker": "Drive tracker",
+    "trackerHint": "Scroll to step through drives",
+    "trackerCount": "{current} of {total} drives",
+    "trackerNext": "Scroll down for next",
+    "trackerDone": "Keep scrolling to continue",
+    "peek": {
+      "ann": "Hot meals & dry ration kits",
+      "vastra": "Blankets & winter wear",
+      "gau": "Green fodder & bori covers"
+    },
+    "deck": {
+      "ann": "Fresh, hot meals and dry ration kits, handed out in person near hospitals, labour chowks, stations and settlements.",
+      "vastra": "New blankets, sweaters, coats and socks, handed over in person on the coldest evenings to people sleeping outside.",
+      "gau": "Green fodder, stitched gunny-bag covers for cold nights and basic first aid for cows living on the streets."
+    },
+    "impact": {
+      "ann": "{count} meals served",
+      "vastra": "{count} warm items given",
+      "gau": "{count} cow-days of fodder"
     }
   },
   "impact": {

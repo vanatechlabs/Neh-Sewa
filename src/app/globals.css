@@ -4,6 +4,8 @@
 @custom-variant can-hover (@media (hover: hover) and (pointer: fine));
 /* Short landscape screens, e.g. laptops at 125–150% display scaling. */
 @custom-variant short (@media (max-height: 780px));
+/* "What we do" drive-tracker deck: desktop, tall enough to pin, motion allowed (see ServicesStack DECK). */
+@custom-variant deck (@media (min-width: 1024px) and (min-height: 720px) and (prefers-reduced-motion: no-preference));
 
 /* Liquid-glass Donate button: highlight strength and the rim light angle (registered so they animate). */
 @property --glass-light {
