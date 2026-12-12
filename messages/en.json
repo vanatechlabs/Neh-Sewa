@@ -234,10 +234,16 @@
   },
   "services": {
     "eyebrow": "What we do",
-    "title": "Three kinds of sewa, one promise.",
+    "titleStart": "Three Kinds of Sewa,",
+    "titleAccent": "One Promise",
     "text": "Food, warm clothes and care for cows. Each drive is planned, paid for openly and shown in the Hisaab.",
     "explore": "Explore {name}",
-    "donateTo": "Donate to {name}"
+    "donateTo": "Donate to {name}",
+    "kind": {
+      "ann": "Food relief",
+      "vastra": "Winter warmth",
+      "gau": "Animal care"
+    }
   },
   "impact": {
     "eyebrow": "Impact so far",
