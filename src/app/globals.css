@@ -34,10 +34,6 @@
 
   --font-sans: var(--font-inter), var(--font-mukta), ui-sans-serif, system-ui, sans-serif;
   --font-hindi: var(--font-mukta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  /* Footer: Roboto text, Roboto Condensed headings and labels, Cinzel wordmark. Mukta covers Hindi. */
-  --font-footer: var(--font-roboto), var(--font-mukta), ui-sans-serif, system-ui, sans-serif;
-  --font-footer-head: var(--font-roboto-condensed), var(--font-mukta), ui-sans-serif, system-ui, sans-serif;
-  --font-brand: var(--font-cinzel), Georgia, serif;
   /* Headings: serif, medium weight, like the Design House site (Georgia on Windows); Mukta covers Devanagari. */
   --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, var(--font-mukta), serif;
 

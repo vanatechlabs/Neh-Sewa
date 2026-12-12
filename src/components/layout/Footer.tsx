@@ -27,7 +27,7 @@ import { LanguageSwitch } from "./LanguageSwitch";
 import { cn, intlLocale, telUrl, tx, upiPayUrl, whatsappUrl, withDemo } from "@/lib/utils";
 
 const heading =
-  "font-footer-head text-[1.1rem] font-bold tracking-[0.02em] text-[#e9a35a] uppercase hi:tracking-normal";
+  "text-[0.8rem] font-bold tracking-[0.2em] text-[#e9a35a] uppercase hi:text-[0.95rem] hi:tracking-normal";
 const ringIcon = "grid shrink-0 place-items-center rounded-full border border-ember/50 text-ember";
 
 /** The live site's host name, once NEXT_PUBLIC_SITE_URL is set (not localhost). */
@@ -83,10 +83,10 @@ export function Footer() {
   }[];
 
   return (
-    <footer id="site-footer" className="relative bg-[#1a120c] font-footer font-normal text-[#e8dfd3]">
+    <footer id="site-footer" className="relative bg-[#1a120c] text-[#e8dfd3]">
       {/* Promise strip */}
       <div className="border-y border-ember/30 bg-[#2a1d13]">
-        <ul className="container-x flex flex-wrap items-center justify-center gap-x-6 gap-y-2 py-4 font-footer-head text-[0.9rem] font-semibold tracking-[0.02em] text-[#f1e3cc] uppercase md:text-[1.1rem] hi:tracking-normal">
+        <ul className="container-x flex flex-wrap items-center justify-center gap-x-6 gap-y-2 py-3.5 text-[0.72rem] font-bold tracking-[0.2em] text-[#f1e3cc] uppercase md:text-[0.8rem] hi:text-[0.95rem] hi:tracking-normal">
           {strip.map(({ key, Icon }, i) => (
             <li key={key} className="flex items-center gap-2.5">
               {i > 0 && <span aria-hidden="true" className="mr-3.5 size-1.5 rounded-full bg-ember" />}
@@ -101,13 +101,13 @@ export function Footer() {
         </ul>
       </div>
 
-      <div className="container-x grid gap-10 pt-12 pb-10 sm:grid-cols-2 lg:grid-cols-3 wide:grid-cols-[1.25fr_0.85fr_1.15fr_1.1fr_1.1fr] wide:gap-8">
+      <div className="container-x grid gap-10 pt-8 pb-8 sm:grid-cols-2 lg:grid-cols-3 wide:grid-cols-[1.25fr_0.85fr_1.15fr_1.1fr_1.1fr] wide:gap-8">
         {/* Brand, counters, call */}
         <div>
           <Link href="/" className="flex items-center gap-3.5 rounded-md">
             <BrandMark size={72} className="ring-2 ring-ember/40" />
             <span>
-              <span className="block font-brand text-[1.75rem] leading-none font-bold tracking-[0.02em] whitespace-nowrap text-[#e9a35a]">
+              <span className="block font-serif text-[1.85rem] leading-none font-medium tracking-tight whitespace-nowrap text-[#e9a35a]">
                 NEH SEWA
               </span>
               <span className="mt-1 block font-hindi text-[1.3rem] leading-tight font-semibold text-ember/85">
@@ -128,10 +128,10 @@ export function Footer() {
                     <span className="grid size-12 place-items-center rounded-full border-2 border-[#e9a35a] bg-[linear-gradient(145deg,#e8761e,#b9521a)] text-ivory">
                       <CauseIcon cause={cause} className="size-6" />
                     </span>
-                    <span className="mt-2 font-footer-head text-[1.6rem] leading-none font-bold text-[#f2c18b] tabular-nums">
+                    <span className="mt-2 text-[1.5rem] leading-none font-semibold text-[#f2c18b] tabular-nums">
                       {nf.format(value)}
                     </span>
-                    <span className="mt-1 font-footer-head text-[0.78rem] leading-tight tracking-[0.02em] text-sand/75 uppercase hi:text-[0.8rem] hi:tracking-normal">
+                    <span className="mt-1 text-[0.66rem] leading-tight font-bold tracking-[0.12em] text-sand/70 uppercase hi:text-[0.8rem] hi:tracking-normal">
                       {t(`stats.${key}`)}
                     </span>
                   </li>
@@ -149,7 +149,7 @@ export function Footer() {
                 <Phone aria-hidden="true" className="size-5" />
               </span>
               <span>
-                <span className="block font-footer-head text-[0.85rem] font-semibold text-[#e9a35a]">
+                <span className="block text-[0.7rem] font-bold tracking-[0.16em] text-[#e9a35a] uppercase hi:text-[0.85rem] hi:tracking-normal">
                   {t("callLabel")}
                 </span>
                 <span className="block text-[1.05rem] font-bold text-ivory tabular-nums">
@@ -166,7 +166,7 @@ export function Footer() {
         {/* Quick links */}
         <nav aria-label={t("quickLinks")}>
           <p className={heading}>{t("quickLinks")}</p>
-          <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 sm:grid-cols-1">
+          <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2.5 sm:grid-cols-1">
             {mainNav.map((item) => (
               <li key={item.key}>
                 <Link
@@ -187,7 +187,7 @@ export function Footer() {
         {/* Sewa highlights */}
         <div>
           <p className={heading}>{t("highlights")}</p>
-          <ul className="mt-4 space-y-3.5">
+          <ul className="mt-3 space-y-3.5">
             {services.map((service) => (
               <li key={service.slug}>
                 <Link href={`/services/${service.slug}`} className="group flex gap-3">
@@ -231,7 +231,7 @@ export function Footer() {
         {/* Get in touch */}
         <div>
           <p className={heading}>{t("contact")}</p>
-          <ul className="mt-4 space-y-2.5 text-[0.95rem]">
+          <ul className="mt-3 space-y-2.5 text-[0.95rem]">
             <li className="flex items-center gap-3">
               <Phone aria-hidden="true" className="size-4 shrink-0 text-ember" />
               <span className="sr-only">{t("phone")}: </span>
@@ -276,7 +276,7 @@ export function Footer() {
           </div>
 
           <div className="mt-4 rounded-xl border border-ember/30 bg-ivory/[0.03] p-3.5">
-            <p className="font-footer-head text-[0.95rem] font-bold tracking-[0.02em] text-[#e9a35a] uppercase hi:tracking-normal">
+            <p className="text-[0.72rem] font-bold tracking-[0.16em] text-[#e9a35a] uppercase hi:text-[0.85rem] hi:tracking-normal">
               {t("upiTitle")}
             </p>
             <div className="mt-2.5 flex items-center gap-3">
