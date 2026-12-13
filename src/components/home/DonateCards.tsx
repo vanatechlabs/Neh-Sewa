@@ -4,12 +4,10 @@ import { useState } from "react";
 import { ArrowUpRight, CircleCheck, Minus, Plus } from "lucide-react";
 import Image, { type StaticImageData } from "next/image";
 import { useLocale, useTranslations } from "next-intl";
-import annIcon from "@/assets/iconsbg/annicon.png";
-import kapdaIcon from "@/assets/iconsbg/blanketicon.png";
-import gauIcon from "@/assets/iconsbg/gausicon.png";
 import mealPhoto from "@/assets/image/a1.webp";
 import socksPhoto from "@/assets/image/a2.webp";
-import rationPhoto from "@/assets/image/anndan.webp";
+import packingPhoto from "@/assets/image/about2.webp";
+import aataPhoto from "@/assets/image/anndan.webp";
 import fodderPhoto from "@/assets/image/gausewa.webp";
 import blanketPhoto from "@/assets/image/kapdadaan.webp";
 import { donationItems, featuredItemIds, MAX_QTY } from "@/data/donations";
@@ -22,26 +20,28 @@ import { clamp, cn, formatINR, tx, whatsappUrl } from "@/lib/utils";
 /** Thumbnail for each featured item (src/assets/image; the gunny-bag cover uses the hero calf frame). */
 const thumbs: Record<string, StaticImageData | string> = {
   meal: mealPhoto,
-  "ration-kit": rationPhoto,
+  aata: aataPhoto,
+  "ration-kit": packingPhoto,
   blanket: blanketPhoto,
   socks: socksPhoto,
   fodder: fodderPhoto,
   "gunny-cover": "/images/hero/v3-poster.jpg",
 };
 
-const causeIcon: Record<CauseId, StaticImageData> = { ann: annIcon, vastra: kapdaIcon, gau: gauIcon };
 const causeTag: Record<CauseId, string> = {
-  ann: "border-saffron/30 bg-saffron/10 text-saffron-deep",
-  vastra: "border-maroon/25 bg-maroon/[0.07] text-maroon",
-  gau: "border-leaf/30 bg-leaf/10 text-leaf-deep",
+  ann: "text-saffron-deep",
+  vastra: "text-maroon",
+  gau: "text-leaf-deep",
 };
-const causes: CauseId[] = ["ann", "vastra", "gau"];
+/** How many featured items get the tall card (photo on top); the rest get the wide card. */
+const TALL = 4;
 
 /** The user's card shadow, used across the home page. */
 const shadow = "shadow-[0_2px_5px_-1px_rgb(50_50_93/0.25),0_1px_3px_-1px_rgb(0_0_0/0.3)]";
 
-function ItemCard({ item }: { item: DonationItem }) {
+function ItemCard({ item, wide }: { item: DonationItem; wide: boolean }) {
   const t = useTranslations("donateCards");
+  const tc = useTranslations("causes");
   const locale = useLocale();
   const [qty, setQty] = useState(1);
   const name = tx(item.name, locale);
@@ -49,14 +49,38 @@ function ItemCard({ item }: { item: DonationItem }) {
   const thumb = thumbs[item.id];
 
   return (
-    <article className={cn("flex gap-3 rounded-xl border border-ink/[0.08] bg-white p-3", shadow)}>
-      {/* The photo runs the full height of the card, so it can be large without making the card taller. */}
+    <article
+      className={cn(
+        "flex gap-3 rounded-xl border border-ink/[0.08] bg-white p-2.5",
+        wide ? "flex-row" : "flex-col",
+        shadow,
+      )}
+    >
       {thumb && (
-        <div className="relative w-20 shrink-0 self-stretch overflow-hidden rounded-lg xl:w-28">
-          <Image src={thumb} alt="" fill sizes="112px" className="object-cover" />
+        <div
+          className={cn(
+            "relative shrink-0 overflow-hidden rounded-lg",
+            wide ? "w-28 self-stretch sm:w-32 xl:w-36" : "aspect-[2/1] w-full",
+          )}
+        >
+          <Image
+            src={thumb}
+            alt=""
+            fill
+            sizes={wide ? "144px" : "(min-width: 1024px) 22vw, (min-width: 640px) 46vw, 92vw"}
+            className="object-cover"
+          />
+          <span
+            className={cn(
+              "absolute top-1.5 left-1.5 rounded bg-white/90 px-1.5 py-0.5 text-[0.6rem] font-bold tracking-[0.06em] uppercase hi:text-[0.72rem] hi:tracking-normal",
+              causeTag[item.cause],
+            )}
+          >
+            {tc(item.cause)}
+          </span>
         </div>
       )}
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className={cn("flex min-w-0 flex-1 flex-col", !wide && "px-1 pb-0.5")}>
         <div>
           <h4 className="text-[0.95rem] leading-tight font-semibold text-[#2b1710]">{name}</h4>
           <p className="mt-0.5 text-[0.78rem] font-semibold text-ink">
@@ -106,7 +130,10 @@ function ItemCard({ item }: { item: DonationItem }) {
           </div>
           {/* The Give button shows the amount too, so the total text only appears where there is room. */}
           <p
-            className="hidden text-[0.8rem] text-ink-soft min-[1400px]:block sm:max-lg:block"
+            className={cn(
+              "hidden text-[0.8rem] text-ink-soft",
+              !wide && "min-[1400px]:block sm:max-lg:block",
+            )}
             aria-live="polite"
           >
             {t("total")}:{" "}
@@ -128,11 +155,9 @@ function ItemCard({ item }: { item: DonationItem }) {
   );
 }
 
-/** Two items per sewa in three columns; each card deep-links into the Donate form with its quantity. */
+/** Featured items as cards with a quantity stepper; each one deep-links into the Donate form. */
 export function DonateCards({ number = "05" }: { number?: string }) {
   const t = useTranslations("donateCards");
-  const tc = useTranslations("causes");
-  const ts = useTranslations("services");
   const tf = useTranslations("floating");
   const wa = whatsappUrl(tf("whatsappText"));
   const items = featuredItemIds
@@ -163,30 +188,15 @@ export function DonateCards({ number = "05" }: { number?: string }) {
           </p>
         </div>
 
-        {/* Three columns, one per sewa */}
-        <Reveal stagger className="mt-6 grid gap-6 lg:grid-cols-3 lg:gap-5">
-          {causes.map((cause) => (
-            <div key={cause}>
-              <span
-                className={cn(
-                  "inline-block rounded-md border px-2 py-0.5 text-[0.65rem] font-bold tracking-[0.08em] uppercase hi:text-[0.75rem] hi:tracking-normal",
-                  causeTag[cause],
-                )}
-              >
-                {tc(cause)} · {ts(`kind.${cause}`)}
-              </span>
-              <h3 className="mt-2 flex items-center gap-2 text-[1.05rem] font-bold tracking-[0.04em] text-[#2b1710] uppercase hi:tracking-normal">
-                <Image src={causeIcon[cause]} alt="" sizes="28px" className="size-7 object-contain" />
-                {tc(cause)}
-              </h3>
-              <div className="mt-3 space-y-3">
-                {items
-                  .filter((item) => item.cause === cause)
-                  .map((item) => (
-                    <ItemCard key={item.id} item={item} />
-                  ))}
-              </div>
-            </div>
+        {/* Four tall cards, then the rest as wide cards */}
+        <Reveal stagger className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {items.slice(0, TALL).map((item) => (
+            <ItemCard key={item.id} item={item} wide={false} />
+          ))}
+        </Reveal>
+        <Reveal stagger className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {items.slice(TALL).map((item) => (
+            <ItemCard key={item.id} item={item} wide />
           ))}
         </Reveal>
 

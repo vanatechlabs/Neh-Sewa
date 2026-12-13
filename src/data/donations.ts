@@ -26,11 +26,10 @@ export const donationItems: DonationItem[] = [
     blurb: { en: "Staples for a family, in one kit", hi: "एक परिवार के लिए ज़रूरी राशन, एक किट में" },
   },
   {
-    // TODO: set your real local price for one bag of aata.
     id: "aata",
     cause: "ann",
     icon: "wheat",
-    price: 400,
+    price: 350,
     name: { en: "Aata (wheat flour)", hi: "आटा" },
     unit: { en: "per 10 kg bag", hi: "प्रति 10 किलो थैला" },
     blurb: { en: "Wheat flour for a family's rotis", hi: "परिवार की रोटियों के लिए गेहूँ का आटा" },
@@ -115,4 +114,5 @@ export function getItem(id: string): DonationItem | undefined {
 }
 
 /** Cards shown on the Home page "Donate" section. */
-export const featuredItemIds = ["blanket", "meal", "fodder", "socks", "ration-kit", "gunny-cover"];
+/** Home page "Give an item": the first four are the tall cards, the rest the wide cards below. */
+export const featuredItemIds = ["meal", "blanket", "fodder", "socks", "aata", "ration-kit", "gunny-cover"];
