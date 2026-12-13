@@ -129,6 +129,7 @@ export type VolunteerData = z.output<typeof volunteerSchema>;
 
 export const contactSchema = z.object({
   name,
+  email,
   phone,
   subject: z.string().trim().min(3, "subject").max(120, "subject"),
   message: z.string().trim().min(10, "message").max(1000, "message"),

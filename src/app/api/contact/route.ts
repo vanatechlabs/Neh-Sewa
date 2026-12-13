@@ -31,7 +31,8 @@ export async function POST(request: NextRequest) {
     subject: `Website message: ${data.subject}`,
     rows: [
       ["Name", data.name],
-      ["Phone", data.phone],
+      ["WhatsApp", data.phone],
+      ["Email", data.email || "-"],
       ["Subject", data.subject],
       ["Message", data.message],
       ["Language", body.lang === "hi" ? "Hindi" : "English"],

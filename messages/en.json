@@ -620,23 +620,64 @@
     "failCta": "Send on WhatsApp"
   },
   "contactPage": {
-    "eyebrow": "Contact",
-    "title": "Talk to us.",
-    "intro": "Questions, ideas, or want to help in another way? Call, WhatsApp or write. We reply as soon as we can.",
-    "phone": "Phone",
-    "whatsapp": "WhatsApp",
-    "email": "Email",
-    "city": "City",
-    "formEyebrow": "Write to us",
-    "formTitle": "Send a message.",
-    "mapTitle": "Where we work",
-    "mapPlaceholder": "A map will appear here once it is added."
+    "eyebrow": "Sewa · Contact us",
+    "titleA": "Connect for sewa.",
+    "titleB": "Together in service.",
+    "lead": "हर हाथ सेवा · Reach out about hunger relief, winter warmth or care for street cows.",
+    "intro": "A question about Ann Daan, Kapda Daan, Gau Sewa or volunteering? Message us directly. We reply personally on WhatsApp or by email, and every drive is recorded in the open Hisaab.",
+    "india": "India",
+    "areaTitle": "Where we work",
+    "areaText": "{place} · On-ground drives",
+    "emailTitle": "Email us",
+    "writeTitle": "Write to us",
+    "writeText": "Use the form below",
+    "callTitle": "WhatsApp & call",
+    "replyTitle": "Replies",
+    "replyText": "Personally, as soon as we can",
+    "formTitle": "Send us a message",
+    "whyTitle": "Why contact us?",
+    "why": {
+      "general": {
+        "title": "General & Hisaab questions",
+        "text": "Anything about the drives or the open accounts."
+      },
+      "donation": {
+        "title": "Donation & UTR check",
+        "text": "Match your UPI payment and see it in the Hisaab."
+      },
+      "volunteer": {
+        "title": "Volunteer with us",
+        "text": "Join a drive and give your time on the ground."
+      },
+      "report": {
+        "title": "Report someone in need",
+        "text": "Tell us about people or animals who need care."
+      },
+      "bulk": {
+        "title": "Bulk ration or blankets",
+        "text": "Support a larger drive for a community."
+      }
+    },
+    "mapCardTitle": "Find our drives",
+    "mapCardText": "{place} · Drives are announced on WhatsApp.",
+    "chat": "Chat on WhatsApp",
+    "updatesTitle": "Stay updated!",
+    "updatesText": "Get drive photos and Hisaab updates on WhatsApp.",
+    "updatesPlaceholder": "Your WhatsApp number or email",
+    "updatesCta": "Get updates",
+    "updatesMessage": "Namaste! Please send me Neh Sewa drive photos and Hisaab updates. My contact: {contact}",
+    "strip": {
+      "direct": "Direct, in-person sewa",
+      "bills": "Bills in the Hisaab",
+      "photos": "Photo proof of drives",
+      "private": "Private sewa initiative"
+    }
   },
   "contact": {
     "name": "Full name",
-    "phone": "Mobile number",
-    "subject": "Subject",
-    "message": "Message",
+    "phone": "WhatsApp number",
+    "subject": "Topic",
+    "message": "Your message",
     "submit": "Send message",
     "submitting": "Sending…",
     "successTitle": "Message sent",
@@ -644,7 +685,22 @@
     "again": "Send another",
     "failTitle": "Your message could not be sent",
     "failText": "Please send it on WhatsApp instead.",
-    "failCta": "Send on WhatsApp"
+    "failCta": "Send on WhatsApp",
+    "namePlaceholder": "Enter your full name",
+    "email": "Email address",
+    "emailPlaceholder": "Enter your email address",
+    "phonePlaceholder": "10-digit WhatsApp number",
+    "subjectPlaceholder": "Choose a topic",
+    "topics": {
+      "general": "General question",
+      "donation": "Donation & UTR check",
+      "volunteer": "Volunteering",
+      "report": "Report someone in need",
+      "bulk": "Bulk ration or blankets",
+      "other": "Something else"
+    },
+    "messagePlaceholder": "Write your message here",
+    "note": "We will get back to you soon."
   },
   "form": {
     "optional": "optional",
@@ -655,7 +711,7 @@
       "phone": "Enter a valid 10-digit Indian mobile number.",
       "email": "Enter a valid email address.",
       "city": "Please enter your city.",
-      "subject": "Please add a short subject.",
+      "subject": "Please choose a topic.",
       "message": "Please write between 10 and 1000 characters.",
       "messageLong": "Please keep it under 1000 characters.",
       "amount": "Enter a total between ₹{min} and ₹{max}.",
