@@ -5,8 +5,7 @@ import { ArrowRight, BookOpen, Check, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { QRCodeSVG } from "qrcode.react";
-import leafArt from "@/assets/iconsbg/leaf.png";
-import mandirArt from "@/assets/iconsbg/mandir.png";
+import tajArt from "@/assets/iconsbg/tajmahal.png";
 import proofPhoto from "@/assets/image/proof.webp";
 import { Link } from "@/i18n/navigation";
 import { site } from "@/data/site";
@@ -170,32 +169,52 @@ export function HowItWorks({ number = "04" }: { number?: string }) {
       ref={root}
       className="relative isolate z-[6] overflow-hidden bg-[linear-gradient(180deg,#fdf6ec_0%,#fbf1e4_100%)] pt-9 md:pt-11"
     >
+      {/* Taj Mahal artwork: top right, and a smaller mirrored copy low on the left. */}
       <Image
-        src={mandirArt}
+        src={tajArt}
         alt=""
-        sizes="300px"
-        className="pointer-events-none absolute top-4 right-[3%] -z-10 hidden h-auto w-64 opacity-25 lg:block"
+        sizes="240px"
+        className="pointer-events-none absolute top-3 right-[3%] -z-10 hidden h-auto w-52 opacity-50 lg:block"
       />
       <Image
-        src={leafArt}
+        src={tajArt}
         alt=""
-        sizes="180px"
-        className="pointer-events-none absolute bottom-16 -left-6 -z-10 hidden h-auto w-36 rotate-12 opacity-30 md:block"
+        sizes="160px"
+        className="pointer-events-none absolute bottom-14 -left-4 -z-10 hidden h-auto w-36 -scale-x-100 opacity-30 md:block"
       />
 
       <div className="container-x">
         {/* Header */}
         <div className="max-w-3xl">
-          <p className="flex items-center gap-2.5 text-[0.78rem] font-bold tracking-[0.2em] text-[#c9471a] uppercase hi:text-base hi:tracking-normal">
-            <span aria-hidden="true" className="size-1.5 rounded-full bg-[#c9471a]" />
+          <p className="flex items-center gap-2.5 text-[0.78rem] font-bold tracking-[0.2em] text-saffron-deep uppercase hi:text-base hi:tracking-normal">
+            <span aria-hidden="true" className="size-1.5 rounded-full bg-saffron" />
             <span className="tabular-nums">{number}</span>
             {t("eyebrow")}
-            <span aria-hidden="true" className="size-1.5 rounded-full bg-[#c9471a]" />
+            <span aria-hidden="true" className="size-1.5 rounded-full bg-saffron" />
           </p>
-          <h2 className="mt-2 font-serif text-[clamp(1.7rem,3vw,2.4rem)] leading-[1.12] font-medium tracking-tight text-[#2b1710]">
-            {t("titleStart")} <span className="font-semibold text-[#c9471a] italic">{t("titleAccent")}</span>
+          <h2 className="mt-2 font-serif text-[clamp(1.55rem,2.8vw,2.2rem)] leading-[1.15] font-medium tracking-tight text-balance text-[#3b150b]">
+            {t("titleStart")}{" "}
+            <span className="relative inline-block font-semibold text-[#c9471a] italic">
+              {t("titleAccent")}
+              <svg
+                viewBox="0 0 300 18"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+                className="absolute -bottom-2 left-0 h-2.5 w-full text-[#c9471a]"
+              >
+                <path
+                  d="M4 13C80 3 200 2 296 9"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </span>
           </h2>
-          <p className="mt-2 text-[0.95rem] font-medium text-ink-soft">{t("subtitle")}</p>
+          <p className="mt-3 text-[0.92rem] leading-relaxed font-medium text-pretty text-ink-soft">
+            {t("subtitle")}
+          </p>
         </div>
 
         {/* Timeline + cards */}
@@ -256,10 +275,10 @@ export function HowItWorks({ number = "04" }: { number?: string }) {
                 >
                   <Illustration step={key} donateUrl={donateUrl} />
                 </div>
-                <h3 className="mt-3 px-1 font-serif text-[1.15rem] leading-tight font-semibold text-[#2b1710]">
+                <h3 className="mt-3 px-1 font-serif text-[1.2rem] leading-tight font-medium tracking-tight text-[#3b150b]">
                   {t(`${key}.title`)}
                 </h3>
-                <p className="mt-1 px-1 text-[0.82rem] leading-snug text-ink-soft">{t(`${key}.text`)}</p>
+                <p className="mt-1 px-1 text-[0.84rem] leading-snug text-ink-soft">{t(`${key}.text`)}</p>
                 <ul className="mt-auto flex flex-wrap gap-1.5 px-1 pt-3 pb-1">
                   {chips.map((chip) => (
                     <li
