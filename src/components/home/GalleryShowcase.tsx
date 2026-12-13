@@ -1,50 +1,38 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
-import { ArrowUpRight, Play } from "lucide-react";
+import { useState } from "react";
+import { ArrowUpRight, Expand, Play } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { demoGallery, galleryItems } from "@/data/gallery";
 import { LazyLightbox as Lightbox } from "@/components/gallery/LazyLightbox";
 import { Reveal } from "@/components/motion/Reveal";
 import { DemoBadge } from "@/components/ui/DemoBadge";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import type { GalleryItem } from "@/types";
-import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
+import type { CauseId, GalleryItem } from "@/types";
 import { cn, tx, withDemo } from "@/lib/utils";
 
-/** Grid area for each of the 7 bento tiles; "m" is the centre tile. */
-const AREAS = ["m", "a", "b", "c", "d", "e", "f"] as const;
-/** Where each tile flies in from (vw, vh, deg). Hand-tuned, deterministic. */
-const FROM = [
-  { x: 0, y: 70, r: 0 },
-  { x: -60, y: -40, r: -14 },
-  { x: 10, y: -70, r: 8 },
-  { x: 60, y: -45, r: 12 },
-  { x: -70, y: 30, r: 10 },
-  { x: 70, y: 35, r: -10 },
-  { x: 5, y: 80, r: -6 },
+/** Placement per tile: large first photo; on desktop it fills the left half, four photos beside it. */
+const PLACE = [
+  "col-span-2 row-span-2 lg:[grid-area:m]",
+  "lg:[grid-area:a]",
+  "lg:[grid-area:b]",
+  "lg:[grid-area:c]",
+  "lg:[grid-area:d]",
 ];
+const tag: Record<CauseId, string> = {
+  ann: "bg-saffron text-night",
+  vastra: "bg-maroon text-ivory",
+  gau: "bg-leaf text-ivory",
+};
 
 function imageSrc(item: GalleryItem) {
   return item.type === "video" ? (item.poster ?? item.src) : item.src;
 }
 
-function Tile({
-  item,
-  onOpen,
-  className,
-  sizes,
-  priority,
-}: {
-  item: GalleryItem;
-  onOpen: () => void;
-  className?: string;
-  sizes: string;
-  priority?: boolean;
-}) {
+function Tile({ item, big, onOpen }: { item: GalleryItem; big: boolean; onOpen: () => void }) {
   const t = useTranslations("galleryShowcase");
+  const tc = useTranslations("causes");
   const locale = useLocale();
   const src = imageSrc(item);
   return (
@@ -53,204 +41,88 @@ function Tile({
       onClick={onOpen}
       data-cursor="view"
       aria-label={t("open", { caption: tx(item.caption, locale) })}
-      className={cn("group relative block overflow-hidden rounded-[22px] bg-night", className)}
+      className="group relative block h-full w-full overflow-hidden rounded-2xl bg-night text-left shadow-[0_2px_5px_-1px_rgb(50_50_93/0.25),0_1px_3px_-1px_rgb(0_0_0/0.3)]"
     >
       <Image
         src={src}
         alt={tx(item.alt, locale)}
         fill
-        sizes={sizes}
-        priority={priority}
+        sizes={big ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 25vw, 50vw"}
         unoptimized={src.endsWith(".svg")}
         className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105"
       />
-      {item.type === "video" && (
-        <span className="absolute top-3 right-3 grid size-10 place-items-center rounded-full bg-ivory/90 text-ink">
-          <Play aria-hidden="true" className="size-4 fill-current" />
+      <span className="absolute inset-0 bg-[linear-gradient(0deg,rgb(23_16_11/0.72)_0%,rgb(23_16_11/0.15)_45%,transparent_70%)]" />
+      <span className="absolute top-2.5 left-2.5 flex items-center gap-1.5">
+        <span className={cn("rounded-full px-2 py-0.5 text-[0.62rem] font-bold", tag[item.cause])}>
+          {tc(item.cause)}
         </span>
-      )}
-      {item.demo && <DemoBadge className="absolute top-3 left-3" />}
+        {item.demo && <DemoBadge />}
+      </span>
+      <span className="absolute top-2.5 right-2.5 grid size-8 scale-90 place-items-center rounded-full bg-ivory/90 text-ink opacity-0 transition-[opacity,scale] duration-300 group-hover:scale-100 group-hover:opacity-100">
+        {item.type === "video" ? (
+          <Play aria-hidden="true" className="size-3.5 fill-current" />
+        ) : (
+          <Expand aria-hidden="true" className="size-3.5" />
+        )}
+      </span>
+      <span
+        className={cn(
+          "absolute inset-x-3 bottom-2.5 font-medium text-ivory",
+          big
+            ? "text-[1.05rem] md:inset-x-4 md:bottom-4 md:font-serif md:text-[1.35rem]"
+            : "text-[0.8rem] leading-snug",
+        )}
+      >
+        {tx(item.caption, locale)}
+      </span>
     </button>
   );
 }
 
+/** A compact photo grid: one large photo with four beside it; each opens the lightbox. */
 function Showcase({ items, number }: { items: GalleryItem[]; number: string }) {
   const t = useTranslations("galleryShowcase");
-  const locale = useLocale();
-  const root = useRef<HTMLElement>(null);
   const [open, setOpen] = useState(-1);
-  const bento = items.slice(0, 7);
-  const canBento = bento.length === 7;
-  const rowA = [...items, ...items].slice(0, 6);
-  const rowB = [...items.slice(3), ...items, ...items].slice(0, 6);
-  const centre = bento[0];
-
-  useGSAP(
-    () => {
-      const scope = root.current;
-      if (!scope || !canBento) return;
-      const mm = gsap.matchMedia();
-      mm.add(`${MOTION_OK} and (min-width: 1024px)`, () => {
-        const pin = scope.querySelector<HTMLElement>(".gs-pin");
-        const centreTile = scope.querySelector<HTMLElement>(".gs-tile-m");
-        const tiles = gsap.utils.toArray<HTMLElement>(".gs-tile", scope);
-        if (!pin || !centreTile) return;
-
-        const tileInset = () => {
-          const w = pin.offsetWidth;
-          const h = pin.offsetHeight;
-          const bentoEl = centreTile.offsetParent as HTMLElement | null;
-          const left = centreTile.offsetLeft + (bentoEl?.offsetLeft ?? 0);
-          const top = centreTile.offsetTop + (bentoEl?.offsetTop ?? 0);
-          const right = w - left - centreTile.offsetWidth;
-          const bottom = h - top - centreTile.offsetHeight;
-          return `inset(${top}px ${right}px ${bottom}px ${left}px round 22px)`;
-        };
-
-        const tl = gsap.timeline({
-          defaults: { ease: "power2.inOut" },
-          scrollTrigger: {
-            trigger: pin,
-            pin: true,
-            start: "top top",
-            end: "+=320%",
-            scrub: 0.8,
-            invalidateOnRefresh: true,
-          },
-        });
-
-        // 1. Seven tiles fly in and assemble.
-        tiles.forEach((tile, i) => {
-          const from = FROM[i];
-          tl.fromTo(
-            tile,
-            {
-              xPercent: 0,
-              x: () => (from.x * window.innerWidth) / 100,
-              y: () => (from.y * window.innerHeight) / 100,
-              rotate: from.r,
-              scale: 0.55,
-              opacity: 0,
-            },
-            { x: 0, y: 0, rotate: 0, scale: 1, opacity: 1, duration: 1 },
-            i === 0 ? 0.35 : (i - 1) * 0.07,
-          );
-        });
-        tl.to({}, { duration: 0.3 });
-
-        // 2. The centre image opens to full screen with its caption.
-        tl.set(".gs-full", { autoAlpha: 1, clipPath: tileInset }, ">");
-        tl.to(".gs-full", { clipPath: "inset(0px 0px 0px 0px round 0px)", duration: 1.1 }, ">");
-        tl.to(".gs-tile:not(.gs-tile-m)", { scale: 0.85, opacity: 0, duration: 0.8, stagger: 0.03 }, "<");
-        tl.fromTo(".gs-caption", { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.5 }, "-=0.4");
-        tl.to({}, { duration: 0.35 });
-
-        // 3. Two rows drift past in opposite directions.
-        tl.to(".gs-full", { autoAlpha: 0, scale: 1.08, duration: 0.7 }, ">");
-        tl.set(".gs-tile-m", { opacity: 0 }, "<");
-        tl.fromTo(".gs-rows", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, "<+0.15");
-        tl.fromTo(".gs-row-a", { xPercent: 4 }, { xPercent: -28, ease: "none", duration: 1.6 }, "<");
-        tl.fromTo(".gs-row-b", { xPercent: -28 }, { xPercent: 4, ease: "none", duration: 1.6 }, "<");
-      });
-    },
-    { scope: root, dependencies: [canBento] },
-  );
-
-  const openItem = (item: GalleryItem) => setOpen(items.indexOf(item));
+  const shown = items.slice(0, PLACE.length);
 
   return (
-    <section ref={root} className="relative bg-ivory pt-24 md:pt-36">
-      <div className="container-x flex flex-wrap items-end justify-between gap-8 pb-12 md:pb-16">
-        <SectionHeading number={number} eyebrow={t("eyebrow")} title={t("title")} text={t("text")} />
-        <Link
-          href="/gallery"
-          className="group inline-flex items-center gap-2 font-bold text-ink hover:text-maroon"
-        >
-          <span className="underline decoration-saffron decoration-2 underline-offset-8">{t("cta")}</span>
-          <ArrowUpRight
-            aria-hidden="true"
-            className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-          />
-        </Link>
-      </div>
-
-      {/* Desktop: pinned bento */}
-      {canBento && (
-        <div className="gs-pin relative hidden h-[100svh] overflow-hidden bg-ivory lg:block">
-          <div className="container-x absolute inset-0 grid grid-cols-4 grid-rows-[1fr_1.35fr_1fr] gap-4 py-[9svh] [grid-template-areas:'a_b_b_c'_'d_m_m_e'_'d_f_f_e']">
-            {bento.map((item, i) => (
-              <div
-                key={item.id}
-                className={cn("gs-tile relative", `gs-tile-${AREAS[i]}`)}
-                style={{ gridArea: AREAS[i] }}
-              >
-                <Tile
-                  item={item}
-                  onOpen={() => openItem(item)}
-                  className="absolute inset-0 h-full w-full"
-                  sizes={AREAS[i] === "m" ? "50vw" : "25vw"}
-                />
-              </div>
-            ))}
+    // z-[6] keeps the home page thread (z-[5]) behind this section.
+    <section className="relative isolate z-[6] bg-ivory py-9 md:py-11">
+      <div className="container-x">
+        {/* Header */}
+        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+          <div className="max-w-2xl">
+            <p className="flex items-center gap-2.5 text-[0.78rem] font-bold tracking-[0.2em] text-saffron-deep uppercase hi:text-base hi:tracking-normal">
+              <span aria-hidden="true" className="size-1.5 rounded-full bg-saffron" />
+              <span className="tabular-nums">{number}</span>
+              {t("eyebrow")}
+              <span aria-hidden="true" className="size-1.5 rounded-full bg-saffron" />
+            </p>
+            <h2 className="mt-2 font-serif text-[clamp(1.55rem,2.8vw,2.2rem)] leading-[1.15] font-medium tracking-tight text-[#3b150b]">
+              {t("title")}
+            </h2>
+            <p className="mt-2 text-[0.92rem] leading-relaxed font-medium text-ink-soft">{t("text")}</p>
           </div>
-
-          {/* Full-screen centre image */}
-          <div className="gs-full invisible absolute inset-0 opacity-0">
-            <button
-              type="button"
-              onClick={() => openItem(centre)}
-              data-cursor="view"
-              aria-label={t("open", { caption: tx(centre.caption, locale) })}
-              className="absolute inset-0 h-full w-full"
-            >
-              <Image
-                src={imageSrc(centre)}
-                alt=""
-                fill
-                sizes="100vw"
-                unoptimized={imageSrc(centre).endsWith(".svg")}
-                className="object-cover"
-              />
-              <span className="absolute inset-0 bg-[linear-gradient(0deg,rgb(23_16_11/0.75),transparent_55%)]" />
-            </button>
-            <div className="gs-caption container-x pointer-events-none absolute inset-x-0 bottom-0 pb-14 text-ivory">
-              <p className="eyebrow text-ember">{t("eyebrow")}</p>
-              <p className="mt-4 max-w-3xl font-serif text-[clamp(2rem,4.5vw,4rem)] leading-tight font-medium">
-                {tx(centre.caption, locale)}
-              </p>
-              {centre.demo && <DemoBadge className="mt-4" />}
-            </div>
-          </div>
-
-          {/* Two drifting rows */}
-          <div className="gs-rows invisible absolute inset-0 flex flex-col justify-center gap-5 opacity-0">
-            {[rowA, rowB].map((row, r) => (
-              <div key={r} className={cn("flex w-max gap-5 pl-[6vw]", r === 0 ? "gs-row-a" : "gs-row-b")}>
-                {row.map((item, i) => (
-                  <Tile
-                    key={`${item.id}-${r}-${i}`}
-                    item={item}
-                    onOpen={() => openItem(item)}
-                    className="aspect-[4/3] w-[24vw] shrink-0"
-                    sizes="24vw"
-                  />
-                ))}
-              </div>
-            ))}
-          </div>
+          <Link
+            href="/gallery"
+            className="group inline-flex items-center gap-2 rounded-full border border-ink/20 bg-white/70 px-4 py-2 text-[0.85rem] font-semibold text-ink transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-ivory"
+          >
+            {t("cta")}
+            <ArrowUpRight
+              aria-hidden="true"
+              className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            />
+          </Link>
         </div>
-      )}
 
-      {/* Mobile and tablet: two-column masonry */}
-      <div className={cn("container-x pb-24 md:pb-32", canBento && "lg:hidden")}>
-        <Reveal stagger className="columns-2 gap-3 md:gap-4 lg:columns-3 [&>*]:mb-3 md:[&>*]:mb-4">
-          {items.slice(0, 8).map((item) => (
-            <div
-              key={item.id}
-              className="break-inside-avoid"
-              style={{ aspectRatio: `${item.width} / ${item.height}` }}
-            >
-              <Tile item={item} onOpen={() => openItem(item)} className="h-full w-full" sizes="50vw" />
+        {/* Photo grid */}
+        <Reveal
+          stagger
+          className="mt-6 grid auto-rows-[10rem] grid-cols-2 gap-3 sm:auto-rows-[12rem] lg:h-[clamp(22rem,52vh,27rem)] lg:auto-rows-auto lg:grid-cols-4 lg:grid-rows-2 lg:gap-4 lg:[grid-template-areas:'m_m_a_b'_'m_m_c_d']"
+        >
+          {shown.map((item, i) => (
+            <div key={item.id} className={PLACE[i]}>
+              <Tile item={item} big={i === 0} onOpen={() => setOpen(items.indexOf(item))} />
             </div>
           ))}
         </Reveal>
@@ -261,7 +133,7 @@ function Showcase({ items, number }: { items: GalleryItem[]; number: string }) {
   );
 }
 
-/** Pinned bento: seven photos assemble, the centre one opens to full screen, then two rows drift past. */
+/** Photos from the drives. Hidden in production until real photos are added to src/data/gallery.ts. */
 export function GalleryShowcase({ number = "06" }: { number?: string }) {
   const items = withDemo(galleryItems, demoGallery);
   if (items.length === 0) return null;

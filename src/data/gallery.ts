@@ -1,4 +1,13 @@
 import type { GalleryItem, WorkItem } from "@/types";
+import type { StaticImageData } from "next/image";
+import mealPhoto from "@/assets/image/a1.webp";
+import shawlPhoto from "@/assets/image/a2.webp";
+import cookingPhoto from "@/assets/image/a3.webp";
+import unloadingPhoto from "@/assets/image/about1.webp";
+import packingPhoto from "@/assets/image/about2.webp";
+import elderPhoto from "@/assets/image/about3.webp";
+import fodderPhoto from "@/assets/image/gausewa.webp";
+import blanketsPhoto from "@/assets/image/kapdadaan.webp";
 
 /**
  * ─────────────────────────────────────────────────────────────
@@ -41,15 +50,19 @@ export const recentWork: WorkItem[] = [
 
 const art = (key: "ann" | "vastra" | "gau" | "warm" | "night") => `/images/placeholders/${key}.svg`;
 
+/** A demo photo from src/assets/image, with its real pixel size. */
+const photo = (img: StaticImageData) => ({ src: img.src, width: img.width, height: img.height });
+
 export const demoGallery: GalleryItem[] = [
   {
     id: "demo-1",
     cause: "vastra",
     type: "image",
-    src: art("vastra"),
-    width: 1500,
-    height: 1000,
-    alt: { en: "Demo placeholder: blanket drive", hi: "डेमो: कंबल ड्राइव" },
+    ...photo(blanketsPhoto),
+    alt: {
+      en: "Handing warm blankets to an elder on a winter street",
+      hi: "सर्दी की गली में एक बुज़ुर्ग को गरम कंबल देते हुए",
+    },
     caption: { en: "Demo: evening blanket drive", hi: "डेमो: शाम की कंबल ड्राइव" },
     demo: true,
   },
@@ -57,26 +70,81 @@ export const demoGallery: GalleryItem[] = [
     id: "demo-2",
     cause: "ann",
     type: "image",
-    src: art("ann"),
-    width: 1000,
-    height: 1250,
-    alt: { en: "Demo placeholder: meal service", hi: "डेमो: भोजन सेवा" },
-    caption: { en: "Demo: hot khichdi in winter", hi: "डेमो: सर्दी में गरम खिचड़ी" },
+    ...photo(mealPhoto),
+    alt: { en: "Handing a box of hot food to an elder", hi: "एक बुज़ुर्ग को गरम खाने का डिब्बा देते हुए" },
+    caption: { en: "Demo: a hot meal, served with respect", hi: "डेमो: सम्मान के साथ गरम भोजन" },
     demo: true,
   },
   {
     id: "demo-3",
     cause: "gau",
     type: "image",
-    src: art("gau"),
-    width: 1200,
-    height: 1200,
-    alt: { en: "Demo placeholder: fodder for cows", hi: "डेमो: गायों के लिए चारा" },
+    ...photo(fodderPhoto),
+    alt: { en: "Cows in gunny-bag covers eating green fodder", hi: "बोरी के कवर ओढ़े हरा चारा खाती गायें" },
     caption: { en: "Demo: morning fodder round", hi: "डेमो: सुबह का चारा" },
     demo: true,
   },
   {
     id: "demo-4",
+    cause: "vastra",
+    type: "image",
+    ...photo(unloadingPhoto),
+    alt: {
+      en: "Unloading blankets and food from a car for a drive",
+      hi: "ड्राइव के लिए कार से कंबल और खाना उतारते हुए",
+    },
+    caption: { en: "Demo: unloading for a street drive", hi: "डेमो: सड़क की ड्राइव के लिए सामान उतारते हुए" },
+    demo: true,
+  },
+  {
+    id: "demo-5",
+    cause: "ann",
+    type: "image",
+    ...photo(packingPhoto),
+    alt: { en: "Packing food kits into boxes", hi: "डिब्बों में खाने की किट पैक करते हुए" },
+    caption: { en: "Demo: packing ration kits", hi: "डेमो: राशन किट पैक करते हुए" },
+    demo: true,
+  },
+  {
+    id: "demo-6",
+    cause: "gau",
+    type: "image",
+    src: "/images/hero/v3-poster.jpg",
+    width: 1280,
+    height: 720,
+    alt: { en: "Tying a warm gunny-bag cover on a calf", hi: "एक बछड़े को गरम बोरी का कवर बाँधते हुए" },
+    caption: { en: "Demo: a warm cover for a calf", hi: "डेमो: बछड़े के लिए गरम कवर" },
+    demo: true,
+  },
+  {
+    id: "demo-7",
+    cause: "vastra",
+    type: "image",
+    ...photo(shawlPhoto),
+    alt: { en: "A smiling elder wrapped in a warm shawl", hi: "गरम शॉल ओढ़े मुस्कुराते एक बुज़ुर्ग" },
+    caption: { en: "Demo: warm wear for the cold", hi: "डेमो: ठंड के लिए गरम कपड़े" },
+    demo: true,
+  },
+  {
+    id: "demo-8",
+    cause: "ann",
+    type: "image",
+    ...photo(cookingPhoto),
+    alt: { en: "Serving hot food from a large pot", hi: "बड़े बर्तन से गरम खाना परोसते हुए" },
+    caption: { en: "Demo: cooking for a drive", hi: "डेमो: ड्राइव के लिए खाना बनाते हुए" },
+    demo: true,
+  },
+  {
+    id: "demo-9",
+    cause: "vastra",
+    type: "image",
+    ...photo(elderPhoto),
+    alt: { en: "Sitting and talking with an elder", hi: "एक बुज़ुर्ग के साथ बैठकर बात करते हुए" },
+    caption: { en: "Demo: time with an elder", hi: "डेमो: एक बुज़ुर्ग के साथ कुछ पल" },
+    demo: true,
+  },
+  {
+    id: "demo-10",
     cause: "vastra",
     type: "video",
     src: "",
@@ -85,73 +153,6 @@ export const demoGallery: GalleryItem[] = [
     height: 1000,
     alt: { en: "Demo placeholder: night drive video", hi: "डेमो: रात की ड्राइव का वीडियो" },
     caption: { en: "Demo video: night drive", hi: "डेमो वीडियो: रात की ड्राइव" },
-    demo: true,
-  },
-  {
-    id: "demo-5",
-    cause: "ann",
-    type: "image",
-    src: art("warm"),
-    width: 1000,
-    height: 1333,
-    alt: { en: "Demo placeholder: ration kits", hi: "डेमो: राशन किट" },
-    caption: { en: "Demo: packing ration kits", hi: "डेमो: राशन किट पैक करते हुए" },
-    demo: true,
-  },
-  {
-    id: "demo-6",
-    cause: "gau",
-    type: "image",
-    src: art("gau"),
-    width: 1500,
-    height: 1000,
-    alt: { en: "Demo placeholder: gunny-bag covers", hi: "डेमो: बोरी के कवर" },
-    caption: { en: "Demo: stitching gunny covers", hi: "डेमो: बोरी के कवर सिलते हुए" },
-    demo: true,
-  },
-  {
-    id: "demo-7",
-    cause: "vastra",
-    type: "image",
-    src: art("vastra"),
-    width: 1000,
-    height: 1250,
-    alt: { en: "Demo placeholder: socks and caps", hi: "डेमो: मोज़े और टोपियाँ" },
-    caption: { en: "Demo: socks and caps for children", hi: "डेमो: बच्चों के लिए मोज़े और टोपी" },
-    demo: true,
-  },
-  {
-    id: "demo-8",
-    cause: "ann",
-    type: "video",
-    src: "",
-    poster: art("ann"),
-    width: 1200,
-    height: 1200,
-    alt: { en: "Demo placeholder: kitchen video", hi: "डेमो: रसोई का वीडियो" },
-    caption: { en: "Demo video: cooking for a drive", hi: "डेमो वीडियो: ड्राइव के लिए खाना बनाते हुए" },
-    demo: true,
-  },
-  {
-    id: "demo-9",
-    cause: "gau",
-    type: "image",
-    src: art("warm"),
-    width: 1500,
-    height: 1000,
-    alt: { en: "Demo placeholder: vet visit", hi: "डेमो: पशु डॉक्टर" },
-    caption: { en: "Demo: first aid for an injured cow", hi: "डेमो: घायल गाय का प्राथमिक इलाज" },
-    demo: true,
-  },
-  {
-    id: "demo-10",
-    cause: "vastra",
-    type: "image",
-    src: art("night"),
-    width: 1000,
-    height: 1333,
-    alt: { en: "Demo placeholder: coats", hi: "डेमो: कोट" },
-    caption: { en: "Demo: coats sorted by size", hi: "डेमो: नाप के हिसाब से रखे कोट" },
     demo: true,
   },
 ];
