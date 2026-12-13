@@ -6,7 +6,7 @@ import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import leafArt from "@/assets/iconsbg/leaf.png";
 import mandirArt from "@/assets/iconsbg/mandir.png";
-import annPhoto from "@/assets/image/a1.webp";
+import annPhoto from "@/assets/image/anndan.webp";
 import kapdaPhoto from "@/assets/image/a2.webp";
 import { Link } from "@/i18n/navigation";
 import { itemsForCause } from "@/data/donations";
@@ -20,14 +20,17 @@ import { gsap, MOTION_OK, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { cn, formatINR, intlLocale, pad2, tx, withDemo } from "@/lib/utils";
 
 /*
- * Card photos: a1 and a2 from src/assets/image, and the calf frame from the hero video
+ * Card photos: anndan and a2 from src/assets/image, and the calf frame from the hero video
  * for Gau Sewa. To change one, import another photo and describe it in `alt`.
  */
 const photos: Record<CauseId, Media> = {
   ann: {
     src: annPhoto.src,
     art: "ann",
-    alt: { en: "Handing a box of hot food to an elder", hi: "एक बुज़ुर्ग को गरम खाने का डिब्बा देते हुए" },
+    alt: {
+      en: "Handing a sack of dry ration to an elder on the street",
+      hi: "सड़क पर एक बुज़ुर्ग को सूखे राशन की बोरी देते हुए",
+    },
   },
   vastra: {
     src: kapdaPhoto.src,
