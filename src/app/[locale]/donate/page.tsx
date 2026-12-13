@@ -39,7 +39,7 @@ export default async function DonatePage({ params }: PageProps<"/[locale]/donate
     <>
       {/* Hero */}
       <section className="relative isolate overflow-hidden bg-[#2b1710] text-ivory">
-        {/* Banner photo (src/assets/banner/donate.webp), darkened on the left behind the text. */}
+        {/* Banner photo (src/assets/banner/donate.webp). */}
         <Image
           src={heroPhoto}
           alt=""
@@ -48,8 +48,9 @@ export default async function DonatePage({ params }: PageProps<"/[locale]/donate
           sizes="100vw"
           className="-z-10 object-cover object-[center_60%]"
         />
-        <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(43_23_16/0.94)_0%,rgb(43_23_16/0.78)_38%,rgb(43_23_16/0.25)_68%,rgb(43_23_16/0.1)_100%)]" />
-        <div className="absolute inset-x-0 top-0 -z-10 h-32 bg-[linear-gradient(180deg,rgb(23_16_11/0.55),transparent)]" />
+        {/* Dark only on the left, behind the text; the right of the photo stays clear.
+            On phones the text spans the full width, so the shade does too. */}
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(43_23_16/0.92)_0%,rgb(43_23_16/0.75)_55%,rgb(43_23_16/0.5)_100%)] md:bg-[linear-gradient(90deg,rgb(43_23_16/0.95)_0%,rgb(43_23_16/0.82)_30%,rgb(43_23_16/0.4)_46%,transparent_60%)]" />
 
         <div className="container-x pt-28 pb-8 md:pt-32 md:pb-10">
           <Breadcrumb items={[{ label: tc("donate") }]} tone="dark" />
