@@ -69,6 +69,8 @@ export interface DonationItem {
   unit: L;
   price: number;
   icon: IconName;
+  /** One short line about the item (shown on the Home page cards). */
+  blurb?: L;
 }
 
 export interface GalleryItem {

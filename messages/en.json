@@ -343,7 +343,10 @@
     "increase": "Increase quantity of {item}",
     "quantity": "Quantity",
     "total": "Total",
-    "give": "Give {amount}"
+    "give": "Give {amount}",
+    "badge": "Bought locally · Every bill in the Hisaab",
+    "note": "Every item is bought locally, handed over in person and recorded with photos in the open Hisaab.",
+    "help": "Need help? Chat on WhatsApp"
   },
   "galleryShowcase": {
     "eyebrow": "From the ground",

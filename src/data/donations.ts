@@ -14,6 +14,7 @@ export const donationItems: DonationItem[] = [
     price: 50,
     name: { en: "Hot meal", hi: "गरम भोजन" },
     unit: { en: "per plate", hi: "प्रति थाली" },
+    blurb: { en: "A fresh, simple hot meal", hi: "ताज़ा, सादा गरम भोजन" },
   },
   {
     id: "ration-kit",
@@ -22,6 +23,7 @@ export const donationItems: DonationItem[] = [
     price: 750,
     name: { en: "Dry ration kit", hi: "सूखा राशन किट" },
     unit: { en: "per family", hi: "प्रति परिवार" },
+    blurb: { en: "Staples for a family, in one kit", hi: "एक परिवार के लिए ज़रूरी राशन, एक किट में" },
   },
   // ── Kapda Daan
   {
@@ -31,6 +33,7 @@ export const donationItems: DonationItem[] = [
     price: 400,
     name: { en: "Warm blanket", hi: "गरम कंबल" },
     unit: { en: "each", hi: "प्रति कंबल" },
+    blurb: { en: "A new, warm blanket for cold nights", hi: "ठंडी रातों के लिए नया, गरम कंबल" },
   },
   {
     id: "sweater",
@@ -55,6 +58,7 @@ export const donationItems: DonationItem[] = [
     price: 120,
     name: { en: "Socks and cap set", hi: "मोज़े और टोपी का सेट" },
     unit: { en: "per set", hi: "प्रति सेट" },
+    blurb: { en: "Woollen cap and warm socks", hi: "ऊनी टोपी और गरम मोज़े" },
   },
   // ── Gau Sewa
   {
@@ -64,6 +68,7 @@ export const donationItems: DonationItem[] = [
     price: 150,
     name: { en: "Green fodder", hi: "हरा चारा" },
     unit: { en: "one cow, one day", hi: "एक गाय, एक दिन" },
+    blurb: { en: "Fresh green fodder for a day", hi: "एक दिन का ताज़ा हरा चारा" },
   },
   {
     id: "gunny-cover",
@@ -72,6 +77,7 @@ export const donationItems: DonationItem[] = [
     price: 200,
     name: { en: "Gunny-bag cover", hi: "बोरी का गरम कवर" },
     unit: { en: "each", hi: "प्रति कवर" },
+    blurb: { en: "Stitched cover for cold nights", hi: "ठंडी रातों के लिए सिला हुआ कवर" },
   },
   {
     id: "care",
