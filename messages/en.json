@@ -292,23 +292,48 @@
   },
   "how": {
     "eyebrow": "How it works",
-    "title": "From your phone to their hands.",
     "choose": {
       "title": "Choose a cause",
-      "text": "Pick meals, warm clothes or cow care, and how many items."
+      "text": "Pick meals, warm clothes or cow care, and how many items.",
+      "tag": "Choose",
+      "chips": {
+        "meals": "Hot meals",
+        "blankets": "Blankets",
+        "cows": "Cow care"
+      }
     },
     "pay": {
       "title": "Pay by UPI",
-      "text": "Scan the QR or tap to pay from any UPI app. Money goes straight to the bank account."
+      "text": "Scan the QR or tap to pay from any UPI app. Money goes straight to the bank account.",
+      "tag": "Pay",
+      "chips": {
+        "anyApp": "Any UPI app",
+        "toBank": "Straight to the bank"
+      }
     },
     "share": {
       "title": "Share the UTR",
-      "text": "Send the 12-digit reference number so we can match your payment."
+      "text": "Send the 12-digit reference number so we can match your payment.",
+      "tag": "Share",
+      "chips": {
+        "whatsapp": "WhatsApp",
+        "digits": "12-digit reference"
+      }
     },
     "see": {
       "title": "See it happen",
-      "text": "We confirm on WhatsApp and add the bill and photos to the Hisaab."
-    }
+      "text": "We confirm on WhatsApp and add the bill and photos to the Hisaab.",
+      "tag": "Witness",
+      "chips": {
+        "photos": "Drive photos",
+        "hisaab": "Open Hisaab"
+      }
+    },
+    "titleStart": "From your phone",
+    "titleAccent": "to their hands.",
+    "subtitle": "A direct, open four-step process from your screen to the street.",
+    "note": "Your gift goes straight into the bank account and is spent on the drive itself. No middlemen.",
+    "cta": "Ready to give? Choose a sewa"
   },
   "donateCards": {
     "eyebrow": "Give an item",
