@@ -52,12 +52,12 @@ const tint: Record<CauseId, { peek: string; num: string }> = {
  * Desktop with enough height: the section pins and scrolling steps through the deck.
  * Keep in sync with the `deck` variant in globals.css (which lays the deck out).
  */
-const DECK = `${MOTION_OK} and (min-width: 1024px) and (min-height: 720px)`;
+const DECK = `${MOTION_OK} and (min-width: 1024px) and (min-height: 560px)`;
 /** Everywhere else the cards are a simple list that rises in on scroll. */
-const LIST = `${MOTION_OK} and (max-width: 1023px), ${MOTION_OK} and (max-height: 719px)`;
+const LIST = `${MOTION_OK} and (max-width: 1023px), ${MOTION_OK} and (max-height: 559px)`;
 
 /** How far each waiting card peeks out above the one in front (px). */
-const PEEK = 54;
+const PEEK = 46;
 /** Timeline positions (seconds): hold, card 1 → 2, hold, card 2 → 3, hold. */
 const STEP_AT = [0.15, 1.55, 3.0];
 const SWITCH_AT = [0.8, 2.3];
@@ -130,7 +130,7 @@ export function ServicesStack({ number = "02" }: { number?: string }) {
           },
           scrollTrigger: {
             trigger: section,
-            start: "top top+=84",
+            start: () => (section.offsetHeight + 84 > window.innerHeight ? "bottom bottom" : "top top+=84"),
             end: () => `+=${Math.round(window.innerHeight * 1.8)}`,
             pin: true,
             scrub: 0.7,
@@ -190,7 +190,10 @@ export function ServicesStack({ number = "02" }: { number?: string }) {
   const percent = Math.round(((active + 1) / services.length) * 100);
 
   return (
-    <section ref={root} className="relative isolate overflow-hidden bg-ivory pt-6 pb-8 md:pt-8 md:pb-10">
+    <section
+      ref={root}
+      className="relative isolate overflow-hidden bg-ivory pt-6 pb-8 md:pt-8 md:pb-10 deck:pt-5 deck:pb-5"
+    >
       {/* Leaf (top left) and mandir (top right), faded behind the header. */}
       <Image
         src={leafArt}
@@ -216,7 +219,7 @@ export function ServicesStack({ number = "02" }: { number?: string }) {
             <span aria-hidden="true" className="size-1.5 rounded-full bg-saffron" />
             <Flourish className="h-3.5 w-12 text-saffron/70" />
           </p>
-          <h2 className="mt-2 font-serif text-[clamp(1.55rem,2.8vw,2.2rem)] leading-[1.15] font-medium tracking-tight text-balance text-[#3b150b]">
+          <h2 className="mt-2 font-serif text-[clamp(1.55rem,2.8vw,2.2rem)] leading-[1.15] font-medium tracking-tight text-balance text-[#3b150b] deck:mt-1.5 deck:text-[clamp(1.45rem,min(2.8vw,4.6vh),2.3rem)]">
             {t("titleStart")}{" "}
             <span className="relative inline-block font-semibold text-[#c9471a] italic">
               {t("titleAccent")}
@@ -236,12 +239,12 @@ export function ServicesStack({ number = "02" }: { number?: string }) {
               </svg>
             </span>
           </h2>
-          <p className="mt-3 text-[0.92rem] leading-relaxed font-medium text-pretty text-ink-soft">
+          <p className="mt-3 text-[0.92rem] leading-relaxed font-medium text-pretty text-ink-soft deck:mt-2 deck:text-[0.88rem]">
             {t("text")}
           </p>
         </div>
 
-        <div className="mt-6 grid gap-8 deck:grid-cols-[17rem_minmax(0,1fr)] deck:gap-10 xl:deck:grid-cols-[19rem_minmax(0,1fr)]">
+        <div className="mt-6 grid gap-8 deck:mt-[clamp(0.75rem,2.4vh,1.75rem)] deck:grid-cols-[16rem_minmax(0,1fr)] deck:items-start deck:gap-10 xl:deck:grid-cols-[18rem_minmax(0,1fr)]">
           {/* Drive tracker (desktop deck only) */}
           <div role="group" aria-label={t("tracker")} className="hidden deck:block">
             <p className="inline-flex items-center gap-2 rounded-full bg-saffron/10 px-3 py-1 text-[0.72rem] font-bold tracking-[0.14em] text-saffron-deep uppercase hi:text-[0.85rem] hi:tracking-normal">
@@ -253,7 +256,7 @@ export function ServicesStack({ number = "02" }: { number?: string }) {
             </p>
             <p className="mt-2 text-[0.85rem] text-ink-soft">{t("trackerHint")}</p>
 
-            <ol className="relative mt-4 space-y-2.5 pl-7">
+            <ol className="relative mt-3 space-y-2 pl-7">
               <span aria-hidden="true" className="absolute top-3 bottom-3 left-[7px] w-px bg-ink/15" />
               {services.map((service, i) => {
                 const on = i === active;
@@ -271,7 +274,7 @@ export function ServicesStack({ number = "02" }: { number?: string }) {
                       onClick={() => jump.current(i)}
                       aria-current={on ? "step" : undefined}
                       className={cn(
-                        "flex w-full items-center gap-3 rounded-xl border px-3.5 py-2.5 text-left transition-[background-color,border-color,color,box-shadow] duration-300",
+                        "flex w-full items-center gap-3 rounded-xl border px-3.5 py-[clamp(0.4rem,1.2vh,0.65rem)] text-left transition-[background-color,border-color,color,box-shadow] duration-300",
                         on
                           ? "border-transparent bg-[linear-gradient(135deg,#e07524,#c9471a)] text-ivory shadow-[0_10px_22px_-12px_rgb(201_71_26/0.9)]"
                           : "border-ink/10 bg-white/80 text-ink hover:border-saffron/50",
@@ -308,7 +311,7 @@ export function ServicesStack({ number = "02" }: { number?: string }) {
               })}
             </ol>
 
-            <div className="mt-4 pl-7">
+            <div className="mt-3 pl-7">
               <p className="text-[0.8rem] text-ink-soft">
                 <span className="font-bold text-ink tabular-nums">{percent}%</span> ·{" "}
                 {t("trackerCount", { current: active + 1, total: services.length })}
@@ -327,7 +330,7 @@ export function ServicesStack({ number = "02" }: { number?: string }) {
           </div>
 
           {/* Deck of cards (a plain list on phones) */}
-          <div className="grid gap-5 deck:gap-0 deck:pt-[108px]">
+          <div className="grid gap-5 deck:gap-0 deck:pt-[92px]">
             {services.map((service, i) => {
               const items = itemsForCause(service.cause);
               const name = tx(service.title, locale);
@@ -336,7 +339,7 @@ export function ServicesStack({ number = "02" }: { number?: string }) {
                 <article
                   key={service.slug}
                   inert={deck && i !== active}
-                  className="deck-card relative rounded-2xl border border-saffron/30 bg-[linear-gradient(180deg,#fffaf3,#fdf3e7)] p-4 shadow-[0_2px_5px_-1px_rgb(50_50_93/0.25),0_1px_3px_-1px_rgb(0_0_0/0.3)] md:p-5 deck:[grid-area:1/1]"
+                  className="deck-card relative rounded-2xl border border-saffron/30 bg-[linear-gradient(180deg,#fffaf3,#fdf3e7)] p-4 shadow-[0_2px_5px_-1px_rgb(50_50_93/0.25),0_1px_3px_-1px_rgb(0_0_0/0.3)] md:max-lg:p-5 deck:[grid-area:1/1]"
                 >
                   <div className="grid gap-5 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] md:items-center">
                     <div className="order-2 md:order-1">
@@ -347,13 +350,13 @@ export function ServicesStack({ number = "02" }: { number?: string }) {
                         <span aria-hidden="true">·</span>
                         {t(`kind.${service.cause}`)}
                       </p>
-                      <h3 className="deck-reveal mt-2.5 font-serif text-[clamp(1.6rem,2.4vw,2.1rem)] leading-tight font-medium tracking-tight text-[#3b150b]">
+                      <h3 className="deck-reveal mt-2.5 font-serif text-[clamp(1.6rem,2.4vw,2.1rem)] leading-tight font-medium tracking-tight text-[#3b150b] deck:mt-2 deck:text-[clamp(1.45rem,min(2.4vw,4.4vh),2.2rem)]">
                         {name}
                       </h3>
-                      <p className="deck-reveal mt-2 text-[0.92rem] leading-relaxed text-ink-soft">
+                      <p className="deck-reveal mt-2 text-[0.92rem] leading-relaxed text-ink-soft deck:mt-1.5 deck:text-[0.88rem] deck:leading-snug">
                         {t(`deck.${service.cause}`)}
                       </p>
-                      <ul className="deck-reveal mt-3.5 flex flex-wrap gap-2">
+                      <ul className="deck-reveal mt-3.5 flex flex-wrap gap-2 deck:mt-2.5 deck:gap-1.5">
                         {items.slice(0, 2).map((item) => (
                           <li
                             key={item.id}
@@ -370,7 +373,7 @@ export function ServicesStack({ number = "02" }: { number?: string }) {
                           </li>
                         )}
                       </ul>
-                      <div className="deck-reveal mt-4 flex flex-wrap items-center gap-2.5">
+                      <div className="deck-reveal mt-4 flex flex-wrap items-center gap-2.5 deck:mt-3">
                         <Link
                           href={`/donate?cause=${service.cause}`}
                           className="group/btn inline-flex items-center gap-1.5 rounded-full bg-[#c9471a] px-4.5 py-2 text-[0.85rem] font-semibold text-ivory shadow-[0_8px_18px_-10px_rgb(201_71_26/0.8)] transition-colors duration-300 hover:bg-maroon"
@@ -393,7 +396,7 @@ export function ServicesStack({ number = "02" }: { number?: string }) {
                       <Artwork
                         media={photos[service.cause]}
                         hideChip
-                        className="aspect-[16/10] w-full"
+                        className="aspect-[16/10] w-full deck:aspect-auto deck:h-[clamp(11rem,34vh,19rem)]"
                         imgClassName="deck-img"
                         sizes="(min-width: 1024px) 34vw, (min-width: 768px) 46vw, 92vw"
                       />
@@ -409,7 +412,7 @@ export function ServicesStack({ number = "02" }: { number?: string }) {
                       tint[service.cause].peek,
                     )}
                   >
-                    <p className="flex items-center gap-2.5 px-5 pt-3.5 text-[0.95rem] font-semibold text-[#3b150b]">
+                    <p className="flex items-center gap-2.5 px-5 pt-2.5 text-[0.92rem] font-semibold text-[#3b150b]">
                       <span
                         className={cn(
                           "rounded-full px-2 py-0.5 text-[0.75rem] font-bold tabular-nums",
