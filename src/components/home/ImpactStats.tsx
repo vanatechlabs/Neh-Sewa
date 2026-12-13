@@ -1,8 +1,6 @@
 import { ArrowRight, ArrowUpRight, CircleCheck, Shirt, Soup, Sprout } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
-import handsArt from "@/assets/iconsbg/hand.png";
 import { Link } from "@/i18n/navigation";
 import { demoHisaab, hisaabEntries, summarise } from "@/data/hisaab";
 import { services } from "@/data/services";
@@ -93,14 +91,7 @@ export function ImpactStats({ number = "03" }: { number?: string }) {
               {allBilled && <> {t("billsAll")}</>}
             </p>
           </div>
-          <div className="relative flex flex-wrap items-center gap-3">
-            {/* Hands giving food, cloth and a sprout, resting just above the buttons (wide screens). */}
-            <Image
-              src={handsArt}
-              alt=""
-              sizes="96px"
-              className="pointer-events-none absolute right-4 bottom-full mb-1 hidden h-auto w-20 lg:block"
-            />
+          <div className="flex flex-wrap items-center gap-3">
             {allBilled && (
               <span className="inline-flex items-center gap-1.5 rounded-full border border-ink/15 bg-white/80 px-3 py-1.5 text-[0.78rem] font-semibold text-ink-soft">
                 <CircleCheck aria-hidden="true" className="size-3.5 text-leaf-deep" />
