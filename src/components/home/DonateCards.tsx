@@ -49,19 +49,15 @@ function ItemCard({ item }: { item: DonationItem }) {
   const thumb = thumbs[item.id];
 
   return (
-    <article className={cn("rounded-xl border border-ink/[0.08] bg-white p-3", shadow)}>
-      <div className="flex gap-3">
-        {thumb && (
-          <Image
-            src={thumb}
-            alt=""
-            width={112}
-            height={112}
-            sizes="56px"
-            className="size-14 shrink-0 rounded-lg object-cover"
-          />
-        )}
-        <div className="min-w-0">
+    <article className={cn("flex gap-3 rounded-xl border border-ink/[0.08] bg-white p-3", shadow)}>
+      {/* The photo runs the full height of the card, so it can be large without making the card taller. */}
+      {thumb && (
+        <div className="relative w-20 shrink-0 self-stretch overflow-hidden rounded-lg xl:w-28">
+          <Image src={thumb} alt="" fill sizes="112px" className="object-cover" />
+        </div>
+      )}
+      <div className="flex min-w-0 flex-1 flex-col">
+        <div>
           <h4 className="text-[0.95rem] leading-tight font-semibold text-[#2b1710]">{name}</h4>
           <p className="mt-0.5 text-[0.78rem] font-semibold text-ink">
             {formatINR(item.price, locale)} {tx(item.unit, locale)}
@@ -70,59 +66,63 @@ function ItemCard({ item }: { item: DonationItem }) {
             <p className="mt-0.5 text-[0.75rem] leading-snug text-ink-soft">{tx(item.blurb, locale)}</p>
           )}
         </div>
-      </div>
 
-      <div className="mt-3 flex items-center gap-2">
-        <div
-          className="flex items-center rounded-md border border-ink/15"
-          role="group"
-          aria-label={t("quantity")}
-        >
-          <button
-            type="button"
-            onClick={() => setQty((q) => clamp(q - 1, 1, MAX_QTY))}
-            disabled={qty <= 1}
-            aria-label={t("decrease", { item: name })}
-            className="grid size-7 place-items-center text-saffron-deep transition-colors hover:bg-sand disabled:opacity-35 disabled:hover:bg-transparent"
+        <div className="mt-auto flex flex-wrap items-center gap-x-2 gap-y-1.5 pt-2.5">
+          <div
+            className="flex items-center rounded-md border border-ink/15"
+            role="group"
+            aria-label={t("quantity")}
           >
-            <Minus aria-hidden="true" className="size-3.5" />
-          </button>
-          <label className="sr-only" htmlFor={`qty-${item.id}`}>
-            {t("quantity")}: {name}
-          </label>
-          <input
-            id={`qty-${item.id}`}
-            type="number"
-            inputMode="numeric"
-            min={1}
-            max={MAX_QTY}
-            value={qty}
-            onChange={(e) => setQty(clamp(Math.round(Number(e.target.value) || 1), 1, MAX_QTY))}
-            className="h-7 w-9 border-x border-ink/15 bg-transparent text-center text-[0.85rem] font-semibold text-ink tabular-nums outline-none focus-visible:ring-2 focus-visible:ring-saffron"
-          />
-          <button
-            type="button"
-            onClick={() => setQty((q) => clamp(q + 1, 1, MAX_QTY))}
-            aria-label={t("increase", { item: name })}
-            className="grid size-7 place-items-center text-saffron-deep transition-colors hover:bg-sand"
+            <button
+              type="button"
+              onClick={() => setQty((q) => clamp(q - 1, 1, MAX_QTY))}
+              disabled={qty <= 1}
+              aria-label={t("decrease", { item: name })}
+              className="grid size-7 place-items-center text-saffron-deep transition-colors hover:bg-sand disabled:opacity-35 disabled:hover:bg-transparent"
+            >
+              <Minus aria-hidden="true" className="size-3.5" />
+            </button>
+            <label className="sr-only" htmlFor={`qty-${item.id}`}>
+              {t("quantity")}: {name}
+            </label>
+            <input
+              id={`qty-${item.id}`}
+              type="number"
+              inputMode="numeric"
+              min={1}
+              max={MAX_QTY}
+              value={qty}
+              onChange={(e) => setQty(clamp(Math.round(Number(e.target.value) || 1), 1, MAX_QTY))}
+              className="h-7 w-9 border-x border-ink/15 bg-transparent text-center text-[0.85rem] font-semibold text-ink tabular-nums outline-none focus-visible:ring-2 focus-visible:ring-saffron"
+            />
+            <button
+              type="button"
+              onClick={() => setQty((q) => clamp(q + 1, 1, MAX_QTY))}
+              aria-label={t("increase", { item: name })}
+              className="grid size-7 place-items-center text-saffron-deep transition-colors hover:bg-sand"
+            >
+              <Plus aria-hidden="true" className="size-3.5" />
+            </button>
+          </div>
+          {/* The Give button shows the amount too, so the total text only appears where there is room. */}
+          <p
+            className="hidden text-[0.8rem] text-ink-soft min-[1400px]:block sm:max-lg:block"
+            aria-live="polite"
           >
-            <Plus aria-hidden="true" className="size-3.5" />
-          </button>
+            {t("total")}:{" "}
+            <span className="font-semibold text-ink tabular-nums">{formatINR(total, locale)}</span>
+          </p>
+          <Link
+            href={`/donate?cause=${item.cause}&item=${item.id}&qty=${qty}`}
+            className="group ml-auto inline-flex shrink-0 items-center gap-1 rounded-full bg-[#c9471a] px-3 py-1.5 text-[0.78rem] font-semibold text-ivory shadow-[0_6px_14px_-8px_rgb(201_71_26/0.85)] transition-colors duration-300 hover:bg-maroon"
+          >
+            {t("give", { amount: formatINR(total, locale) })}
+            <ArrowUpRight
+              aria-hidden="true"
+              className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            />
+          </Link>
         </div>
-        <p className="text-[0.8rem] text-ink-soft" aria-live="polite">
-          {t("total")}:{" "}
-          <span className="font-semibold text-ink tabular-nums">{formatINR(total, locale)}</span>
-        </p>
-        <Link
-          href={`/donate?cause=${item.cause}&item=${item.id}&qty=${qty}`}
-          className="group ml-auto inline-flex shrink-0 items-center gap-1 rounded-full bg-[#c9471a] px-3 py-1.5 text-[0.78rem] font-semibold text-ivory shadow-[0_6px_14px_-8px_rgb(201_71_26/0.85)] transition-colors duration-300 hover:bg-maroon"
-        >
-          {t("give", { amount: formatINR(total, locale) })}
-          <ArrowUpRight
-            aria-hidden="true"
-            className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-          />
-        </Link>
       </div>
     </article>
   );
@@ -164,7 +164,7 @@ export function DonateCards({ number = "05" }: { number?: string }) {
         </div>
 
         {/* Three columns, one per sewa */}
-        <Reveal stagger className="mt-6 grid gap-6 md:grid-cols-3 md:gap-5">
+        <Reveal stagger className="mt-6 grid gap-6 lg:grid-cols-3 lg:gap-5">
           {causes.map((cause) => (
             <div key={cause}>
               <span
