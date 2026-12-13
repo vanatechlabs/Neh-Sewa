@@ -180,6 +180,8 @@ export function ServicesStack({ number = "02" }: { number?: string }) {
             start: () => (section.offsetHeight + 84 > window.innerHeight ? "bottom bottom" : "top top+=84"),
             end: () => `+=${Math.round(window.innerHeight * 1.8)}`,
             pin: true,
+            // Pins refresh top-down (higher first), so pins below always measure after this one.
+            refreshPriority: 3,
             scrub: 0.7,
             anticipatePin: 1,
             invalidateOnRefresh: true,

@@ -1,15 +1,15 @@
 "use client";
 
 import { useRef } from "react";
-import { ArrowRight, BookOpen, Check, ChevronRight } from "lucide-react";
-import Image from "next/image";
-import { useLocale, useTranslations } from "next-intl";
-import { QRCodeSVG } from "qrcode.react";
+import { ArrowRight, ChevronRight } from "lucide-react";
+import Image, { type StaticImageData } from "next/image";
+import { useTranslations } from "next-intl";
+import stepChoose from "@/assets/iconsbg/a1.png";
+import stepPay from "@/assets/iconsbg/a2.png";
+import stepShare from "@/assets/iconsbg/a3.png";
+import stepSee from "@/assets/iconsbg/a4.png";
 import tajArt from "@/assets/iconsbg/tajmahal.png";
-import proofPhoto from "@/assets/image/proof.webp";
 import { Link } from "@/i18n/navigation";
-import { site } from "@/data/site";
-import { ItemIcon } from "@/components/ui/Icons";
 import { gsap, MOTION_OK, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { cn, pad2 } from "@/lib/utils";
 
@@ -24,86 +24,13 @@ const steps = [
 /** The user's card shadow, used across the home page. */
 const shadow = "shadow-[0_2px_5px_-1px_rgb(50_50_93/0.25),0_1px_3px_-1px_rgb(0_0_0/0.3)]";
 
-/** A small phone outline for the step illustrations. */
-function Phone({ children, className }: { children: React.ReactNode; className?: string }) {
-  return (
-    <div
-      className={cn(
-        "relative h-[6.6rem] w-[3.6rem] overflow-hidden rounded-[0.8rem] border-[3px] border-[#2b1710] bg-white shadow-[0_8px_16px_-8px_rgb(43_23_16/0.6)]",
-        className,
-      )}
-    >
-      <span className="absolute top-1 left-1/2 h-1 w-4 -translate-x-1/2 rounded-full bg-[#2b1710]" />
-      {children}
-    </div>
-  );
-}
-
-/** Decorative illustration for each step (hidden from screen readers). */
-function Illustration({ step, donateUrl }: { step: StepKey; donateUrl: string }) {
-  if (step === "choose") {
-    return (
-      <Phone>
-        <div className="mt-3 flex justify-center gap-0.5 px-1">
-          {[0, 1, 2].map((i) => (
-            <span key={i} className={cn("h-1.5 flex-1 rounded-full", i === 0 ? "bg-saffron" : "bg-ink/15")} />
-          ))}
-        </div>
-        <div className="mx-auto mt-2.5 grid size-9 place-items-center rounded-full bg-saffron/15 text-saffron-deep">
-          <ItemIcon name="bowl" className="size-5" />
-        </div>
-        <span className="mx-1.5 mt-2.5 block h-1 rounded-full bg-ink/10" />
-        <span className="mx-1.5 mt-1 block h-1 w-2/3 rounded-full bg-ink/10" />
-        <span className="absolute inset-x-1.5 bottom-2 h-2.5 rounded-sm bg-[#c9471a]" />
-      </Phone>
-    );
-  }
-  if (step === "pay") {
-    return (
-      <div className="relative">
-        <Phone>
-          <div className="mt-4 grid place-items-center">
-            <QRCodeSVG value={donateUrl} size={40} level="L" marginSize={0} />
-          </div>
-          <span className="absolute inset-x-2 bottom-2.5 h-1 rounded-full bg-ink/10" />
-        </Phone>
-        <span className="absolute -right-5 bottom-3 flex gap-0.5 rounded-full bg-white px-1.5 py-1 shadow-[0_4px_10px_-4px_rgb(43_23_16/0.5)]">
-          <span className="size-2.5 rounded-full bg-[#e8761e]" />
-          <span className="size-2.5 rounded-full bg-[#3f7d3a]" />
-          <span className="size-2.5 rounded-full bg-[#5b3fa8]" />
-        </span>
-      </div>
-    );
-  }
-  if (step === "share") {
-    return (
-      <div className="relative">
-        <Phone>
-          <span className="absolute inset-x-0 top-0 h-4 bg-[#1f8f4e]" />
-          <span className="absolute top-6 right-1.5 h-2.5 w-8 rounded-md bg-[#dcf8c6]" />
-          <span className="absolute top-10 left-1.5 h-2.5 w-7 rounded-md bg-ink/[0.07]" />
-          <span className="absolute inset-x-1.5 bottom-2 h-2.5 rounded-full bg-ink/[0.07]" />
-        </Phone>
-        <span className="absolute top-1/2 -left-12 flex -translate-y-1/2 items-center gap-1 rounded-md bg-white px-2 py-1 text-[0.6rem] font-semibold whitespace-nowrap text-ink tabular-nums shadow-[0_4px_12px_-4px_rgb(43_23_16/0.5)]">
-          UTR: 1234 5678 9012
-          <span className="grid size-3 place-items-center rounded-full bg-leaf text-white">
-            <Check className="size-2" strokeWidth={4} />
-          </span>
-        </span>
-      </div>
-    );
-  }
-  return (
-    <div className="relative flex items-end">
-      <div className="-rotate-6 rounded-sm bg-white p-1 pb-3 shadow-[0_6px_14px_-6px_rgb(43_23_16/0.6)]">
-        <Image src={proofPhoto} alt="" sizes="90px" className="h-[4.2rem] w-[5.4rem] object-cover" />
-      </div>
-      <span className="-ml-3 grid h-12 w-14 rotate-3 place-items-center rounded-md border border-[#c9a77d] bg-[#f6e7cf] text-maroon shadow-[0_6px_14px_-6px_rgb(43_23_16/0.6)]">
-        <BookOpen className="size-6" strokeWidth={1.5} />
-      </span>
-    </div>
-  );
-}
+/** Phone illustrations for each step (src/assets/iconsbg/a1–a4). */
+const stepArt: Record<StepKey, StaticImageData> = {
+  choose: stepChoose,
+  pay: stepPay,
+  share: stepShare,
+  see: stepSee,
+};
 
 /**
  * Four steps from donation to drive. On desktop a numbered timeline runs across
@@ -111,9 +38,7 @@ function Illustration({ step, donateUrl }: { step: StepKey; donateUrl: string })
  */
 export function HowItWorks({ number = "04" }: { number?: string }) {
   const t = useTranslations("how");
-  const locale = useLocale();
   const root = useRef<HTMLElement>(null);
-  const donateUrl = `${site.url}/${locale}/donate`;
 
   useGSAP(
     () => {
@@ -271,9 +196,9 @@ export function HowItWorks({ number = "04" }: { number?: string }) {
                 </span>
                 <div
                   aria-hidden="true"
-                  className="mt-6 grid h-[7.4rem] place-items-center rounded-xl bg-[#fbf1e4]"
+                  className="relative mt-6 h-[8rem] overflow-hidden rounded-xl bg-[#fbf1e4]"
                 >
-                  <Illustration step={key} donateUrl={donateUrl} />
+                  <Image src={stepArt[key]} alt="" fill sizes="260px" className="object-contain p-1.5" />
                 </div>
                 <h3 className="mt-3 px-1 font-serif text-[1.2rem] leading-tight font-medium tracking-tight text-[#3b150b]">
                   {t(`${key}.title`)}

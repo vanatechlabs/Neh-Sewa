@@ -63,6 +63,7 @@ function Track({ items, number }: { items: WorkItem[]; number: string }) {
           scrollTrigger: {
             trigger: pin,
             pin: true,
+            refreshPriority: 1,
             start: "top top",
             end: () => `+=${distance()}`,
             scrub: 0.7,
@@ -77,6 +78,7 @@ function Track({ items, number }: { items: WorkItem[]; number: string }) {
             ease: "none",
             scrollTrigger: {
               trigger: pin,
+              refreshPriority: 1,
               start: "top top",
               end: () => `+=${distance()}`,
               scrub: true,

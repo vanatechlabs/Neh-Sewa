@@ -125,6 +125,7 @@ function Showcase({ items, number }: { items: GalleryItem[]; number: string }) {
           scrollTrigger: {
             trigger: stage,
             pin: true,
+            refreshPriority: 2,
             start: "top top+=100",
             end: "+=180%",
             scrub: 0.8,
@@ -214,7 +215,7 @@ function Showcase({ items, number }: { items: GalleryItem[]; number: string }) {
 
         {/* Photo grid (pinned and animated on desktop) */}
         <div className="gs-stage relative mt-6">
-          <div className="grid auto-rows-[10rem] grid-cols-2 gap-3 sm:auto-rows-[12rem] lg:h-[clamp(22rem,52vh,27rem)] lg:auto-rows-auto lg:grid-cols-4 lg:grid-rows-2 lg:gap-4 lg:[grid-template-areas:'m_m_a_b'_'m_m_c_d']">
+          <div className="grid auto-rows-[10rem] grid-cols-2 gap-3 sm:auto-rows-[12rem] lg:h-[clamp(22rem,52vh,27rem)] lg:auto-rows-auto lg:grid-cols-4 lg:grid-rows-2 lg:gap-4 lg:[grid-template-areas:'m_m_a_b'_'m_m_c_d'] deck:h-[clamp(22rem,calc(100svh_-_8.5rem),36rem)]">
             {shown.map((item, i) => (
               <div key={item.id} className={cn("gs-tile", `gs-tile-${i}`, PLACE[i])}>
                 <Tile item={item} big={i === 0} onOpen={() => setOpen(items.indexOf(item))} />
