@@ -42,10 +42,10 @@ const look: Record<ImpactKey, { Icon: LucideIcon | "blanket"; icon: string; tag:
 /** Desktop columns: the wider summary card, then one column per impact card. */
 const columns: Record<number, string> = {
   0: "lg:grid-cols-1",
-  1: "lg:grid-cols-[1.55fr_minmax(0,1fr)]",
-  2: "lg:grid-cols-[1.55fr_repeat(2,minmax(0,1fr))]",
-  3: "lg:grid-cols-[1.55fr_repeat(3,minmax(0,1fr))]",
-  4: "lg:grid-cols-[1.55fr_repeat(4,minmax(0,1fr))]",
+  1: "lg:grid-cols-[1.75fr_minmax(0,1fr)]",
+  2: "lg:grid-cols-[1.75fr_repeat(2,minmax(0,1fr))]",
+  3: "lg:grid-cols-[1.75fr_repeat(3,minmax(0,1fr))]",
+  4: "lg:grid-cols-[1.75fr_repeat(4,minmax(0,1fr))]",
 };
 
 /** The user's card shadow, used across the home page. */
@@ -70,28 +70,25 @@ export function ImpactStats({ number = "03" }: { number?: string }) {
   const cards = (["meals", "blankets", "clothes", "cowDays"] as const).filter((key) => s.impact[key] > 0);
   const causeName = (cause: CauseId) => tx(services.find((sv) => sv.cause === cause)!.title, locale);
 
+  // z-[6] keeps the home page thread (z-[5]) behind this white section.
   return (
-    <section className="relative isolate border-y border-ink/[0.06] bg-[linear-gradient(180deg,#fffdf9_0%,#fdf6ec_100%)] py-10 md:py-12">
+    <section className="relative isolate z-[6] border-y border-ink/[0.06] bg-white py-7 md:py-8">
       <div className="container-x">
         {/* Header */}
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
-          <div className="max-w-2xl">
+          <div className="max-w-3xl">
             <p className="flex items-center gap-2.5 text-[0.78rem] font-bold tracking-[0.2em] text-[#c9471a] uppercase hi:text-base hi:tracking-normal">
-              <span data-yarn-knot="" aria-hidden="true" className="size-2 rounded-full bg-[#c9471a]" />
+              <span aria-hidden="true" className="size-2 rounded-full bg-[#c9471a]" />
               <span className="tabular-nums">{number}</span>
               {t("eyebrow")}
               {isDemo && <DemoBadge className="ml-1" />}
             </p>
-            <h2 className="mt-2 font-serif text-[clamp(1.7rem,3vw,2.4rem)] leading-[1.12] font-medium tracking-tight text-[#2b1710]">
+            <h2 className="mt-1.5 font-serif text-[clamp(1.55rem,2.6vw,2.1rem)] leading-[1.12] font-medium tracking-tight text-[#2b1710]">
               {t("title")}
             </h2>
-            <p className="mt-2 text-[0.95rem] leading-relaxed font-medium text-ink-soft">
+            <p className="mt-1.5 text-[0.92rem] leading-relaxed font-medium text-ink-soft">
               {t("text")}
-              {allBilled && (
-                <>
-                  <br className="hidden sm:block" /> {t("billsAll")}
-                </>
-              )}
+              {allBilled && <> {t("billsAll")}</>}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
@@ -115,7 +112,7 @@ export function ImpactStats({ number = "03" }: { number?: string }) {
         </div>
 
         {/* Summary card + one card per kind of impact */}
-        <Reveal stagger className={cn("mt-6 grid grid-cols-2 gap-3.5 lg:gap-4", columns[cards.length])}>
+        <Reveal stagger className={cn("mt-5 grid grid-cols-2 gap-3.5 lg:gap-4", columns[cards.length])}>
           <div
             className={cn(
               "col-span-2 flex flex-col justify-between rounded-2xl border border-saffron/25 bg-[linear-gradient(160deg,#fffaf3,#fbf0e2)] px-5 py-4 lg:col-span-1",
