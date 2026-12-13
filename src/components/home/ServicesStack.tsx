@@ -330,19 +330,12 @@ export function ServicesStack({ number = "02" }: { number?: string }) {
                           : "border-ink/10 bg-white/80 text-ink hover:border-saffron/50",
                       )}
                     >
-                      <span
-                        className={cn(
-                          "grid size-10 shrink-0 place-items-center rounded-full transition-colors duration-300",
-                          on ? "bg-ivory/95 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.6)]" : "bg-sand/60",
-                        )}
-                      >
-                        <Image
-                          src={trackerIcon[service.cause]}
-                          alt=""
-                          sizes="36px"
-                          className="size-8 object-contain"
-                        />
-                      </span>
+                      <Image
+                        src={trackerIcon[service.cause]}
+                        alt=""
+                        sizes="44px"
+                        className="size-10 shrink-0 object-contain"
+                      />
                       <span className="min-w-0">
                         <span
                           className={cn(
