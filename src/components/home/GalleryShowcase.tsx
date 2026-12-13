@@ -1,15 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ArrowUpRight, Expand, Play } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { demoGallery, galleryItems } from "@/data/gallery";
 import { LazyLightbox as Lightbox } from "@/components/gallery/LazyLightbox";
-import { Reveal } from "@/components/motion/Reveal";
 import { DemoBadge } from "@/components/ui/DemoBadge";
 import type { CauseId, GalleryItem } from "@/types";
+import { gsap, MOTION_OK, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { cn, tx, withDemo } from "@/lib/utils";
 
 /** Placement per tile: large first photo; on desktop it fills the left half, four photos beside it. */
@@ -20,6 +20,17 @@ const PLACE = [
   "lg:[grid-area:c]",
   "lg:[grid-area:d]",
 ];
+/** Where each tile flies in from on desktop (vw, vh, deg). Hand-tuned, deterministic. */
+const FROM = [
+  { x: -8, y: 55, r: -4 },
+  { x: 55, y: -45, r: 12 },
+  { x: 70, y: 10, r: -10 },
+  { x: 45, y: 60, r: 8 },
+  { x: 75, y: 50, r: -12 },
+];
+const DESKTOP = `${MOTION_OK} and (min-width: 1024px) and (min-height: 560px)`;
+const OTHER = `${MOTION_OK} and (max-width: 1023px), ${MOTION_OK} and (max-height: 559px)`;
+
 const tag: Record<CauseId, string> = {
   ann: "bg-saffron text-night",
   vastra: "bg-maroon text-ivory",
@@ -79,15 +90,101 @@ function Tile({ item, big, onOpen }: { item: GalleryItem; big: boolean; onOpen: 
   );
 }
 
-/** A compact photo grid: one large photo with four beside it; each opens the lightbox. */
+/** A compact photo grid (one large photo, four beside it) with a pinned scroll animation on desktop. */
 function Showcase({ items, number }: { items: GalleryItem[]; number: string }) {
   const t = useTranslations("galleryShowcase");
+  const locale = useLocale();
+  const root = useRef<HTMLElement>(null);
   const [open, setOpen] = useState(-1);
   const shown = items.slice(0, PLACE.length);
+  const centre = shown[0];
+  const rowA = [...items, ...items].slice(0, 6);
+  const rowB = [...items.slice(3), ...items, ...items].slice(0, 6);
+
+  useGSAP(
+    () => {
+      const scope = root.current;
+      if (!scope) return;
+      const mm = gsap.matchMedia();
+
+      // Desktop: the grid pins under the navbar. The photos fly in and assemble, the large
+      // one opens to fill the grid with its caption, then two rows drift past.
+      mm.add(DESKTOP, () => {
+        const stage = scope.querySelector<HTMLElement>(".gs-stage");
+        const big = scope.querySelector<HTMLElement>(".gs-tile-0");
+        const tiles = gsap.utils.toArray<HTMLElement>(".gs-tile", scope);
+        if (!stage || !big) return;
+        const bigInset = () => {
+          const right = stage.offsetWidth - big.offsetLeft - big.offsetWidth;
+          const bottom = stage.offsetHeight - big.offsetTop - big.offsetHeight;
+          return `inset(${big.offsetTop}px ${right}px ${bottom}px ${big.offsetLeft}px round 16px)`;
+        };
+
+        const tl = gsap.timeline({
+          defaults: { ease: "power2.inOut" },
+          scrollTrigger: {
+            trigger: stage,
+            pin: true,
+            start: "top top+=100",
+            end: "+=180%",
+            scrub: 0.8,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+          },
+        });
+
+        // 1. The photos fly in and assemble.
+        tiles.forEach((tile, i) => {
+          const from = FROM[i] ?? FROM[0];
+          tl.fromTo(
+            tile,
+            {
+              x: () => (from.x * window.innerWidth) / 100,
+              y: () => (from.y * window.innerHeight) / 100,
+              rotate: from.r,
+              scale: 0.6,
+              opacity: 0,
+            },
+            { x: 0, y: 0, rotate: 0, scale: 1, opacity: 1, duration: 1 },
+            i * 0.08,
+          );
+        });
+        tl.to({}, { duration: 0.3 });
+
+        // 2. The large photo opens to fill the grid, with its caption.
+        tl.set(".gs-full", { autoAlpha: 1, clipPath: bigInset }, ">");
+        tl.to(".gs-full", { clipPath: "inset(0px 0px 0px 0px round 16px)", duration: 1 }, ">");
+        tl.to(".gs-tile:not(.gs-tile-0)", { scale: 0.88, opacity: 0, duration: 0.7, stagger: 0.03 }, "<");
+        tl.fromTo(".gs-caption", { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.5 }, "-=0.4");
+        tl.to({}, { duration: 0.3 });
+
+        // 3. Two rows of photos drift past in opposite directions.
+        tl.to(".gs-full", { autoAlpha: 0, scale: 1.05, duration: 0.6 }, ">");
+        tl.set(".gs-tile-0", { opacity: 0 }, "<");
+        tl.fromTo(".gs-rows", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, "<+0.1");
+        tl.fromTo(".gs-row-a", { xPercent: 2 }, { xPercent: -30, ease: "none", duration: 1.5 }, "<");
+        tl.fromTo(".gs-row-b", { xPercent: -30 }, { xPercent: 2, ease: "none", duration: 1.5 }, "<");
+      });
+
+      // Phones and short windows: each photo rises in as it scrolls into view.
+      mm.add(OTHER, () => {
+        const tiles = gsap.utils.toArray<HTMLElement>(".gs-tile", scope);
+        gsap.set(tiles, { opacity: 0, y: 40 });
+        const triggers = ScrollTrigger.batch(tiles, {
+          start: "top 90%",
+          once: true,
+          onEnter: (batch) =>
+            gsap.to(batch, { opacity: 1, y: 0, duration: 0.9, stagger: 0.1, ease: "power3.out" }),
+        });
+        return () => triggers.forEach((trigger) => trigger.kill());
+      });
+    },
+    { scope: root },
+  );
 
   return (
     // z-[6] keeps the home page thread (z-[5]) behind this section.
-    <section className="relative isolate z-[6] bg-ivory py-9 md:py-11">
+    <section ref={root} className="relative isolate z-[6] overflow-hidden bg-ivory py-9 md:py-11">
       <div className="container-x">
         {/* Header */}
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
@@ -115,17 +212,62 @@ function Showcase({ items, number }: { items: GalleryItem[]; number: string }) {
           </Link>
         </div>
 
-        {/* Photo grid */}
-        <Reveal
-          stagger
-          className="mt-6 grid auto-rows-[10rem] grid-cols-2 gap-3 sm:auto-rows-[12rem] lg:h-[clamp(22rem,52vh,27rem)] lg:auto-rows-auto lg:grid-cols-4 lg:grid-rows-2 lg:gap-4 lg:[grid-template-areas:'m_m_a_b'_'m_m_c_d']"
-        >
-          {shown.map((item, i) => (
-            <div key={item.id} className={PLACE[i]}>
-              <Tile item={item} big={i === 0} onOpen={() => setOpen(items.indexOf(item))} />
+        {/* Photo grid (pinned and animated on desktop) */}
+        <div className="gs-stage relative mt-6">
+          <div className="grid auto-rows-[10rem] grid-cols-2 gap-3 sm:auto-rows-[12rem] lg:h-[clamp(22rem,52vh,27rem)] lg:auto-rows-auto lg:grid-cols-4 lg:grid-rows-2 lg:gap-4 lg:[grid-template-areas:'m_m_a_b'_'m_m_c_d']">
+            {shown.map((item, i) => (
+              <div key={item.id} className={cn("gs-tile", `gs-tile-${i}`, PLACE[i])}>
+                <Tile item={item} big={i === 0} onOpen={() => setOpen(items.indexOf(item))} />
+              </div>
+            ))}
+          </div>
+
+          {/* The large photo, opened to fill the grid */}
+          <div className="gs-full invisible absolute inset-0 hidden overflow-hidden rounded-2xl opacity-0 lg:block">
+            <button
+              type="button"
+              onClick={() => setOpen(items.indexOf(centre))}
+              data-cursor="view"
+              aria-label={t("open", { caption: tx(centre.caption, locale) })}
+              className="absolute inset-0 h-full w-full"
+            >
+              <Image
+                src={imageSrc(centre)}
+                alt=""
+                fill
+                sizes="90vw"
+                unoptimized={imageSrc(centre).endsWith(".svg")}
+                className="object-cover"
+              />
+              <span className="absolute inset-0 bg-[linear-gradient(0deg,rgb(23_16_11/0.75),transparent_55%)]" />
+            </button>
+            <div className="gs-caption pointer-events-none absolute inset-x-0 bottom-0 px-7 pb-6 text-ivory">
+              <p className="text-[0.75rem] font-bold tracking-[0.2em] text-ember uppercase hi:text-sm hi:tracking-normal">
+                {t("eyebrow")}
+              </p>
+              <p className="mt-2 max-w-3xl font-serif text-[clamp(1.6rem,3vw,2.6rem)] leading-tight font-medium">
+                {tx(centre.caption, locale)}
+              </p>
+              {centre.demo && <DemoBadge className="mt-3" />}
             </div>
-          ))}
-        </Reveal>
+          </div>
+
+          {/* Two rows that drift past */}
+          <div className="gs-rows invisible absolute inset-0 hidden flex-col justify-center gap-4 overflow-hidden opacity-0 lg:flex">
+            {[rowA, rowB].map((row, r) => (
+              <div
+                key={r}
+                className={cn("flex h-[calc(50%-0.5rem)] w-max gap-4", r === 0 ? "gs-row-a" : "gs-row-b")}
+              >
+                {row.map((item, i) => (
+                  <div key={`${item.id}-${r}-${i}`} className="aspect-[4/3] h-full shrink-0">
+                    <Tile item={item} big={false} onOpen={() => setOpen(items.indexOf(item))} />
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
 
       <Lightbox items={items} index={open} onClose={() => setOpen(-1)} />
