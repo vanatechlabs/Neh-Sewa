@@ -83,9 +83,14 @@ export async function POST(request: NextRequest) {
   }
 
   const cause = getServiceByCause(data.cause).title.en;
-  const total = donationTotal(data.cause, data.items, data.extra);
+  const total = donationTotal(data.items, data.extra);
+  // A reference the donor sees on the thank-you screen (letters, digits and dashes only).
+  const ref = String(form.get("ref") ?? "")
+    .toUpperCase()
+    .replace(/[^A-Z0-9-]/g, "")
+    .slice(0, 24);
   const lines = donationItems
-    .filter((item) => item.cause === data.cause && (data.items[item.id] ?? 0) > 0)
+    .filter((item) => (data.items[item.id] ?? 0) > 0)
     .map(
       (item) =>
         `${item.name.en} × ${data.items[item.id]} = ${formatINR(item.price * (data.items[item.id] ?? 0), "en")}`,
@@ -93,11 +98,12 @@ export async function POST(request: NextRequest) {
   const lang = form.get("lang") === "hi" ? "Hindi" : "English";
 
   const mail = await sendMail({
-    subject: `Donation details: ${formatINR(total, "en")} · ${cause} · UTR ${data.utr}`,
+    subject: `Donation details: ${formatINR(total, "en")} · ${cause} · UTR ${data.utr}${ref ? ` · ${ref}` : ""}`,
     intro: "Check this UTR in the bank account before confirming on WhatsApp. It is NOT verified yet.",
     rows: [
       ["Status", "Waiting for you to check the bank account"],
-      ["Cause", cause],
+      ["Reference", ref || "—"],
+      ["Main sewa", cause],
       ["Items", lines.join("\n") || "—"],
       ["Extra amount", formatINR(data.extra, "en")],
       ["Total", formatINR(total, "en")],

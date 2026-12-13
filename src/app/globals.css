@@ -71,6 +71,18 @@
   --breakpoint-wide: 85rem;
 
   --animate-marquee: marquee 38s linear infinite;
+  --animate-step-in: step-in 0.55s var(--ease-out-expo) both;
+
+  @keyframes step-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
   --animate-marquee-slow: marquee 60s linear infinite;
   --animate-float: float 7s ease-in-out infinite;
   --animate-flicker: flicker 2.4s ease-in-out infinite;

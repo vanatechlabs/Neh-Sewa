@@ -70,15 +70,12 @@ const honeypot = z.string().max(0).optional().default("");
 
 export const CAUSES = ["ann", "vastra", "gau"] as const satisfies readonly CauseId[];
 
-/** Total in rupees for the chosen cause: only that cause's items count. */
-export function donationTotal(
-  cause: CauseId | undefined,
-  items: Record<string, number>,
-  extra: number,
-): number {
-  const itemSum = donationItems
-    .filter((item) => item.cause === cause)
-    .reduce((sum, item) => sum + item.price * Math.max(0, Math.floor(items[item.id] ?? 0)), 0);
+/** Total in rupees: every chosen item (from any sewa) plus any extra amount. */
+export function donationTotal(items: Record<string, number>, extra: number): number {
+  const itemSum = donationItems.reduce(
+    (sum, item) => sum + item.price * Math.max(0, Math.floor(items[item.id] ?? 0)),
+    0,
+  );
   return itemSum + Math.max(0, Math.floor(extra || 0));
 }
 
@@ -101,7 +98,7 @@ export const donationSchema = z
     website: honeypot,
   })
   .superRefine((data, ctx) => {
-    const total = donationTotal(data.cause, data.items, data.extra);
+    const total = donationTotal(data.items, data.extra);
     if (total < MIN_AMOUNT || total > MAX_AMOUNT) {
       ctx.addIssue({ code: "custom", path: ["extra"], message: "amount" });
     }
