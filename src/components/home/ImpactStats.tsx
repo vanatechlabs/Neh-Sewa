@@ -1,76 +1,109 @@
-import { ArrowUpRight, IndianRupee, ReceiptText, Shirt, Soup, Sprout } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CircleCheck, Shirt, Soup, Sprout } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { demoHisaab, hisaabEntries, summarise } from "@/data/hisaab";
+import { services } from "@/data/services";
 import { Counter } from "@/components/motion/Counter";
 import { Reveal } from "@/components/motion/Reveal";
 import { DemoBadge } from "@/components/ui/DemoBadge";
 import { ItemIcon } from "@/components/ui/Icons";
-import { cn, withDemo } from "@/lib/utils";
+import type { CauseId, ImpactKey } from "@/types";
+import { cn, tx, withDemo } from "@/lib/utils";
 
-type StatKey = "meals" | "blankets" | "clothes" | "cowDays" | "spent" | "drives";
+/** Icon, colours and the sewa tag for each impact card. */
+const look: Record<ImpactKey, { Icon: LucideIcon | "blanket"; icon: string; tag: string; cause?: CauseId }> =
+  {
+    meals: {
+      Icon: Soup,
+      icon: "bg-saffron/12 text-saffron-deep",
+      tag: "border-saffron/30 bg-saffron/10 text-saffron-deep",
+      cause: "ann",
+    },
+    blankets: {
+      Icon: "blanket",
+      icon: "bg-maroon/10 text-maroon",
+      tag: "border-maroon/25 bg-maroon/[0.07] text-maroon",
+      cause: "vastra",
+    },
+    clothes: {
+      Icon: Shirt,
+      icon: "bg-maroon/10 text-maroon",
+      tag: "border-maroon/25 bg-maroon/[0.07] text-maroon",
+    },
+    cowDays: {
+      Icon: Sprout,
+      icon: "bg-leaf/12 text-leaf-deep",
+      tag: "border-leaf/30 bg-leaf/10 text-leaf-deep",
+      cause: "gau",
+    },
+  };
 
-/** Icon and chip colour for each counter. */
-const look: Record<StatKey, { Icon: LucideIcon | "blanket"; chip: string }> = {
-  meals: { Icon: Soup, chip: "bg-saffron/12 text-saffron-deep" },
-  blankets: { Icon: "blanket", chip: "bg-maroon/10 text-maroon" },
-  clothes: { Icon: Shirt, chip: "bg-maroon/10 text-maroon" },
-  cowDays: { Icon: Sprout, chip: "bg-leaf/12 text-leaf-deep" },
-  spent: { Icon: IndianRupee, chip: "bg-saffron/12 text-saffron-deep" },
-  drives: { Icon: ReceiptText, chip: "bg-ink/[0.07] text-ink" },
+/** Desktop columns: the wider summary card, then one column per impact card. */
+const columns: Record<number, string> = {
+  0: "lg:grid-cols-1",
+  1: "lg:grid-cols-[1.55fr_minmax(0,1fr)]",
+  2: "lg:grid-cols-[1.55fr_repeat(2,minmax(0,1fr))]",
+  3: "lg:grid-cols-[1.55fr_repeat(3,minmax(0,1fr))]",
+  4: "lg:grid-cols-[1.55fr_repeat(4,minmax(0,1fr))]",
 };
 
+/** The user's card shadow, used across the home page. */
+const shadow = "shadow-[0_2px_5px_-1px_rgb(50_50_93/0.25),0_1px_3px_-1px_rgb(0_0_0/0.3)]";
+
 /**
- * Counters calculated ONLY from the Hisaab entries, in one row. With no real
- * entries the section is hidden in production (and shows labelled demo data
- * while developing).
+ * Counters calculated ONLY from the Hisaab entries: a summary card with the
+ * amount spent and the bills, then one card per kind of impact. With no real
+ * entries the section is hidden in production (labelled demo data while developing).
  */
 export function ImpactStats({ number = "03" }: { number?: string }) {
   const t = useTranslations("impact");
+  const locale = useLocale();
   const entries = withDemo(hisaabEntries, demoHisaab);
   if (entries.length === 0) return null;
 
   const isDemo = hisaabEntries.length === 0;
   const s = summarise(entries);
-  const stats = (
-    [
-      { key: "meals", value: s.impact.meals },
-      { key: "blankets", value: s.impact.blankets },
-      { key: "clothes", value: s.impact.clothes },
-      { key: "cowDays", value: s.impact.cowDays },
-      { key: "spent", value: s.spent, currency: true },
-      { key: "drives", value: s.drives },
-    ] as { key: StatKey; value: number; currency?: boolean }[]
-  ).filter((stat) => stat.value > 0 || stat.key === "spent" || stat.key === "drives");
+  const purchases = entries.filter((e) => e.kind === "out");
+  const billed = purchases.filter((e) => e.billUrl).length;
+  const allBilled = purchases.length > 0 && billed === purchases.length;
+  const cards = (["meals", "blankets", "clothes", "cowDays"] as const).filter((key) => s.impact[key] > 0);
+  const causeName = (cause: CauseId) => tx(services.find((sv) => sv.cause === cause)!.title, locale);
 
   return (
-    <section className="relative isolate overflow-hidden border-y border-ink/[0.06] bg-[linear-gradient(180deg,#fff9f1_0%,#fbf1e4_100%)] py-10 md:py-12">
-      {/* faint dotted texture */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 [background-image:radial-gradient(rgb(232_118_30/0.12)_1px,transparent_1px)] [mask-image:linear-gradient(90deg,transparent,black_30%,black_70%,transparent)] [background-size:18px_18px]"
-      />
-
+    <section className="relative isolate border-y border-ink/[0.06] bg-[linear-gradient(180deg,#fffdf9_0%,#fdf6ec_100%)] py-10 md:py-12">
       <div className="container-x">
         {/* Header */}
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
           <div className="max-w-2xl">
-            <p className="flex items-center gap-2.5 text-[0.78rem] font-bold tracking-[0.2em] text-saffron-deep uppercase hi:text-base hi:tracking-normal">
-              <span data-yarn-knot="" aria-hidden="true" className="size-1.5 rounded-full bg-saffron" />
+            <p className="flex items-center gap-2.5 text-[0.78rem] font-bold tracking-[0.2em] text-[#c9471a] uppercase hi:text-base hi:tracking-normal">
+              <span data-yarn-knot="" aria-hidden="true" className="size-2 rounded-full bg-[#c9471a]" />
               <span className="tabular-nums">{number}</span>
               {t("eyebrow")}
+              {isDemo && <DemoBadge className="ml-1" />}
             </p>
-            <h2 className="mt-2 font-serif text-[clamp(1.6rem,2.8vw,2.2rem)] leading-[1.15] font-medium tracking-tight text-[#3b150b]">
+            <h2 className="mt-2 font-serif text-[clamp(1.7rem,3vw,2.4rem)] leading-[1.12] font-medium tracking-tight text-[#2b1710]">
               {t("title")}
             </h2>
-            <p className="mt-1.5 text-[0.95rem] font-medium text-ink-soft">{t("text")}</p>
+            <p className="mt-2 text-[0.95rem] leading-relaxed font-medium text-ink-soft">
+              {t("text")}
+              {allBilled && (
+                <>
+                  <br className="hidden sm:block" /> {t("billsAll")}
+                </>
+              )}
+            </p>
           </div>
-          <div className="flex items-center gap-3">
-            {isDemo && <DemoBadge />}
+          <div className="flex flex-wrap items-center gap-3">
+            {allBilled && (
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-ink/15 bg-white/80 px-3 py-1.5 text-[0.78rem] font-semibold text-ink-soft">
+                <CircleCheck aria-hidden="true" className="size-3.5 text-leaf-deep" />
+                {t("allBilled")}
+              </span>
+            )}
             <Link
               href="/hisaab"
-              className="group inline-flex items-center gap-2 rounded-full border border-ink/20 bg-white/70 px-4 py-2 text-[0.85rem] font-semibold text-ink transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-ivory"
+              className="group inline-flex items-center gap-2 rounded-full bg-[#c9471a] px-5 py-2.5 text-[0.9rem] font-semibold text-ivory shadow-[0_10px_22px_-12px_rgb(201_71_26/0.85)] transition-colors duration-300 hover:bg-maroon"
             >
               {t("seeHisaab")}
               <ArrowUpRight
@@ -81,38 +114,80 @@ export function ImpactStats({ number = "03" }: { number?: string }) {
           </div>
         </div>
 
-        {/* Counters, one row on desktop */}
-        <Reveal
-          stagger
-          className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-ink/[0.08] shadow-[0_2px_5px_-1px_rgb(50_50_93/0.25),0_1px_3px_-1px_rgb(0_0_0/0.3)] sm:grid-cols-3 lg:auto-cols-fr lg:grid-flow-col lg:grid-cols-none"
-        >
-          {stats.map(({ key, value, currency }) => {
-            const { Icon, chip } = look[key];
+        {/* Summary card + one card per kind of impact */}
+        <Reveal stagger className={cn("mt-6 grid grid-cols-2 gap-3.5 lg:gap-4", columns[cards.length])}>
+          <div
+            className={cn(
+              "col-span-2 flex flex-col justify-between rounded-2xl border border-saffron/25 bg-[linear-gradient(160deg,#fffaf3,#fbf0e2)] px-5 py-4 lg:col-span-1",
+              shadow,
+            )}
+          >
+            <div>
+              <p className="text-[0.72rem] font-bold tracking-[0.14em] text-[#c9471a] uppercase hi:text-[0.85rem] hi:tracking-normal">
+                {t("summaryLabel")}
+              </p>
+              <Counter
+                value={s.spent}
+                format="currency"
+                className="mt-1.5 block text-[clamp(1.8rem,2.6vw,2.3rem)] leading-none font-bold tracking-tight text-[#2b1710] tabular-nums"
+              />
+              <p className="mt-1 text-[0.85rem] text-ink-soft">{t("summarySpent")}</p>
+            </div>
+            <div className="mt-3 flex items-center justify-between gap-3 border-t border-ink/10 pt-3">
+              <div>
+                <p className="text-[0.88rem] font-semibold text-ink">
+                  {t("summaryCount", { count: purchases.length })}
+                </p>
+                <p className="text-[0.76rem] text-ink-soft">
+                  {allBilled ? t("summaryBillsAll") : t("summaryBills", { billed, count: purchases.length })}
+                </p>
+              </div>
+              <Link
+                href="/hisaab"
+                className="group inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-ink/20 bg-white/70 px-3 py-1.5 text-[0.8rem] font-semibold text-ink transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-ivory"
+              >
+                {t("viewBills")}
+                <ArrowRight
+                  aria-hidden="true"
+                  className="size-3.5 transition-transform group-hover:translate-x-0.5"
+                />
+              </Link>
+            </div>
+          </div>
+
+          {cards.map((key) => {
+            const { Icon, icon, tag, cause } = look[key];
             return (
               <div
                 key={key}
-                className="flex items-center gap-3 bg-white px-4 py-4 lg:flex-col lg:items-start lg:gap-2.5 lg:px-5 lg:py-5"
+                className={cn(
+                  "group flex flex-col justify-center rounded-2xl border border-ink/[0.08] bg-white px-4 py-3.5 transition-[translate,box-shadow] duration-500 ease-out-expo hover:-translate-y-1 lg:px-4.5 lg:py-4",
+                  shadow,
+                )}
               >
-                <span className={cn("grid size-10 shrink-0 place-items-center rounded-xl", chip)}>
-                  {Icon === "blanket" ? (
-                    <ItemIcon name="blanket" className="size-5" />
-                  ) : (
-                    <Icon aria-hidden="true" className="size-5" strokeWidth={1.75} />
-                  )}
-                </span>
-                <div className="min-w-0">
-                  <Counter
-                    value={value}
-                    format={currency ? "currency" : "number"}
-                    className={cn(
-                      "block text-[1.55rem] leading-none font-semibold tracking-tight tabular-nums",
-                      currency ? "text-saffron-deep" : "text-[#3b150b]",
+                <div className="flex items-start justify-between gap-2">
+                  <span className={cn("grid size-9 shrink-0 place-items-center rounded-full", icon)}>
+                    {Icon === "blanket" ? (
+                      <ItemIcon name="blanket" className="size-[18px]" />
+                    ) : (
+                      <Icon aria-hidden="true" className="size-[18px]" strokeWidth={1.75} />
                     )}
-                  />
-                  <p className="mt-1 text-[0.72rem] leading-tight font-bold tracking-[0.08em] text-ink-soft uppercase hi:text-[0.82rem] hi:tracking-normal">
-                    {t(key)}
-                  </p>
+                  </span>
+                  <span
+                    className={cn(
+                      "rounded-full border px-2.5 py-0.5 text-[0.7rem] font-semibold whitespace-nowrap",
+                      tag,
+                    )}
+                  >
+                    {cause ? causeName(cause) : t("winterWear")}
+                  </span>
                 </div>
+                <Counter
+                  value={s.impact[key]}
+                  className="mt-2.5 block text-[1.75rem] leading-none font-bold tracking-tight text-[#c9471a] tabular-nums"
+                />
+                <p className="mt-1.5 text-[0.9rem] leading-tight font-semibold text-[#2b1710]">{t(key)}</p>
+                <p className="mt-1 text-[0.78rem] leading-snug text-ink-soft">{t(`sub.${key}`)}</p>
               </div>
             );
           })}

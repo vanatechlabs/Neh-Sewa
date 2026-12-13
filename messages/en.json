@@ -273,9 +273,22 @@
     "blankets": "Blankets given",
     "clothes": "Warm clothes given",
     "cowDays": "Cow-days of fodder",
-    "spent": "Spent on sewa",
-    "drives": "Purchases recorded",
-    "seeHisaab": "See the full Hisaab"
+    "seeHisaab": "See the full Hisaab",
+    "billsAll": "Every purchase is listed with its bill.",
+    "allBilled": "Bill for every purchase",
+    "summaryLabel": "Open Hisaab summary",
+    "summarySpent": "Total spent on sewa",
+    "summaryCount": "{count} purchases recorded",
+    "summaryBills": "{billed} of {count} with a bill photo in the Hisaab",
+    "summaryBillsAll": "Each one with a bill photo in the Hisaab",
+    "viewBills": "View the bills",
+    "winterWear": "Winter wear",
+    "sub": {
+      "meals": "Fresh hot meals & dry ration kits",
+      "blankets": "Warm blankets for cold nights",
+      "clothes": "Sweaters, jackets & socks",
+      "cowDays": "Green fodder & gunny-bag covers"
+    }
   },
   "how": {
     "eyebrow": "How it works",

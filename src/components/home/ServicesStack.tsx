@@ -2,8 +2,11 @@
 
 import { useRef, useState } from "react";
 import { ArrowDown, ArrowRight, CheckCircle2 } from "lucide-react";
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import { useLocale, useTranslations } from "next-intl";
+import annIcon from "@/assets/iconsbg/annicon.png";
+import kapdaIcon from "@/assets/iconsbg/blanketicon.png";
+import gauIcon from "@/assets/iconsbg/gausicon.png";
 import leafArt from "@/assets/iconsbg/leaf.png";
 import mandirArt from "@/assets/iconsbg/mandir.png";
 import annPhoto from "@/assets/image/anndan.webp";
@@ -15,7 +18,7 @@ import { demoHisaab, hisaabEntries, summarise } from "@/data/hisaab";
 import { services } from "@/data/services";
 import { scrollToTarget } from "@/components/motion/SmoothScroll";
 import { Artwork } from "@/components/ui/Artwork";
-import { CauseIcon, ItemIcon } from "@/components/ui/Icons";
+import { ItemIcon } from "@/components/ui/Icons";
 import type { CauseId, Media } from "@/types";
 import { gsap, MOTION_OK, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { cn, formatINR, intlLocale, pad2, tx, withDemo } from "@/lib/utils";
@@ -50,6 +53,9 @@ const photos: Record<CauseId, Media> = {
     },
   },
 };
+
+/** Illustrated icons for the drive tracker (src/assets/iconsbg). */
+const trackerIcon: Record<CauseId, StaticImageData> = { ann: annIcon, vastra: kapdaIcon, gau: gauIcon };
 
 /** Where to keep each photo in view when the frame crops it (faces sit high in these shots). */
 const focus: Record<CauseId, string> = {
@@ -324,10 +330,19 @@ export function ServicesStack({ number = "02" }: { number?: string }) {
                           : "border-ink/10 bg-white/80 text-ink hover:border-saffron/50",
                       )}
                     >
-                      <CauseIcon
-                        cause={service.cause}
-                        className={cn("size-6 shrink-0", on ? "text-ivory" : "text-saffron-deep")}
-                      />
+                      <span
+                        className={cn(
+                          "grid size-10 shrink-0 place-items-center rounded-full transition-colors duration-300",
+                          on ? "bg-ivory/95 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.6)]" : "bg-sand/60",
+                        )}
+                      >
+                        <Image
+                          src={trackerIcon[service.cause]}
+                          alt=""
+                          sizes="36px"
+                          className="size-8 object-contain"
+                        />
+                      </span>
                       <span className="min-w-0">
                         <span
                           className={cn(
