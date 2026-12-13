@@ -44,6 +44,7 @@ export const services: Service[] = [
       { en: "Rice, dal, atta, vegetables and oil", hi: "चावल, दाल, आटा, सब्ज़ी और तेल" },
       { en: "Cooking charges and clean plates", hi: "खाना बनवाने का ख़र्च और साफ़ पत्तल-दोने" },
       { en: "Dry ration kits for families", hi: "परिवारों के लिए सूखा राशन किट" },
+      { en: "Aata (wheat flour) for families", hi: "परिवारों के लिए आटा" },
       { en: "Local transport to the drive spot", hi: "ड्राइव की जगह तक आने-जाने का किराया" },
     ],
     media: {

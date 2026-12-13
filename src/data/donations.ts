@@ -25,6 +25,16 @@ export const donationItems: DonationItem[] = [
     unit: { en: "per family", hi: "प्रति परिवार" },
     blurb: { en: "Staples for a family, in one kit", hi: "एक परिवार के लिए ज़रूरी राशन, एक किट में" },
   },
+  {
+    // TODO: set your real local price for one bag of aata.
+    id: "aata",
+    cause: "ann",
+    icon: "wheat",
+    price: 400,
+    name: { en: "Aata (wheat flour)", hi: "आटा" },
+    unit: { en: "per 10 kg bag", hi: "प्रति 10 किलो थैला" },
+    blurb: { en: "Wheat flour for a family's rotis", hi: "परिवार की रोटियों के लिए गेहूँ का आटा" },
+  },
   // ── Kapda Daan
   {
     id: "blanket",
