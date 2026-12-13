@@ -7,7 +7,8 @@ import { useLocale, useTranslations } from "next-intl";
 import leafArt from "@/assets/iconsbg/leaf.png";
 import mandirArt from "@/assets/iconsbg/mandir.png";
 import annPhoto from "@/assets/image/anndan.webp";
-import kapdaPhoto from "@/assets/image/a2.webp";
+import gauPhoto from "@/assets/image/gausewa.webp";
+import kapdaPhoto from "@/assets/image/kapdadaan.webp";
 import { Link } from "@/i18n/navigation";
 import { itemsForCause } from "@/data/donations";
 import { demoHisaab, hisaabEntries, summarise } from "@/data/hisaab";
@@ -20,8 +21,8 @@ import { gsap, MOTION_OK, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { cn, formatINR, intlLocale, pad2, tx, withDemo } from "@/lib/utils";
 
 /*
- * Card photos: anndan and a2 from src/assets/image, and the calf frame from the hero video
- * for Gau Sewa. To change one, import another photo and describe it in `alt`.
+ * Card photos: anndan, kapdadaan and gausewa from src/assets/image.
+ * To change one, import another photo and describe it in `alt`.
  */
 const photos: Record<CauseId, Media> = {
   ann: {
@@ -35,13 +36,26 @@ const photos: Record<CauseId, Media> = {
   vastra: {
     src: kapdaPhoto.src,
     art: "vastra",
-    alt: { en: "A smiling elder wrapped in a warm shawl", hi: "गरम शॉल ओढ़े मुस्कुराते एक बुज़ुर्ग" },
+    alt: {
+      en: "Handing a stack of warm blankets to an elder on a winter street",
+      hi: "सर्दी की गली में एक बुज़ुर्ग को गरम कंबलों का ढेर देते हुए",
+    },
   },
   gau: {
-    src: "/images/hero/v3-poster.jpg",
+    src: gauPhoto.src,
     art: "gau",
-    alt: { en: "Tying a warm gunny-bag cover on a calf", hi: "एक बछड़े को गरम बोरी का कवर बाँधते हुए" },
+    alt: {
+      en: "Cows in warm gunny-bag covers eating green fodder",
+      hi: "गरम बोरी के कवर ओढ़े हरा चारा खाती गायें",
+    },
   },
+};
+
+/** Where to keep each photo in view when the frame crops it (faces sit high in these shots). */
+const focus: Record<CauseId, string> = {
+  ann: "object-[50%_18%]",
+  vastra: "object-[50%_35%]",
+  gau: "object-[50%_60%]",
 };
 
 /** Card colours while a card waits behind (only its top tab shows). */
@@ -114,6 +128,30 @@ export function ServicesStack({ number = "02" }: { number?: string }) {
 
       mm.add(DECK, () => {
         setDeck(true);
+        // On short windows, zoom the content out a little so the whole pinned section,
+        // header included, fits under the navbar with some breathing room.
+        const fitBox = section.querySelector<HTMLElement>(".deck-fit");
+        let zoomed = 1;
+        /** Returns true when the zoom changed, so the pin needs measuring again. */
+        const fit = () => {
+          if (!fitBox) return false;
+          const before = zoomed;
+          fitBox.style.zoom = "";
+          const style = getComputedStyle(section);
+          const padding = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+          const room = window.innerHeight - 84 - 12 - padding;
+          const zoom = Math.max(0.72, Math.min(1, room / fitBox.offsetHeight));
+          zoomed = zoom < 0.995 ? zoom : 1;
+          if (zoomed !== 1) fitBox.style.zoom = String(zoomed);
+          return Math.abs(zoomed - before) > 0.004;
+        };
+        fit();
+        ScrollTrigger.addEventListener("refreshInit", fit);
+        // Fonts and late layout can change the height after load: fit again and re-measure.
+        const resized = new ResizeObserver(() => {
+          if (fit()) ScrollTrigger.refresh();
+        });
+        if (fitBox) resized.observe(fitBox);
         const peekOf = (card: HTMLElement) => card.querySelector(".deck-peek");
         const bodyOf = (card: HTMLElement) => card.querySelectorAll(".deck-reveal");
         const imgOf = (card: HTMLElement) => card.querySelector(".deck-img");
@@ -170,6 +208,9 @@ export function ServicesStack({ number = "02" }: { number?: string }) {
         };
 
         return () => {
+          ScrollTrigger.removeEventListener("refreshInit", fit);
+          resized.disconnect();
+          if (fitBox) fitBox.style.zoom = "";
           setDeck(false);
           setActive(0);
           jump.current = () => undefined;
@@ -195,7 +236,7 @@ export function ServicesStack({ number = "02" }: { number?: string }) {
   return (
     <section
       ref={root}
-      className="relative isolate overflow-hidden bg-ivory pt-6 pb-8 md:pt-8 md:pb-10 deck:pt-5 deck:pb-5"
+      className="relative isolate overflow-hidden bg-ivory pt-6 pb-8 md:pt-8 md:pb-10 deck:pt-7 deck:pb-5"
     >
       {/* Leaf (top left) and mandir (top right), faded behind the header. */}
       <Image
@@ -211,7 +252,7 @@ export function ServicesStack({ number = "02" }: { number?: string }) {
         className="pointer-events-none absolute top-6 right-[2%] -z-10 hidden h-auto w-52 opacity-40 lg:block xl:w-64"
       />
 
-      <div className="container-x">
+      <div className="deck-fit container-x">
         {/* Header */}
         <div className="mx-auto max-w-3xl text-center">
           <p className="flex items-center justify-center gap-2.5 text-[0.78rem] font-bold tracking-[0.2em] text-saffron-deep uppercase hi:text-base hi:tracking-normal">
@@ -344,9 +385,9 @@ export function ServicesStack({ number = "02" }: { number?: string }) {
                   inert={deck && i !== active}
                   className="deck-card relative rounded-2xl border border-saffron/30 bg-[linear-gradient(180deg,#fffaf3,#fdf3e7)] p-4 shadow-[0_2px_5px_-1px_rgb(50_50_93/0.25),0_1px_3px_-1px_rgb(0_0_0/0.3)] md:max-lg:p-5 deck:[grid-area:1/1]"
                 >
-                  <div className="grid gap-5 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] md:items-center">
-                    <div className="order-2 md:order-1">
-                      <p className="deck-reveal inline-flex items-center gap-1.5 rounded-full bg-saffron/12 px-3 py-1 text-[0.72rem] font-bold tracking-[0.12em] text-saffron-deep uppercase hi:text-[0.85rem] hi:tracking-normal">
+                  <div className="grid gap-5 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] md:items-center deck:h-full deck:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] deck:items-stretch">
+                    <div className="order-2 md:order-1 deck:flex deck:flex-col deck:justify-center">
+                      <p className="deck-reveal inline-flex items-center gap-1.5 self-start rounded-full bg-saffron/12 px-3 py-1 text-[0.72rem] font-bold tracking-[0.12em] text-saffron-deep uppercase hi:text-[0.85rem] hi:tracking-normal">
                         <span className="tabular-nums">
                           {pad2(i + 1)} / {pad2(services.length)}
                         </span>
@@ -395,12 +436,12 @@ export function ServicesStack({ number = "02" }: { number?: string }) {
                         </Link>
                       </div>
                     </div>
-                    <div className="order-1 overflow-hidden rounded-xl md:order-2">
+                    <div className="order-1 overflow-hidden rounded-xl md:order-2 deck:h-full">
                       <Artwork
                         media={photos[service.cause]}
                         hideChip
-                        className="aspect-[16/10] w-full deck:aspect-auto deck:h-[clamp(11rem,34vh,19rem)]"
-                        imgClassName="deck-img"
+                        className="aspect-[16/10] w-full deck:aspect-auto deck:h-full deck:min-h-[11rem]"
+                        imgClassName={cn("deck-img", focus[service.cause])}
                         sizes="(min-width: 1024px) 34vw, (min-width: 768px) 46vw, 92vw"
                       />
                     </div>
