@@ -297,7 +297,7 @@ export function HowItWorks({ number = "04" }: { number?: string }) {
 
       {/* Bottom strip */}
       <div className="mt-8 border-t border-ink/10 bg-white/50">
-        <div className="container-x flex flex-wrap items-center justify-between gap-3 py-3.5">
+        <div className="container-x flex flex-wrap items-center justify-between gap-3 py-2.5">
           <p className="text-[0.88rem] font-medium text-ink-soft">{t("note")}</p>
           <Link
             href="/donate"

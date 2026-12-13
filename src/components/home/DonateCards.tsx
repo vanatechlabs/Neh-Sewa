@@ -141,7 +141,7 @@ export function DonateCards({ number = "05" }: { number?: string }) {
 
   return (
     // z-[6] keeps the home page thread (z-[5]) behind this section.
-    <section className="relative isolate z-[6] bg-[linear-gradient(180deg,#fbf6ee_0%,#f8efe2_100%)] py-9 md:py-11">
+    <section className="relative isolate z-[6] bg-[linear-gradient(180deg,#fbf6ee_0%,#f8efe2_100%)] pt-6 pb-9 md:pt-7 md:pb-11">
       <div className="container-x">
         {/* Header */}
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
