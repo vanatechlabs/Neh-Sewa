@@ -538,7 +538,7 @@
     "stepDetails": "दानदाता की जानकारी",
     "stepPay": "भुगतान",
     "stepOf": "चरण {current} / {total}",
-    "causeLabel": "सेवा चुनें",
+    "causeLabel": "इनकी चीज़ें दिखाएँ",
     "itemsLabel": "चीज़ें चुनें",
     "customAmount": "या कोई भी रक़म लिखें",
     "customHint": "यहाँ लिखी रक़म ऊपर चुनी चीज़ों में जुड़ जाएगी।",
@@ -583,7 +583,7 @@
     "failCta": "WhatsApp पर भेजें",
     "upiNote": "नेह सेवा {cause}",
     "heading": "अपना योगदान दें",
-    "doneChoose": "{cause} चुना गया",
+    "doneChoose": "आपका दान",
     "doneDetails": "दानदाता की जानकारी जुड़ गई",
     "privateName": "नाम निजी रहेगा",
     "edit": "बदलें",
@@ -632,7 +632,9 @@
     "thanksDemoNote": "डेमो: कोई भुगतान नहीं लिया गया और कोई संदेश नहीं भेजा गया। असली साइट पर यह जानकारी नेह सेवा को ईमेल होती है, और भुगतान की जाँच के बाद आपको WhatsApp पर पुष्टि मिलती है।",
     "viewHisaab": "हिसाब देखें",
     "shareWa": "यह जानकारी WhatsApp पर भेजें",
-    "giveAgain": "फिर से दान करें"
+    "giveAgain": "फिर से दान करें",
+    "allSewa": "सभी",
+    "allSewaText": "हर सेवा"
   },
   "volunteerPage": {
     "eyebrow": "वॉलंटियर",

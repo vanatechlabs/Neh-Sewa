@@ -538,7 +538,7 @@
     "stepDetails": "Donor details",
     "stepPay": "Payment",
     "stepOf": "Step {current} of {total}",
-    "causeLabel": "Select a sewa",
+    "causeLabel": "Show items for",
     "itemsLabel": "Choose items",
     "customAmount": "Or enter any amount",
     "customHint": "If you add an amount here, it is added to the items above.",
@@ -583,7 +583,7 @@
     "failCta": "Send on WhatsApp",
     "upiNote": "Neh Sewa {cause}",
     "heading": "Make your contribution",
-    "doneChoose": "{cause} chosen",
+    "doneChoose": "Your gift",
     "doneDetails": "Donor details added",
     "privateName": "Name kept private",
     "edit": "Edit",
@@ -632,7 +632,9 @@
     "thanksDemoNote": "Demo: no payment was taken and no message was sent. On the live site these details are emailed to Neh Sewa, and you get a confirmation on WhatsApp once the payment is checked.",
     "viewHisaab": "See the Hisaab",
     "shareWa": "Send these details on WhatsApp",
-    "giveAgain": "Give again"
+    "giveAgain": "Give again",
+    "allSewa": "All",
+    "allSewaText": "Every sewa"
   },
   "volunteerPage": {
     "eyebrow": "Volunteer",

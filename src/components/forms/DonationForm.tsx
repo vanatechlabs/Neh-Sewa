@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import Image, { type StaticImageData } from "next/image";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -15,6 +15,7 @@ import {
   CreditCard,
   Hash,
   ImagePlus,
+  LayoutGrid,
   LoaderCircle,
   Mail,
   MessageSquare,
@@ -28,9 +29,6 @@ import {
   X,
 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import annIcon from "@/assets/iconsbg/annicon.png";
-import kapdaIcon from "@/assets/iconsbg/blanketicon.png";
-import gauIcon from "@/assets/iconsbg/gausicon.png";
 import mealPhoto from "@/assets/image/a1.webp";
 import socksPhoto from "@/assets/image/a2.webp";
 import rationPhoto from "@/assets/image/about2.webp";
@@ -43,7 +41,7 @@ import { services } from "@/data/services";
 import { hasUpi, site } from "@/data/site";
 import { scrollToTarget } from "@/components/motion/SmoothScroll";
 import { Disclaimer } from "@/components/ui/Disclaimer";
-import { ItemIcon, WhatsAppIcon } from "@/components/ui/Icons";
+import { CauseIcon, ItemIcon, WhatsAppIcon } from "@/components/ui/Icons";
 import type { ApiResult, CauseId, DonationItem } from "@/types";
 import {
   checkImageFile,
@@ -86,7 +84,6 @@ const photos: Record<string, StaticImageData | string> = {
   fodder: fodderPhoto,
   "gunny-cover": "/images/hero/v3-poster.jpg",
 };
-const causeIcon: Record<CauseId, StaticImageData> = { ann: annIcon, vastra: kapdaIcon, gau: gauIcon };
 const causeTag: Record<CauseId, string> = {
   ann: "bg-saffron/12 text-saffron-deep",
   vastra: "bg-maroon/10 text-maroon",
@@ -134,6 +131,15 @@ function presetFromUrl(): DonationPreset | null {
   };
 }
 
+/** The sewa a link opened the form for (?cause= or ?item=), to show its items first. */
+function filterFromUrl(): "all" | CauseId {
+  const preset = presetFromUrl();
+  if (!preset) return "all";
+  const item = preset.item ? donationItems.find((i) => i.id === preset.item) : undefined;
+  return item?.cause ?? preset.cause ?? "all";
+}
+const noSubscribe = () => () => undefined;
+
 /** A short reference such as NS-261213-4821, shown to the donor and sent with the details. */
 function makeRef(): string {
   const d = new Date();
@@ -153,6 +159,10 @@ export function DonationForm({ preset = {}, aside }: { preset?: DonationPreset; 
   const locale = useLocale();
 
   const [step, setStep] = useState(0);
+  // The filter starts from the link (if any) until the donor picks one.
+  const urlFilter = useSyncExternalStore(noSubscribe, filterFromUrl, () => "all" as const);
+  const [pickedFilter, setFilter] = useState<"all" | CauseId | null>(null);
+  const filter = pickedFilter ?? urlFilter;
   const [method, setMethod] = useState<"upi" | "razorpay">("upi");
   const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
   const [failure, setFailure] = useState<{ detail: string; whatsapp: string | null } | null>(null);
@@ -196,11 +206,49 @@ export function DonationForm({ preset = {}, aside }: { preset?: DonationPreset; 
     .map((item) => ({ item, qty: items[item.id] ?? 0 }));
   const payable = total >= MIN_AMOUNT && total <= MAX_AMOUNT;
   const upiLink = payable ? upiUrl(total, t("upiNote", { cause: causeName })) : null;
-  // The chosen sewa's items first, then the rest.
-  const ordered = [
-    ...donationItems.filter((i) => i.cause === cause),
-    ...donationItems.filter((i) => i.cause !== cause),
+  const shownItems = filter === "all" ? donationItems : donationItems.filter((i) => i.cause === filter);
+  const filters: {
+    key: "all" | CauseId;
+    title: string;
+    text: string;
+    Icon: React.ReactNode;
+    tone: string;
+  }[] = [
+    {
+      key: "all",
+      title: t("allSewa"),
+      text: t("allSewaText"),
+      Icon: <LayoutGrid aria-hidden="true" className="size-5" />,
+      tone: "bg-ink/[0.07] text-ink",
+    },
+    ...services.map((s) => ({
+      key: s.cause,
+      title: tx(s.title, locale),
+      text: ts(`kind.${s.cause}`),
+      Icon: <CauseIcon cause={s.cause} className="size-5" />,
+      tone: causeTag[s.cause],
+    })),
   ];
+
+  /** The filter only changes which items show; picking one sewa also makes it the main sewa. */
+  const chooseFilter = (key: "all" | CauseId) => {
+    setFilter(key);
+    if (key !== "all") setValue("cause", key);
+  };
+
+  /** The main sewa sent with the gift: the one with the largest share of the chosen items. */
+  const primaryCause = (): CauseId => {
+    const sums = new Map<CauseId, number>();
+    for (const { item, qty } of lines) sums.set(item.cause, (sums.get(item.cause) ?? 0) + item.price * qty);
+    let best: CauseId | null = null;
+    let max = 0;
+    for (const [c, v] of sums)
+      if (v > max) {
+        best = c;
+        max = v;
+      }
+    return best ?? (filter === "all" ? cause : filter);
+  };
 
   const err = (message?: string) =>
     message
@@ -219,7 +267,8 @@ export function DonationForm({ preset = {}, aside }: { preset?: DonationPreset; 
   // Apply a preset from the URL once, after hydration (keeps the page static).
   useEffect(() => {
     const fromUrl = presetFromUrl();
-    if (fromUrl) reset(presetValues(fromUrl));
+    if (!fromUrl) return;
+    reset(presetValues(fromUrl));
   }, [reset]);
 
   // When the step changes, bring the top of the form into view and move focus there.
@@ -243,11 +292,17 @@ export function DonationForm({ preset = {}, aside }: { preset?: DonationPreset; 
     if (errors.extra) clearErrors("extra");
   };
 
+  // An old "enter a total" message goes away as soon as the total is valid.
+  useEffect(() => {
+    if (payable && errors.extra?.message === "amount") clearErrors("extra");
+  }, [payable, errors.extra, clearErrors]);
+
   const next = async () => {
     if (step === 0 && !payable) {
       setError("extra", { message: "amount" });
       return;
     }
+    if (step === 0) setValue("cause", primaryCause());
     const ok = await trigger([...STEP_FIELDS[step]]);
     if (ok) setStep((s) => Math.min(s + 1, 2));
   };
@@ -599,38 +654,54 @@ export function DonationForm({ preset = {}, aside }: { preset?: DonationPreset; 
         <fieldset hidden={step !== 0} className={cn("mt-5", step === 0 && "animate-step-in")}>
           <legend className="sr-only">{steps[0]}</legend>
           <h3 className="text-[1.05rem] font-semibold text-[#2b1710]">{t("causeLabel")}</h3>
-          <div role="radiogroup" aria-label={t("causeLabel")} className="mt-3 grid gap-3 sm:grid-cols-3">
-            {services.map((s) => {
-              const active = cause === s.cause;
+          {/* Filter: all items, or one sewa's items. Chosen items stay chosen when the filter changes. */}
+          <div
+            role="radiogroup"
+            aria-label={t("causeLabel")}
+            className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4"
+          >
+            {filters.map(({ key, title, text, Icon, tone }) => {
+              const active = filter === key;
+              const count = key === "all" ? lines.length : lines.filter((l) => l.item.cause === key).length;
               return (
-                <label
-                  key={s.cause}
+                <button
+                  key={key}
+                  type="button"
+                  role="radio"
+                  aria-checked={active}
+                  onClick={() => chooseFilter(key)}
                   className={cn(
-                    "relative flex cursor-pointer flex-col gap-1 rounded-xl border-[1.5px] bg-white px-4 py-3 transition-[border-color,box-shadow,background-color] has-[:focus-visible]:shadow-glow",
+                    "relative flex items-center gap-3 rounded-xl border-[1.5px] bg-white px-3.5 py-3 text-left transition-[border-color,box-shadow,background-color] focus-visible:shadow-glow",
                     active
                       ? "border-[#c9471a] bg-[#fff7f0] shadow-[0_8px_20px_-14px_rgb(201_71_26/0.8)]"
                       : "border-ink/12 hover:border-ink/30",
                   )}
                 >
-                  <input type="radio" value={s.cause} className="sr-only" {...register("cause")} />
-                  <span className="flex items-center gap-2 pr-6 font-semibold text-[#2b1710]">
-                    <Image src={causeIcon[s.cause]} alt="" sizes="24px" className="size-6 object-contain" />
-                    {tx(s.title, locale)}
+                  <span className={cn("grid size-10 shrink-0 place-items-center rounded-full", tone)}>
+                    {Icon}
                   </span>
-                  <span className="text-[0.78rem] leading-snug text-ink-soft">{ts(`kind.${s.cause}`)}</span>
-                  {active && (
-                    <span className="absolute top-3 right-3 grid size-5 place-items-center rounded-full bg-[#c9471a] text-ivory">
-                      <Check aria-hidden="true" className="size-3" strokeWidth={3} />
+                  <span className="min-w-0">
+                    <span className="block font-semibold text-[#2b1710]">{title}</span>
+                    <span className="block truncate text-[0.76rem] text-ink-soft">{text}</span>
+                  </span>
+                  {count > 0 && (
+                    <span className="absolute -top-2 -right-2 grid size-5 place-items-center rounded-full bg-[#c9471a] text-[0.68rem] font-bold text-ivory tabular-nums">
+                      {count}
                     </span>
                   )}
-                </label>
+                  {active && count === 0 && (
+                    <span className="absolute top-2 right-2 grid size-4 place-items-center rounded-full bg-[#c9471a] text-ivory">
+                      <Check aria-hidden="true" className="size-2.5" strokeWidth={3} />
+                    </span>
+                  )}
+                </button>
               );
             })}
           </div>
 
           <h3 className="mt-6 text-[1.05rem] font-semibold text-[#2b1710]">{t("itemsLabel")}</h3>
           <ul className="mt-3 grid gap-3 md:grid-cols-2">
-            {ordered.map((item) => (
+            {shownItems.map((item) => (
               <ItemRow
                 key={item.id}
                 item={item}
@@ -658,6 +729,8 @@ export function DonationForm({ preset = {}, aside }: { preset?: DonationPreset; 
                   aria-describedby="donation-extra-hint"
                   className={cn(control, "h-10 pl-7", border(Boolean(errors.extra)))}
                   {...register("extra", { setValueAs: (v: string) => (v === "" ? 0 : Number(v)) })}
+                  // Empty rather than "0", so typing 1100 doesn't give "01100".
+                  value={extra > 0 ? extra : ""}
                 />
               </div>
               <div className="mt-2.5 flex flex-wrap gap-1.5">
