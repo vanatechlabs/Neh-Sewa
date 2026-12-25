@@ -1,3 +1,6 @@
+import gauPhoto from "@/assets/image/gausewa.webp";
+import kapdaPhoto from "@/assets/image/kapdadaan.webp";
+import billsPhoto from "@/assets/image/open.webp";
 import type { BlogPost } from "@/types";
 
 /**
@@ -20,8 +23,10 @@ export const blogs: BlogPost[] = [
       hi: "हिसाब पेज पर क्या दिखता है, उसमें अपना दान कैसे खोजें, और हम खुला हिसाब क्यों रखते हैं।",
     },
     cover: {
+      src: billsPhoto.src,
       art: "warm",
-      alt: { en: "Warm art with rangoli dots", hi: "रंगोली बिंदुओं वाला गरम रंगों का चित्र" },
+      alt: { en: "Writing down the bills of a drive", hi: "ड्राइव के बिल लिखते हुए" },
+      focus: "object-[42%_center]",
     },
     body: [
       {
@@ -96,8 +101,10 @@ export const blogs: BlogPost[] = [
       hi: "कंबल, मोज़े या कोट? सर्दियों में दान की छोटी, काम की गाइड, जो गरमाहट भी दे और सम्मान भी रखे।",
     },
     cover: {
+      src: kapdaPhoto.src,
       art: "vastra",
-      alt: { en: "Art of folded blankets", hi: "तह किए कंबलों का चित्र" },
+      alt: { en: "Handing folded blankets to an elder", hi: "एक बुज़ुर्ग को तह किए कंबल देते हुए" },
+      focus: "object-[34%_center]",
     },
     body: [
       {
@@ -179,8 +186,10 @@ export const blogs: BlogPost[] = [
       hi: "क्या खिलाना ठीक है, किससे गायें बीमार हो सकती हैं, और सर्दी की रातों में कैसे मदद करें।",
     },
     cover: {
+      src: gauPhoto.src,
       art: "gau",
-      alt: { en: "Art of green fodder", hi: "हरे चारे का चित्र" },
+      alt: { en: "Cows in gunny-bag covers eating green fodder", hi: "बोरी के कवर ओढ़े हरा चारा खाती गायें" },
+      focus: "object-[46%_center]",
     },
     body: [
       {

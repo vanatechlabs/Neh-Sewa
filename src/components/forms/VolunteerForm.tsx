@@ -121,10 +121,10 @@ export function VolunteerForm() {
   }
 
   const chip =
-    "inline-flex cursor-pointer items-center gap-2 rounded-full border-2 px-4 py-2.5 font-semibold transition-colors has-[:checked]:border-maroon has-[:checked]:bg-maroon has-[:checked]:text-ivory has-[:focus-visible]:shadow-glow";
+    "inline-flex cursor-pointer items-center gap-2 rounded-full border-2 px-4 py-2 text-[0.95rem] font-semibold transition-colors has-[:checked]:border-maroon has-[:checked]:bg-maroon has-[:checked]:text-ivory has-[:focus-visible]:shadow-glow";
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-6" aria-busy={status === "sending"}>
+    <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5" aria-busy={status === "sending"}>
       <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
         <label htmlFor="volunteer-website">Website</label>
         <input id="volunteer-website" type="text" tabIndex={-1} autoComplete="off" {...register("website")} />
@@ -137,7 +137,7 @@ export function VolunteerForm() {
         error={err(errors.name?.message)}
         {...register("name")}
       />
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid gap-5 sm:grid-cols-2">
         <Field
           label={t("phone")}
           type="tel"

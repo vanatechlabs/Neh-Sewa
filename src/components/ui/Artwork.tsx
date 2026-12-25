@@ -41,7 +41,7 @@ export function Artwork({
         sizes={sizes}
         priority={priority}
         unoptimized={src.endsWith(".svg")}
-        className={cn("object-cover", imgClassName)}
+        className={cn("object-cover", media.focus, imgClassName)}
       />
       {isPlaceholder && isDev && !hideChip && (
         <span className="absolute bottom-3 left-3 z-10 inline-flex items-center gap-1.5 rounded-full bg-night/70 px-2.5 py-1 text-[0.7rem] font-semibold text-ivory backdrop-blur">

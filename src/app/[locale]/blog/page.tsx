@@ -1,14 +1,20 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
+import talkingPhoto from "@/assets/image/about3.webp";
 import { blogs } from "@/data/blogs";
-import { Reveal } from "@/components/motion/Reveal";
-import { Artwork } from "@/components/ui/Artwork";
+import { MagazineShelf } from "@/components/blog/MagazineShelf";
+import { TipNotes } from "@/components/blog/TipNotes";
+import { PhotoAir } from "@/components/services/PhotoAir";
 import { DonateCTA } from "@/components/ui/DonateCTA";
+import { RangoliDots } from "@/components/ui/Motifs";
 import { PageBanner } from "@/components/ui/PageBanner";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { initLocale } from "@/lib/locale";
 import { pageMetadata } from "@/lib/seo";
 import { formatDate, tx } from "@/lib/utils";
+
+/** Smaller section titles, same as the About page. */
+const TITLE = "mt-3 text-[clamp(1.75rem,3.2vw,2.75rem)] leading-[1.1] hi:leading-[1.3]";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/blog">): Promise<Metadata> {
   const { locale } = await params;
@@ -20,7 +26,20 @@ export default async function BlogPage({ params }: PageProps<"/[locale]/blog">) 
   const t = await getTranslations({ locale, namespace: "blogPage" });
   const tc = await getTranslations({ locale, namespace: "common" });
   const tn = await getTranslations({ locale, namespace: "nav" });
-  const [featured, ...rest] = blogs;
+
+  // The first tip box of each post, so this section follows the posts by itself.
+  const tips = blogs.flatMap((post) => {
+    const tip = post.body.find((block) => block.type === "tip");
+    if (!tip) return [];
+    return [
+      {
+        href: `/blog/${post.slug}`,
+        title: tx(post.title, locale),
+        text: tx(tip.text, locale),
+        cover: { ...post.cover, alt: { en: "", hi: "" } },
+      },
+    ];
+  });
 
   return (
     <>
@@ -29,76 +48,56 @@ export default async function BlogPage({ params }: PageProps<"/[locale]/blog">) 
         title={t("title")}
         intro={t("intro")}
         crumbs={[{ label: tn("blog") }]}
-        art="warm"
+        media={{ src: talkingPhoto.src, art: "warm", alt: { en: "", hi: "" } }}
+        imgClassName="object-[center_30%]"
+        effect={<PhotoAir kind="dust" className="inset-0 size-full" />}
         compact
       />
 
-      <section className="bg-ivory py-16 md:py-24">
+      <section className="overflow-hidden bg-ivory py-12 md:py-16">
         <div className="container-x">
-          {featured && (
-            <Reveal>
-              <Link
-                href={`/blog/${featured.slug}`}
-                data-cursor="view"
-                className="group grid items-center gap-8 rounded-[32px] border border-ink/10 bg-ivory p-3 shadow-warm transition-shadow hover:shadow-warm-lg lg:grid-cols-12 lg:gap-12 lg:p-4"
-              >
-                <Artwork
-                  media={featured.cover}
-                  className="aspect-[16/10] rounded-[24px] lg:col-span-7"
-                  imgClassName="transition-transform duration-700 ease-out-expo group-hover:scale-105"
-                  sizes="(min-width: 1024px) 56vw, 100vw"
-                  priority
-                />
-                <div className="p-4 lg:col-span-5 lg:p-6">
-                  <p className="text-sm font-bold text-saffron-deep">{t("featured")}</p>
-                  <p className="mt-3 flex flex-wrap items-center gap-3 text-sm font-semibold text-ink-soft">
-                    <span className="rounded-full bg-sand px-3 py-1 text-maroon">
-                      {tx(featured.category, locale)}
-                    </span>
-                    <time dateTime={featured.date}>{formatDate(featured.date, locale)}</time>
-                    <span aria-hidden="true">·</span>
-                    {tc("minRead", { minutes: featured.readMinutes })}
-                  </p>
-                  <h2 className="mt-5 font-serif text-[clamp(1.9rem,3.4vw,3rem)] leading-tight font-medium text-ink group-hover:text-maroon">
-                    {tx(featured.title, locale)}
-                  </h2>
-                  <p className="mt-4 text-lg text-ink-soft">{tx(featured.excerpt, locale)}</p>
-                  <p className="mt-6 font-bold text-maroon underline decoration-saffron decoration-2 underline-offset-8">
-                    {tc("readMore")}
-                  </p>
-                </div>
-              </Link>
-            </Reveal>
-          )}
-
-          <Reveal stagger className="mt-12 grid gap-8 md:grid-cols-2 lg:mt-16">
-            {rest.map((post) => (
-              <Link key={post.slug} href={`/blog/${post.slug}`} className="group block" data-cursor="view">
-                <Artwork
-                  media={post.cover}
-                  className="aspect-[16/10] rounded-[24px]"
-                  imgClassName="transition-transform duration-700 ease-out-expo group-hover:scale-105"
-                  sizes="(min-width: 768px) 46vw, 100vw"
-                />
-                <p className="mt-5 flex flex-wrap items-center gap-3 text-sm font-semibold text-ink-soft">
-                  <span className="rounded-full bg-sand px-3 py-1 text-maroon">
-                    {tx(post.category, locale)}
-                  </span>
-                  <time dateTime={post.date}>{formatDate(post.date, locale)}</time>
-                  <span aria-hidden="true">·</span>
-                  {tc("minRead", { minutes: post.readMinutes })}
-                </p>
-                <h2 className="mt-3 text-2xl leading-snug font-bold text-ink group-hover:text-maroon md:text-3xl">
-                  {tx(post.title, locale)}
-                </h2>
-                <p className="mt-2 text-ink-soft">{tx(post.excerpt, locale)}</p>
-              </Link>
-            ))}
-          </Reveal>
+          <SectionHeading
+            eyebrow={t("shelfEyebrow")}
+            title={t("shelfTitle")}
+            number="01"
+            titleClassName={TITLE}
+            className="mb-7 md:mb-9"
+          />
+          <MagazineShelf
+            newest={t("featured")}
+            readMore={tc("readMore")}
+            issues={blogs.map((post) => ({
+              href: `/blog/${post.slug}`,
+              title: tx(post.title, locale),
+              excerpt: tx(post.excerpt, locale),
+              category: tx(post.category, locale),
+              date: post.date,
+              dateLabel: formatDate(post.date, locale),
+              minutes: tc("minRead", { minutes: post.readMinutes }),
+              cover: post.cover,
+            }))}
+          />
         </div>
       </section>
 
-      <DonateCTA />
+      {/* One tip from each post */}
+      {tips.length > 0 && (
+        <section className="relative isolate overflow-hidden bg-night py-12 text-ivory md:py-16">
+          <RangoliDots className="absolute -top-24 -right-24 -z-10 size-96 text-saffron/10" />
+          <div className="container-x">
+            <SectionHeading
+              eyebrow={t("tipsEyebrow")}
+              title={t("tipsTitle")}
+              tone="dark"
+              number="02"
+              titleClassName={TITLE}
+            />
+            <TipNotes tips={tips.slice(0, 3)} />
+          </div>
+        </section>
+      )}
+
+      <DonateCTA compact />
     </>
   );
 }

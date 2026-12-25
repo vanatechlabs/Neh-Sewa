@@ -1,17 +1,66 @@
 import type { Metadata } from "next";
-import { BookOpen, Clock, HandHeart, Users } from "lucide-react";
 import { getTranslations } from "next-intl/server";
+import cookingPhoto from "@/assets/banner/donate.webp";
+import mealPhoto from "@/assets/image/a1.webp";
+import sortingPhoto from "@/assets/image/about1.webp";
+import packingPhoto from "@/assets/image/about2.webp";
+import talkingPhoto from "@/assets/image/about3.webp";
+import gauPhoto from "@/assets/image/gausewa.webp";
+import kapdaPhoto from "@/assets/image/kapdadaan.webp";
+import billsPhoto from "@/assets/image/open.webp";
+import blanketsPhoto from "@/assets/image/private.webp";
+import cameraPhoto from "@/assets/image/proof.webp";
 import { volunteerFaqs } from "@/data/faqs";
-import { VolunteerForm } from "@/components/forms/VolunteerForm";
-import { Reveal } from "@/components/motion/Reveal";
+import { PhotoReveal } from "@/components/motion/PhotoReveal";
+import { PhotoAir } from "@/components/services/PhotoAir";
 import { Accordion } from "@/components/ui/Accordion";
-import { Card } from "@/components/ui/Card";
 import { DonateCTA } from "@/components/ui/DonateCTA";
 import { PageBanner } from "@/components/ui/PageBanner";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { DealtPhotos } from "@/components/volunteer/DealtPhotos";
+import { JoinPanel, type JoinPhoto } from "@/components/volunteer/JoinPanel";
 import { initLocale } from "@/lib/locale";
 import { pageMetadata } from "@/lib/seo";
-import { pad2, tx } from "@/lib/utils";
+import { tx } from "@/lib/utils";
+
+const TITLE = "mt-3 text-[clamp(1.75rem,3.2vw,2.75rem)] leading-[1.1] hi:leading-[1.3]";
+
+const BENEFITS = [
+  {
+    key: "real",
+    photo: cookingPhoto,
+    focus: "object-[18%_100%]",
+    alt: { en: "Cooking and serving fresh food", hi: "ताज़ा खाना बनाते और परोसते हुए" },
+  },
+  {
+    key: "flexible",
+    photo: blanketsPhoto,
+    focus: "object-[70%_center]",
+    alt: { en: "Loading blankets into a car", hi: "गाड़ी में कंबल रखते हुए" },
+  },
+  {
+    key: "people",
+    photo: sortingPhoto,
+    focus: "object-[center_70%]",
+    alt: { en: "A group sorting blankets together", hi: "मिलकर कंबल छाँटते हुए लोग" },
+  },
+  {
+    key: "learn",
+    photo: billsPhoto,
+    focus: "object-[center_45%]",
+    alt: { en: "Writing down the bills of a drive", hi: "ड्राइव के बिल लिखते हुए" },
+  },
+] as const;
+
+/** Photos beside the form. Ids match the interests in the form; the first is the starting photo. */
+const JOIN_PHOTOS: JoinPhoto[] = [
+  { id: "start", photo: "/images/hero/v1-poster.jpg", focus: "object-[62%_center]" },
+  { id: "ann", photo: mealPhoto, focus: "object-[82%_center]" },
+  { id: "vastra", photo: kapdaPhoto, focus: "object-[36%_center]" },
+  { id: "gau", photo: gauPhoto, focus: "object-[52%_center]" },
+  { id: "packing", photo: packingPhoto },
+  { id: "media", photo: cameraPhoto, focus: "object-[48%_center]" },
+];
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/volunteer">): Promise<Metadata> {
   const { locale } = await params;
@@ -23,13 +72,6 @@ export default async function VolunteerPage({ params }: PageProps<"/[locale]/vol
   const t = await getTranslations({ locale, namespace: "volunteerPage" });
   const tn = await getTranslations({ locale, namespace: "nav" });
 
-  const benefits = [
-    { key: "real", Icon: HandHeart },
-    { key: "flexible", Icon: Clock },
-    { key: "people", Icon: Users },
-    { key: "learn", Icon: BookOpen },
-  ] as const;
-
   return (
     <>
       <PageBanner
@@ -37,56 +79,57 @@ export default async function VolunteerPage({ params }: PageProps<"/[locale]/vol
         title={t("title")}
         intro={t("intro")}
         crumbs={[{ label: tn("volunteer") }]}
-        art="gau"
+        media={{ src: packingPhoto.src, art: "gau", alt: { en: "", hi: "" } }}
+        effect={<PhotoAir kind="dust" className="inset-0 size-full" />}
       />
 
-      <section className="bg-ivory py-24 md:py-32">
+      {/* What you will find */}
+      <section className="overflow-hidden bg-ivory py-12 md:py-16">
         <div className="container-x">
-          <SectionHeading eyebrow={t("benefitsEyebrow")} title={t("benefitsTitle")} number="01" />
-          <Reveal stagger className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {benefits.map(({ key, Icon }, i) => (
-              <Card key={key} tilt className="h-full p-7">
-                <div className="flex items-center justify-between">
-                  <span className="grid size-12 place-items-center rounded-2xl bg-leaf text-ivory">
-                    <Icon aria-hidden="true" className="size-5" />
-                  </span>
-                  <span className="text-sm font-bold text-ink-soft tabular-nums">{pad2(i + 1)}</span>
-                </div>
-                <h3 className="mt-8 text-xl font-bold text-ink">{t(`${key}Title`)}</h3>
-                <p className="mt-2 text-ink-soft">{t(`${key}Text`)}</p>
-              </Card>
-            ))}
-          </Reveal>
+          <SectionHeading
+            eyebrow={t("benefitsEyebrow")}
+            title={t("benefitsTitle")}
+            number="01"
+            titleClassName={TITLE}
+          />
+          <div className="mt-7 md:mt-9">
+            <DealtPhotos
+              items={BENEFITS.map(({ key, photo, focus, alt }) => ({
+                title: t(`${key}Title`),
+                text: t(`${key}Text`),
+                photo,
+                focus,
+                alt: tx(alt, locale),
+              }))}
+            />
+          </div>
         </div>
       </section>
 
-      <section id="join" className="bg-sand/60 py-24 md:py-32">
-        <div className="container-x grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
+      {/* The form */}
+      <section id="join" className="scroll-mt-20 bg-sand/60 py-12 md:py-16">
+        <div className="container-x">
+          <JoinPanel photos={JOIN_PHOTOS}>
             <SectionHeading
               eyebrow={t("formEyebrow")}
               title={t("formTitle")}
-              text={t("formText")}
               number="02"
+              tone="dark"
+              titleClassName={TITLE}
             />
-          </div>
-          <div className="rounded-[32px] bg-ivory p-6 shadow-warm-lg sm:p-10 lg:col-span-7 lg:col-start-6">
-            <VolunteerForm />
-          </div>
+            <p className="mt-3 max-w-md text-pretty text-sand/90">{t("formText")}</p>
+          </JoinPanel>
         </div>
       </section>
 
-      <section className="bg-ivory py-24 md:py-32">
-        <div className="container-x grid gap-12 lg:grid-cols-12">
-          <SectionHeading
-            className="lg:col-span-4"
-            eyebrow={t("faqTitle")}
-            title={t("faqTitle")}
-            number="03"
-            titleClassName="text-title"
-          />
-          <div className="lg:col-span-7 lg:col-start-6">
+      {/* Questions */}
+      <section className="bg-ivory py-12 md:py-16">
+        <div className="container-x grid items-center gap-8 lg:grid-cols-12 lg:gap-14">
+          <div className="lg:col-span-7">
+            <SectionHeading eyebrow={t("eyebrow")} title={t("faqTitle")} number="03" titleClassName={TITLE} />
             <Accordion
+              compact
+              className="mt-6"
               items={volunteerFaqs.map((faq, i) => ({
                 id: `v-${i}`,
                 title: tx(faq.q, locale),
@@ -94,10 +137,17 @@ export default async function VolunteerPage({ params }: PageProps<"/[locale]/vol
               }))}
             />
           </div>
+          <PhotoReveal
+            src={talkingPhoto}
+            alt={tx({ en: "Sitting and talking with an elder", hi: "एक बुज़ुर्ग के साथ बैठकर बात करते हुए" }, locale)}
+            sizes="(min-width: 1024px) 40vw, 100vw"
+            className="aspect-[16/10] rounded-2xl lg:col-span-5 lg:aspect-[5/4]"
+            imgClassName="object-[center_35%]"
+          />
         </div>
       </section>
 
-      <DonateCTA />
+      <DonateCTA compact />
     </>
   );
 }

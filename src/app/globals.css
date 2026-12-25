@@ -6,6 +6,8 @@
 @custom-variant short (@media (max-height: 780px));
 /* "What we do" drive-tracker deck: desktop, tall enough to pin, motion allowed (see ServicesStack DECK). */
 @custom-variant deck (@media (min-width: 1024px) and (min-height: 560px) and (prefers-reduced-motion: no-preference));
+/* About page chapter cards that pin and stack (see ChapterStack STACK). */
+@custom-variant stack (@media (min-height: 640px) and (prefers-reduced-motion: no-preference));
 
 /* Liquid-glass Donate button: highlight strength and the rim light angle (registered so they animate). */
 @property --glass-light {

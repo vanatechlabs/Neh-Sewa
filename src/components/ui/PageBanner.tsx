@@ -14,6 +14,10 @@ interface PageBannerProps {
   crumbs: Crumb[];
   art?: ArtKey;
   media?: Media;
+  /** Extra classes for the photo, e.g. "object-top" to choose which part stays in view. */
+  imgClassName?: string;
+  /** Moving layer over the photo and behind the text, e.g. steam. */
+  effect?: React.ReactNode;
   children?: React.ReactNode;
   compact?: boolean;
 }
@@ -26,6 +30,8 @@ export function PageBanner({
   crumbs,
   art = "night",
   media,
+  imgClassName,
+  effect,
   children,
   compact,
 }: PageBannerProps) {
@@ -34,9 +40,17 @@ export function PageBanner({
   return (
     <section className="relative isolate overflow-hidden bg-night text-ivory">
       <Parallax className="absolute inset-0 -z-20" speed={0.35}>
-        <Artwork media={bannerMedia} className="h-full w-full bg-night" hideChip priority sizes="100vw" />
+        <Artwork
+          media={bannerMedia}
+          className="h-full w-full bg-night"
+          imgClassName={imgClassName}
+          hideChip
+          priority
+          sizes="100vw"
+        />
       </Parallax>
       <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(23_16_11/0.78)_0%,rgb(23_16_11/0.55)_45%,rgb(23_16_11/0.96)_100%)]" />
+      {effect && <div className="absolute inset-0 -z-10 overflow-hidden">{effect}</div>}
       <RangoliDots className="absolute -right-24 -bottom-24 -z-10 size-[26rem] text-saffron/25 md:size-[34rem]" />
 
       <div

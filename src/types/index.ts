@@ -20,6 +20,8 @@ export interface Media {
   video?: string;
   alt: L;
   art: ArtKey;
+  /** Tailwind object-position class: the part of the photo to keep in view. */
+  focus?: string;
 }
 
 export interface HeroSlide {
